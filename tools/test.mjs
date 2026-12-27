@@ -17,6 +17,11 @@ const CLAUSES = [
   { A: 'except when they told you freely', B: 'except when there’s a trophy' },
   { A: 'except when you were the one driving', B: 'except when it was already falling apart' },
 ];
+// Rules that point to the later ruling by implication, and the exception each one carries instead.
+const OWN = {
+  '1b': 'and so is anything in the daytime', '2d': 'or half of it either',
+  '4a': 'or when there’s a surprise to protect', '5c': 'and so is anything that wins a trophy',
+};
 const flip = { A: 'B', B: 'A' };
 
 test('all 24 rules through all three moves give the right ruling, clause and struck-out list', () => {
@@ -25,7 +30,7 @@ test('all 24 rules through all three moves give the right ruling, clause and str
     const pair = pack.pairs[i], points = POINTS[i][k], rule = pair.rules[k], where = `${i + 1}${'abcd'[k]} ${move}`;
     const got = c.decide(pair, 'abcd'[k], move);
     const ruling = move === 'f' ? points : flip[points];
-    const clause = move === 'e' ? CLAUSES[i][ruling] : '';
+    const clause = move === 'e' ? OWN[`${i + 1}${'abcd'[k]}`] ?? CLAUSES[i][ruling] : '';
     assert.equal(rule.after, 'AABB'[k], where);
     assert.equal(got.ruling, ruling, where);
     assert.equal(got.clause, clause, where);
@@ -42,6 +47,7 @@ test('all 24 rules through all three moves give the right ruling, clause and str
   }
   assert.equal(played, 72);
   assert.equal(c.decide(pack.pairs[0], 'a', 'e').text, 'You control what you paid for, except when someone is trying to sleep.');
+  assert.equal(c.decide(pack.pairs[0], 'b', 'e').text, 'If it’s built to do that, it’s allowed, and so is anything in the daytime.');
 });
 
 test('every F, E and O that adds up to six reaches exactly one ending', () => {
@@ -95,7 +101,10 @@ test('a second pack is found as soon as its file exists', async () => {
 });
 
 test('every pack passes the validator, and the validator catches broken ones', () => {
-  for (const f of fs.readdirSync(new URL('../packs/', import.meta.url))) assert.deepEqual(c.problems(read(f.slice(0, -5)), f.slice(0, -5)), [], f);
+  const all = fs.readdirSync(new URL('../packs/', import.meta.url)).map(f => f.slice(0, -5));
+  for (const id of all) assert.deepEqual(c.problems(read(id), id), [], id);
+  const cases = all.flatMap(id => read(id).pairs.flatMap(p => [p.first.name, p.later.name]));
+  assert.equal(new Set(cases).size, cases.length, 'two cases share a name');
   const broken = (change, message) => {
     const p = structuredClone(pack);
     change(p);
@@ -110,12 +119,14 @@ test('every pack passes the validator, and the validator catches broken ones', (
   broken(p => { p.pairs[5].id = '1'; }, /same id/);
   broken(p => { p.pairs.pop(); }, /needs 6 pairs, has 5/);
   broken(p => { p.id = 'b'; }, /id must be "a"/);
+  broken(p => { delete p.title; }, /title is missing/);
+  broken(p => { p.pairs[0].rules[1].exception = 'in the daytime.'; }, /pair 1, rule b: exception/);
   for (const junk of [null, [], {}, { id: 'a', pairs: [null, 1, {}] }]) assert.ok(c.problems(junk, 'a').length);
 });
 
 test('shared links survive a round trip, and damaged ones are refused', () => {
   const hash = '#v1.a.acbdca.ffeofe', back = c.fromLink(hash);
-  assert.deepEqual(back, { id: 'a', letters: 'acbdca', moves: 'ffeofe' });
+  assert.deepEqual(back, { id: 'a', letters: 'acbdca', moves: 'ffeofe', name: '' });
   assert.equal(c.toLink(back), hash);
   const { articles, struck, judge } = c.constitution(pack, back.letters, back.moves);
   assert.deepEqual(articles.map(a => a.text), [
@@ -127,5 +138,23 @@ test('shared links survive a round trip, and damaged ones are refused', () => {
   ]);
   assert.deepEqual(struck.map(a => a.text), ['Speak up if silence will embarrass them later.']);
   assert.equal(judge.name, 'The Reasonable Person');
-  for (const bad of ['', '#', '#v2.a.acbdca.ffeofe', '#v1.a.acbdc.ffeofe', '#v1.a.acbdce.ffeofe', '#v1.a.acbdca.ffeofx', '#v1.../x.acbdca.ffeofe', '#v1.a.acbdca.ffeofe.']) assert.equal(c.fromLink(bad), null, bad);
+  for (const bad of ['', '#', '#v2.a.acbdca.ffeofe', '#v1.a.acbdc.ffeofe', '#v1.a.acbdce.ffeofe', '#v1.a.acbdca.ffeofx', '#v1.../x.acbdca.ffeofe', '#v1.a.acbdca.ffeofe.Brian.x']) assert.equal(c.fromLink(bad), null, bad);
+});
+
+test('a name is optional, survives the link, and can’t break it', () => {
+  const link = name => c.toLink({ id: 'a', letters: 'acbdca', moves: 'ffeofe', name });
+  assert.equal(link(''), '#v1.a.acbdca.ffeofe');
+  assert.equal(link(undefined), '#v1.a.acbdca.ffeofe');
+  assert.equal(link('Brian'), '#v1.a.acbdca.ffeofe.Brian');
+  for (const name of ['Brian', 'Mary-Ann O’Neil', 'J. R. (Jr.)!', '黄先生', '100% fair', '<b>x</b>', 'a.b.c', '🧑‍⚖️ Kim']) {
+    const hash = link(name);
+    assert.match(hash, /^#[\w.%]+$/, name); // nothing a chat app would cut off
+    assert.equal(c.fromLink(hash).name, c.cleanName(name), name);
+  }
+  assert.equal(c.cleanName('  Judge   Judy '), 'Judy');
+  assert.equal(c.cleanName('Judge'), 'Judge');
+  assert.equal(c.cleanName('a\u202Eb\nc'), 'abc');
+  assert.equal([...c.cleanName('x'.repeat(99))].length, c.NAME_LENGTH);
+  assert.equal(c.fromLink('#v1.a.acbdca.ffeofe.%E9%BB').name, ''); // cut off halfway: the result still opens
+  assert.equal(c.fromLink('#v1.a.acbdca.ffeofe.').name, ''); // a full stop typed after the link
 });

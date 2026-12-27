@@ -1,0 +1,156 @@
+{
+  "id": "c",
+  "title": "Weddings, work and nuggets",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "The Side Salad",
+        "text": "Six friends split a steakhouse bill evenly. Maya, who had a side salad and tap water, speaks up when the bill comes.",
+        "A": "Maya pays a sixth",
+        "B": "Maya pays for a salad"
+      },
+      "later": {
+        "name": "The Pull-Out Couch",
+        "text": "Five friends split a cottage evenly. Finn arrives last and gets the pull-out couch. He says nothing until the drive home.",
+        "A": "Finn pays a fifth",
+        "B": "Finn pays less"
+      },
+      "rules": [
+        { "after": "A", "text": "An even split is the price of good company.", "pointsTo": "A" },
+        { "after": "A", "text": "If you didn’t object at the start, you agreed.", "pointsTo": "A" },
+        { "after": "B", "text": "Pay for what you got.", "pointsTo": "B" },
+        { "after": "B", "text": "Whoever got the best part pays more.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except when someone shows up last",
+        "B": "except on a pull-out couch"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The White Dress",
+        "text": "The wedding invitation said “festive.” Fay wears a white dress. The bride doesn’t mind. The bride’s mother does.",
+        "A": "Fay did nothing wrong",
+        "B": "Fay should have known"
+      },
+      "later": {
+        "name": "The Proposal",
+        "text": "At his sister’s wedding, Luke proposes to his girlfriend. She says yes. The whole room cheers, apart from the bride.",
+        "A": "Luke did nothing wrong",
+        "B": "Luke owes the bride an apology"
+      },
+      "rules": [
+        { "after": "A", "text": "If it isn’t written down, it isn’t a rule.", "pointsTo": "A" },
+        { "after": "A", "text": "Only the bride and groom get to be offended.", "pointsTo": "B" },
+        { "after": "B", "text": "Some rules don’t need writing down.", "pointsTo": "B" },
+        { "after": "B", "text": "Don’t upstage people on their own day.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except when the answer is yes",
+        "B": "except when there’s a ring"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Finale",
+        "text": "The finale aired last night. At 9 am, Tess tells the whole office who dies.",
+        "A": "Tess may talk",
+        "B": "Tess should have waited"
+      },
+      "later": {
+        "name": "The 1995 Mystery",
+        "text": "Gil is an hour into a mystery from 1995. His roommate walks past the TV and says who did it.",
+        "A": "The roommate may talk",
+        "B": "The roommate should have kept quiet"
+      },
+      "rules": [
+        { "after": "A", "text": "Once it’s out, it’s out.", "pointsTo": "A" },
+        { "after": "A", "text": "If you cared, you’d have seen it by now.", "pointsTo": "A" },
+        { "after": "B", "text": "Ask who’s seen it before you talk.", "pointsTo": "B" },
+        { "after": "B", "text": "After a week, it’s fair game.", "pointsTo": "A" }
+      ],
+      "exceptions": {
+        "A": "except when it’s from 1995",
+        "B": "except when someone is an hour in"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Candle",
+        "text": "Cora hates the candle Wes gave her, so she gives it to Jin. Jin and Wes live together.",
+        "A": "Cora did nothing wrong",
+        "B": "Cora owes Wes an apology"
+      },
+      "later": {
+        "name": "The Cat Portrait",
+        "text": "Rhea’s dad painted her a portrait of her cat. She sells it for $900. He hasn’t noticed.",
+        "A": "The sale stands",
+        "B": "Rhea buys it back"
+      },
+      "rules": [
+        { "after": "A", "text": "A gift is yours to do what you like with.", "pointsTo": "A" },
+        { "after": "A", "text": "Better used than kept in a drawer.", "pointsTo": "A" },
+        { "after": "B", "text": "Keep the gift, keep the friend.", "pointsTo": "B" },
+        { "after": "B", "text": "It’s only wrong if they find out.", "pointsTo": "A" }
+      ],
+      "exceptions": {
+        "A": "except when someone offers $900",
+        "B": "except when they made it themselves"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Security Line",
+        "text": "Uma overslept. Her flight boards in ten minutes, so she walks to the front of the security line. Nobody says a word.",
+        "A": "Uma goes first",
+        "B": "Uma waits her turn"
+      },
+      "later": {
+        "name": "The Zipper Merge",
+        "text": "A lane is closing. The sign says to use both lanes to the end. Bo, running late, drives past a long line of cars to do that. Someone honks the whole way.",
+        "A": "Bo did it right",
+        "B": "Bo should have lined up"
+      },
+      "rules": [
+        { "after": "A", "text": "If nobody objects, go ahead.", "pointsTo": "B", "exception": "and honking doesn’t count" },
+        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "A" },
+        { "after": "B", "text": "A line is a line.", "pointsTo": "B" },
+        { "after": "B", "text": "Being late is your own problem.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except when there’s a sign",
+        "B": "except when everyone else already lined up"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Extra Twenty",
+        "text": "A cashier gives Abe twenty dollars too much in change. He notices in the parking lot.",
+        "A": "Abe keeps it",
+        "B": "Abe goes back in"
+      },
+      "later": {
+        "name": "The Eleventh Nugget",
+        "text": "Quinn orders ten nuggets and counts them at the counter, as always. There are eleven.",
+        "A": "Quinn keeps the nugget",
+        "B": "Quinn hands it back"
+      },
+      "rules": [
+        { "after": "A", "text": "Finders keepers.", "pointsTo": "A" },
+        { "after": "A", "text": "Once you’re out the door, it’s settled.", "pointsTo": "B", "exception": "or once you’ve opened the sauce" },
+        { "after": "B", "text": "If it isn’t yours, give it back.", "pointsTo": "B" },
+        { "after": "B", "text": "If you notice, you have to say so.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except when it’s a nugget",
+        "B": "except when you were counting"
+      }
+    }
+  ]
+}

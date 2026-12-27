@@ -1,0 +1,156 @@
+{
+  "id": "b",
+  "title": "Neighbours and roommates",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "The Snow Chair",
+        "text": "Priya spends an hour digging out a street parking spot and leaves a lawn chair in it. Greg moves the chair and parks.",
+        "A": "Priya gets the spot back",
+        "B": "Greg may park"
+      },
+      "later": {
+        "name": "The Pool Towels",
+        "text": "At 7 am, Hank puts towels on four pool chairs and goes back to bed. At 10, Rosa moves one and lies down.",
+        "A": "Hank keeps the chairs",
+        "B": "Rosa may stay"
+      },
+      "rules": [
+        { "after": "A", "text": "If you mark it, it’s yours.", "pointsTo": "A" },
+        { "after": "A", "text": "Whoever did the work gets the reward.", "pointsTo": "B", "exception": "and so does whoever got up at seven" },
+        { "after": "B", "text": "You can’t reserve what belongs to everyone.", "pointsTo": "B" },
+        { "after": "B", "text": "Use it or lose it.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except before breakfast",
+        "B": "except when you go back to bed"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Thermostat",
+        "text": "Lou pays the heating bill and keeps the apartment at 17 degrees. Ben, who owns several sweaters, turns it up to 21 whenever Lou goes out.",
+        "A": "It stays at 17",
+        "B": "Ben may turn it up"
+      },
+      "later": {
+        "name": "The Long Drive",
+        "text": "Nina is driving her own car, nine hours each way. When she stops for gas, Theo, who has headphones, turns off her album. It was on its fifth play.",
+        "A": "The album goes back on",
+        "B": "Theo picks the music"
+      },
+      "rules": [
+        { "after": "A", "text": "Whoever gets the bill gets the say.", "pointsTo": "A" },
+        { "after": "A", "text": "If you can fix it for yourself, don’t change it for everyone.", "pointsTo": "A" },
+        { "after": "B", "text": "Comfort beats cost.", "pointsTo": "B" },
+        { "after": "B", "text": "Shared space, shared controls.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except in someone else’s car",
+        "B": "except on the fifth time through"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Apple Branch",
+        "text": "Half of Walt’s apple tree hangs over Opal’s yard. She picks the apples on her side and bakes four pies.",
+        "A": "Opal keeps the apples",
+        "B": "The apples are Walt’s"
+      },
+      "later": {
+        "name": "The Open Wi-Fi",
+        "text": "Raj’s neighbour has Wi-Fi with no password. Raj has streamed nine seasons of a show on it. The neighbour keeps saying how slow it is.",
+        "A": "Raj may stay on it",
+        "B": "Raj gets his own"
+      },
+      "rules": [
+        { "after": "A", "text": "If it’s on your side, it’s yours.", "pointsTo": "A" },
+        { "after": "A", "text": "If they won’t miss it, it isn’t stealing.", "pointsTo": "B", "exception": "and neither is anything without a password" },
+        { "after": "B", "text": "Whoever looks after it owns it.", "pointsTo": "B" },
+        { "after": "B", "text": "Ask first, even if you’re sure they’d say yes.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except when there’s no password",
+        "B": "except after the first season"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Casserole Dish",
+        "text": "Ines returns Paul’s casserole dish after eight months. He never asked for it. He did buy a new one, and he sends her the bill.",
+        "A": "Ines pays",
+        "B": "Ines owes nothing"
+      },
+      "later": {
+        "name": "The Hoodie",
+        "text": "Kai left his favourite hoodie at Bea’s two years ago and never mentioned it. She wears it in her engagement photos. Now he wants it back.",
+        "A": "Bea gives it back",
+        "B": "It’s Bea’s hoodie now"
+      },
+      "rules": [
+        { "after": "A", "text": "Nobody should have to replace their own things.", "pointsTo": "A" },
+        { "after": "A", "text": "Keep it long enough and you’ve bought it.", "pointsTo": "B" },
+        { "after": "B", "text": "If you never ask for it back, you don’t need it.", "pointsTo": "B" },
+        { "after": "B", "text": "Give it back and you’re even.", "pointsTo": "A" }
+      ],
+      "exceptions": {
+        "A": "except when it’s a favourite hoodie",
+        "B": "except when it’s in the engagement photos"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Second Breakfast",
+        "text": "Miso the cat lives with Arlo. Every morning, Miso also has breakfast at Dot’s. Arlo asks her to stop.",
+        "A": "Dot has to stop",
+        "B": "Breakfast continues"
+      },
+      "later": {
+        "name": "The Four O’Clock Cookie",
+        "text": "The rule at home is no sugar before dinner. At Grandma’s, there is a cookie at four. The parents have asked her twice.",
+        "A": "No more cookies",
+        "B": "The cookies continue"
+      },
+      "rules": [
+        { "after": "A", "text": "Whoever pays for the checkups makes the rules.", "pointsTo": "A" },
+        { "after": "A", "text": "If you’re asked to stop, stop.", "pointsTo": "A" },
+        { "after": "B", "text": "Your house, your rules.", "pointsTo": "B" },
+        { "after": "B", "text": "The one eating gets a vote.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except right before dinner",
+        "B": "except at Grandma’s"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Fern",
+        "text": "Vic waters Noor’s plants for two weeks as a favour. The fern dies. It was the only one she mentioned by name.",
+        "A": "Vic buys a new fern",
+        "B": "Vic owes nothing"
+      },
+      "later": {
+        "name": "The Third Floor",
+        "text": "Lila moves into a third-floor walk-up. Her friends carry everything up in exchange for pizza. On the last flight of stairs, Dev drops the TV.",
+        "A": "Dev pays for the TV",
+        "B": "Lila is out a TV"
+      },
+      "rules": [
+        { "after": "A", "text": "You break it, you buy it.", "pointsTo": "A" },
+        { "after": "A", "text": "If you say yes, do it right.", "pointsTo": "A" },
+        { "after": "B", "text": "Favours don’t come with a warranty.", "pointsTo": "B" },
+        { "after": "B", "text": "If nobody gets paid, nobody pays.", "pointsTo": "A", "exception": "and pizza doesn’t count" }
+      ],
+      "exceptions": {
+        "A": "except when there’s pizza",
+        "B": "except on the last flight of stairs"
+      }
+    }
+  ]
+}

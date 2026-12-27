@@ -28,7 +28,7 @@
   <div class="board">
     <h1 aria-label="In the Matter of Knees">In the<br>matter of<br>kn<i>e</i>es</h1>
     <dl>
-      <dt>Courtroom 2</dt><dd>Hon. You</dd>
+      <dt>Courtroom 2</dt><dd id="hon">Hon. You</dd>
       <dt>Elevator</dt><dd>Use stairs</dd>
     </dl>
   </div>
@@ -36,7 +36,13 @@
     <p>Six tiny disputes need a ruling. Pick a side, then pick your reason.</p>
     <p>The reason becomes a rule with your name on it.</p>
     <p class="problem" id="problem" role="status"></p>
-    <div class="buttons" id="packs"><button class="go" data-pack="a" disabled>Take the bench</button></div>
+    <form id="start">
+      <label class="field"><span>Your name <small>Optional. It shows in links you share.</small></span>
+        <input name="judge" maxlength="24" autocomplete="nickname" autocapitalize="words" spellcheck="false"></label>
+      <label class="field"><span>Docket</span>
+        <select id="docket"><option value="a">A: Planes, cake and kittens</option></select></label>
+      <button class="go" disabled>Take the bench</button>
+    </form>
   </div>
 </main>
 

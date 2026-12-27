@@ -1,5 +1,6 @@
 {
   "id": "a",
+  "title": "Planes, cake and kittens",
   "pairs": [
     {
       "id": "1",
@@ -17,7 +18,7 @@
       },
       "rules": [
         { "after": "A", "text": "You control what you paid for.", "pointsTo": "A" },
-        { "after": "A", "text": "If it’s built to do that, it’s allowed.", "pointsTo": "B" },
+        { "after": "A", "text": "If it’s built to do that, it’s allowed.", "pointsTo": "B", "exception": "and so is anything in the daytime" },
         { "after": "B", "text": "Your comfort ends where someone else’s discomfort starts.", "pointsTo": "B" },
         { "after": "B", "text": "If someone asks politely, give way.", "pointsTo": "B" }
       ],
@@ -44,7 +45,7 @@
         { "after": "A", "text": "If nobody claims it, it’s up for grabs.", "pointsTo": "A" },
         { "after": "A", "text": "First come, first served.", "pointsTo": "A" },
         { "after": "B", "text": "Shared things get split evenly.", "pointsTo": "B" },
-        { "after": "B", "text": "Never take the last one without asking.", "pointsTo": "A" }
+        { "after": "B", "text": "Never take the last one without asking.", "pointsTo": "A", "exception": "or half of it either" }
       ],
       "exceptions": {
         "A": "except for leftovers",
@@ -91,7 +92,7 @@
         "B": "She should have told him"
       },
       "rules": [
-        { "after": "A", "text": "Kindness beats accuracy when nothing can be changed.", "pointsTo": "B" },
+        { "after": "A", "text": "Kindness beats accuracy when nothing can be changed.", "pointsTo": "B", "exception": "or when there’s a surprise to protect" },
         { "after": "A", "text": "White lies are fine if they’re meant well.", "pointsTo": "A" },
         { "after": "B", "text": "A direct question gets an honest answer.", "pointsTo": "B" },
         { "after": "B", "text": "Speak up if silence will embarrass them later.", "pointsTo": "B" }
@@ -118,7 +119,7 @@
       "rules": [
         { "after": "A", "text": "Nobody owns an idea.", "pointsTo": "A" },
         { "after": "A", "text": "Whoever uses it first gets it.", "pointsTo": "B" },
-        { "after": "B", "text": "What’s said in confidence is off limits.", "pointsTo": "A" },
+        { "after": "B", "text": "What’s said in confidence is off limits.", "pointsTo": "A", "exception": "and so is anything that wins a trophy" },
         { "after": "B", "text": "If you got it from someone, ask before using it.", "pointsTo": "B" }
       ],
       "exceptions": {

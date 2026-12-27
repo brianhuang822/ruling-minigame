@@ -27,6 +27,7 @@ export function problems(pack, id) {
   const pairs = Array.isArray(pack?.pairs) ? pack.pairs : [];
 
   need(pack?.id === id, `the pack’s id must be "${id}", like its file name`);
+  need(filled(pack?.title), 'title is missing');
   need(pairs.length === PAIRS, `needs ${PAIRS} pairs, has ${pairs.length}`);
   need(new Set(pairs.map(p => p?.id)).size === pairs.length, 'two pairs have the same id');
 
@@ -46,6 +47,7 @@ export function problems(pack, id) {
       need(['A', 'B'].includes(rule?.after), `${name}: after must be A or B`);
       need(['A', 'B'].includes(rule?.pointsTo), `${name}: pointsTo must be A or B`);
       need(/\S\.$/.test(rule?.text ?? ''), `${name}: text must be a sentence ending in a full stop`);
+      need(rule?.exception === undefined || /^(except|and|or) .*[^.\s]$/.test(rule.exception), `${name}: exception must start with “except”, “and” or “or” and have no full stop`);
     });
     for (const ruling of 'AB') {
       need(/^except .*[^.\s]$/.test(pair?.exceptions?.[ruling] ?? ''), `${at}: exceptions.${ruling} must start with “except” and have no full stop`);
@@ -83,10 +85,12 @@ export function quote(pair, letter) {
 }
 
 // move: f follows the rule, e makes an exception, o overturns it.
+// A rule can carry its own exception. It needs one when it only points to the later ruling by implication:
+// “If it’s built to do that, it’s allowed” stops the drums, so “except in the daytime” would stop them twice.
 export function decide(pair, letter, move) {
-  const { text, pointsTo } = ruleOf(pair, letter);
+  const { text, pointsTo, exception } = ruleOf(pair, letter);
   const ruling = move === 'f' ? pointsTo : other(pointsTo);
-  const clause = move === 'e' ? pair.exceptions[ruling] : '';
+  const clause = move === 'e' ? exception ?? pair.exceptions[ruling] : '';
   return { ruling, clause, struck: move === 'o', text: clause ? `${text.slice(0, -1)}, ${clause}.` : text };
 }
 
@@ -109,10 +113,24 @@ export function constitution(pack, letters, moves) {
   return { articles: all.filter(a => !a.struck), struck: all.filter(a => a.struck), judge: judge(count('f'), count('e'), count('o')) };
 }
 
-/* ── links ── */
+/* ── names and links ── */
 
-export const toLink = ({ id, letters, moves }) => `#v1.${id}.${letters}.${moves}`;
+export const NAME_LENGTH = 24;
+export function cleanName(name) {
+  // Drops invisible characters, apart from the two joiners that some scripts and emoji need.
+  const plain = String(name ?? '').replace(/(?![\u200C\u200D])\p{C}/gu, '').replace(/\s+/g, ' ').trim().replace(/^(judge|hon\.?) +/i, '');
+  return [...plain].slice(0, NAME_LENGTH).join('').trim();
+}
+
+// The name is an optional last part. Every character a chat app might cut off the end of a link is escaped.
+export function toLink({ id, letters, moves, name }) {
+  const safe = encodeURIComponent(cleanName(name)).replace(/[!'()*.~_-]/g, c => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  return `#v1.${id}.${letters}.${moves}${safe && `.${safe}`}`;
+}
 export function fromLink(hash) {
-  const m = /^#v1\.([a-z])\.([a-d]{6})\.([feo]{6})$/.exec(hash);
-  return m && { id: m[1], letters: m[2], moves: m[3] };
+  const m = /^#v1\.([a-z])\.([a-d]{6})\.([feo]{6})(?:\.([^.]*))?$/.exec(hash);
+  if (!m) return null;
+  let name = '';
+  try { name = cleanName(decodeURIComponent(m[4] ?? '')); } catch { /* a cut-off name: show the result without it */ }
+  return { id: m[1], letters: m[2], moves: m[3], name };
 }
