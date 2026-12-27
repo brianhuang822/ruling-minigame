@@ -1,0 +1,155 @@
+{
+  "id": "a",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "Recline v. Knees",
+        "text": "Six-hour flight. Dana reclines fully. The man behind can’t open his laptop and wants her upright.",
+        "A": "Dana may recline",
+        "B": "Dana sits up"
+      },
+      "later": {
+        "name": "Drums v. Sleep",
+        "text": "Marcus owns his condo and drums at 2 pm. The nurse downstairs works nights, sleeps until four, and left a very polite note.",
+        "A": "The drums continue",
+        "B": "The drums stop"
+      },
+      "rules": [
+        { "after": "A", "text": "You control what you paid for.", "pointsTo": "A" },
+        { "after": "A", "text": "If it’s built to do that, it’s allowed.", "pointsTo": "B" },
+        { "after": "B", "text": "Your comfort ends where someone else’s discomfort starts.", "pointsTo": "B" },
+        { "after": "B", "text": "If someone asks politely, give way.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except in the daytime",
+        "B": "except when someone is trying to sleep"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Last Slice",
+        "text": "Four friends, eight slices. Sam, who has had three, takes the last one while the others talk.",
+        "A": "Sam keeps it",
+        "B": "Sam was wrong"
+      },
+      "later": {
+        "name": "The Office Cake",
+        "text": "Leftover cake in the office kitchen, no note. Tom takes half of it home for his kids.",
+        "A": "Tom is fine",
+        "B": "Tom owes the office a cake"
+      },
+      "rules": [
+        { "after": "A", "text": "If nobody claims it, it’s up for grabs.", "pointsTo": "A" },
+        { "after": "A", "text": "First come, first served.", "pointsTo": "A" },
+        { "after": "B", "text": "Shared things get split evenly.", "pointsTo": "B" },
+        { "after": "B", "text": "Never take the last one without asking.", "pointsTo": "A" }
+      ],
+      "exceptions": {
+        "A": "except for leftovers",
+        "B": "except when you take half"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Airport Promise",
+        "text": "In March, Ken said “sure, I’ll drive you.” The flight is Friday. On Tuesday he is given concert tickets for Friday.",
+        "A": "Ken drives",
+        "B": "Ken is off the hook"
+      },
+      "later": {
+        "name": "The Someday Kitten",
+        "text": "Mia once told her nephew, seven, “one day I’ll get you a kitten.” He has picked one out. Its name is Gravy.",
+        "A": "Mia owes him Gravy",
+        "B": "No kitten"
+      },
+      "rules": [
+        { "after": "A", "text": "A yes is a yes, however casual.", "pointsTo": "A" },
+        { "after": "A", "text": "If someone planned around your word, you owe it.", "pointsTo": "A" },
+        { "after": "B", "text": "Casual offers expire.", "pointsTo": "B" },
+        { "after": "B", "text": "You can back out with fair notice.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except when it was promised to a child",
+        "B": "except when a living animal is involved"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Haircut",
+        "text": "Jo asks if her haircut looks good. It does not. Her friend says “I love it.” Jo posts forty photos.",
+        "A": "The friend did right",
+        "B": "Jo was owed the truth"
+      },
+      "later": {
+        "name": "The Surprise Party",
+        "text": "Eli asks, “Are you throwing me a party?” His wife says no. He walks into it in sweatpants, in front of sixty people.",
+        "A": "She did right",
+        "B": "She should have told him"
+      },
+      "rules": [
+        { "after": "A", "text": "Kindness beats accuracy when nothing can be changed.", "pointsTo": "B" },
+        { "after": "A", "text": "White lies are fine if they’re meant well.", "pointsTo": "A" },
+        { "after": "B", "text": "A direct question gets an honest answer.", "pointsTo": "B" },
+        { "after": "B", "text": "Speak up if silence will embarrass them later.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except to protect a surprise",
+        "B": "except when cameras are involved"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Baby Name",
+        "text": "Ana told her sister, in secret, the name she had picked. The sister gave birth first and used it.",
+        "A": "The sister may keep it",
+        "B": "The sister wronged her"
+      },
+      "later": {
+        "name": "The Chili",
+        "text": "Rob asked what was in Lena’s chili. She told him everything and never called it a secret. He entered it in the office contest and won.",
+        "A": "Rob keeps the trophy",
+        "B": "The trophy is Lena’s"
+      },
+      "rules": [
+        { "after": "A", "text": "Nobody owns an idea.", "pointsTo": "A" },
+        { "after": "A", "text": "Whoever uses it first gets it.", "pointsTo": "B" },
+        { "after": "B", "text": "What’s said in confidence is off limits.", "pointsTo": "A" },
+        { "after": "B", "text": "If you got it from someone, ask before using it.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except when they told you freely",
+        "B": "except when there’s a trophy"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Umbrella",
+        "text": "Omar borrowed Nia’s umbrella and held it properly. A freak gust destroyed it.",
+        "A": "Omar buys a new one",
+        "B": "Nobody owes anything"
+      },
+      "later": {
+        "name": "The Flat Tire",
+        "text": "Kim borrowed a friend’s car. A tire that was already bald blew on the highway.",
+        "A": "Kim pays",
+        "B": "The friend pays"
+      },
+      "rules": [
+        { "after": "A", "text": "If it’s in your hands, it’s on you.", "pointsTo": "A" },
+        { "after": "A", "text": "Return things as you found them.", "pointsTo": "A" },
+        { "after": "B", "text": "No fault, no debt.", "pointsTo": "B" },
+        { "after": "B", "text": "Only lend what you can afford to lose.", "pointsTo": "B" }
+      ],
+      "exceptions": {
+        "A": "except when you were the one driving",
+        "B": "except when it was already falling apart"
+      }
+    }
+  ]
+}
