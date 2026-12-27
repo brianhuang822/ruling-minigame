@@ -1,0 +1,156 @@
+{
+  "id": "d",
+  "title": "Soup, snakes and karaoke",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "Free Parking",
+        "text": "On Gus’s board, landing on Free Parking wins the whole pot. Ivy finds this out the moment Gus lands on it. It is not in the rule book.",
+        "A": "Gus takes the pot",
+        "B": "The pot goes back"
+      },
+      "later": {
+        "name": "Dad’s Chair",
+        "text": "Dad has sat in the same chair every Sunday for nineteen years. Eddie, the new boyfriend, is halfway through his soup in it. Nobody warned him.",
+        "A": "Eddie moves",
+        "B": "Eddie finishes his soup"
+      },
+      "rules": [
+        { "after": "A", "text": "House rules beat the rule book.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Don’t change the rules halfway through.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "If nobody wrote it down, it doesn’t count.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Nobody loses to a rule they never heard of.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when Dad is standing there",
+        "B": "except when there’s soup"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Group Gift",
+        "text": "The group chat settles on $40 each for Pat’s birthday. Everyone sends a thumbs up, apart from Sol, who reads it and says nothing.",
+        "A": "Sol owes $40",
+        "B": "Sol owes nothing"
+      },
+      "later": {
+        "name": "The Snake",
+        "text": "Jas messages the roommates: “Getting a snake unless anyone objects.” Two send hearts. Moe reads it and says nothing. Kevin is here now, and he is two metres long.",
+        "A": "Kevin stays",
+        "B": "Kevin goes"
+      },
+      "rules": [
+        { "after": "A", "text": "Silence is a yes.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If everyone else is in, you’re in.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Only a yes is a yes.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Always check with the quiet one.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when it already has a name",
+        "B": "except when it’s a snake"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Karaoke Song",
+        "text": "Bev has closed every karaoke night for six years with the same power ballad. Tonight a newcomer, Cy, signs up for it first.",
+        "A": "Cy sings it",
+        "B": "Cy picks another song"
+      },
+      "later": {
+        "name": "Two Biscuits",
+        "text": "Meg’s old dog is called Biscuit. The new neighbours have just named their puppy Biscuit. At the park, one shout brings both.",
+        "A": "The puppy stays Biscuit",
+        "B": "The puppy gets a new name"
+      },
+      "rules": [
+        { "after": "A", "text": "Whoever got there first gets it.", "pointsTo": "B", "lean": "book" },
+        { "after": "A", "text": "There’s room for two.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Seniority counts.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Don’t take the thing someone is known for.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when the puppy already answers to it",
+        "B": "except when both of them come running"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Loud Whisper",
+        "text": "Trivia night. The next table whispers too loudly. Nell’s team has no idea, hears the answer and writes it down.",
+        "A": "The point counts",
+        "B": "No point for Nell"
+      },
+      "later": {
+        "name": "The Five-Dollar Lamp",
+        "text": "At a garage sale, a retired teacher sells Hal a lamp for five dollars and pours him a lemonade. Hal has studied lamps for years. This one is worth four thousand. He keeps a very straight face.",
+        "A": "Hal keeps the lamp",
+        "B": "Hal goes back with the news"
+      },
+      "rules": [
+        { "after": "A", "text": "It’s not your job to protect the other side.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Luck is part of the fun.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "The win goes to whoever did the homework.", "pointsTo": "A", "lean": "book" },
+        { "after": "B", "text": "If you’d hide how you did it, don’t do it.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except at a garage sale",
+        "B": "except when there’s free lemonade"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Group Photo",
+        "text": "Kit posts the best group photo of the year. Everyone looks incredible, apart from Al, who is mid-sneeze. Al wants it gone.",
+        "A": "The photo stays up",
+        "B": "The photo comes down"
+      },
+      "later": {
+        "name": "The Villain",
+        "text": "Vera’s hit novel has a villain with her cousin Ned’s laugh, haircut and exact car. Ned’s mother noticed first. Ned is not taking it well.",
+        "A": "The villain stays",
+        "B": "The villain gets a new car"
+      },
+      "rules": [
+        { "after": "A", "text": "Whoever made it decides.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If everyone else loves it, let it be.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "You need a yes from everyone in it.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "If it hurts one person, it isn’t funny.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except in fiction",
+        "B": "except when their mother can tell"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Tattoo",
+        "text": "“If the Leafs win the Cup, I’ll get your name tattooed,” Stu tells a friend. Everybody laughs. Nobody shakes on it. The Leafs win the Cup.",
+        "A": "Stu gets the tattoo",
+        "B": "No tattoo"
+      },
+      "later": {
+        "name": "The Million-Dollar Peas",
+        "text": "Uncle Ray bets Edie, five, a million dollars that she can’t finish her peas. The whole table laughs. Edie makes him shake on it. She finishes her peas.",
+        "A": "Ray owes a million dollars",
+        "B": "Ray owes her nothing"
+      },
+      "rules": [
+        { "after": "A", "text": "A bet is a bet.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If they did their part, do yours.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "It’s not a bet until you shake on it.", "pointsTo": "A", "lean": "book", "exception": "and never for a million dollars" },
+        { "after": "B", "text": "If it got a laugh, it was a joke.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when you’re five",
+        "B": "except for a million dollars"
+      }
+    }
+  ]
+}

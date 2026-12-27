@@ -6,6 +6,7 @@ import * as c from '../core.js';
 
 const read = id => JSON.parse(fs.readFileSync(new URL(`../packs/${id}.json`, import.meta.url)));
 const pack = read('a');
+const packs = () => fs.readdirSync(new URL('../packs/', import.meta.url)).map(f => read(f.slice(0, -5)));
 
 // Typed from the brief, not read from the pack, so a slip in the JSON shows up here.
 const POINTS = ['ABBB', 'AABA', 'AABB', 'BABB', 'ABAB', 'AABB'];
@@ -50,23 +51,47 @@ test('all 24 rules through all three moves give the right ruling, clause and str
   assert.equal(c.decide(pack.pairs[0], 'b', 'e').text, 'If it’s built to do that, it’s allowed, and so is anything in the daytime.');
 });
 
-test('every F, E and O that adds up to six reaches exactly one ending', () => {
-  // The same table rewritten as conditions that don’t depend on the order they’re checked in.
+test('every F, E and O that adds up to six reaches exactly one row of the map', () => {
+  // The table from the brief, rewritten as conditions that don’t depend on the order they’re checked in.
   const only = {
-    'The Textualist': f => f === 6,
-    'The Weathervane': (f, e, o) => o >= 3,
-    'The Loophole Architect': (f, e) => e >= 4,
-    'The Institutionalist': f => f === 4 || f === 5,
-    'The Reasonable Person': (f, e, o) => f <= 3 && e <= 3 && o <= 2,
+    textualist: f => f === 6,
+    weathervane: (f, e, o) => o >= 3,
+    architect: (f, e) => e >= 4,
+    institutionalist: f => f === 4 || f === 5,
+    reasonable: (f, e, o) => f <= 3 && e <= 3 && o <= 2,
   };
   const seen = {};
   for (let f = 0; f <= 6; f++) for (let e = 0; f + e <= 6; e++) {
-    const o = 6 - f - e, names = Object.keys(only).filter(n => only[n](f, e, o));
-    assert.equal(names.length, 1, `${f}/${e}/${o}: ${names}`);
-    assert.equal(c.judge(f, e, o).name, names[0], `${f}/${e}/${o}`);
-    seen[names[0]] = (seen[names[0]] ?? 0) + 1;
+    const o = 6 - f - e, rows = Object.keys(only).filter(n => only[n](f, e, o));
+    assert.equal(rows.length, 1, `${f}/${e}/${o}: ${rows}`);
+    assert.equal(c.rowFor(f, e, o), rows[0], `${f}/${e}/${o}`);
+    seen[rows[0]] = (seen[rows[0]] ?? 0) + 1;
   }
-  assert.deepEqual(seen, { 'The Weathervane': 10, 'The Loophole Architect': 6, 'The Reasonable Person': 6, 'The Institutionalist': 5, 'The Textualist': 1 });
+  assert.deepEqual(seen, { weathervane: 10, architect: 6, reasonable: 6, institutionalist: 5, textualist: 1 });
+});
+
+test('fifteen archetypes, all different, and every docket can reach every one', () => {
+  const types = c.ROWS.flatMap(r => r.types);
+  assert.equal(types.length, 15);
+  for (const part of [0, 1]) assert.equal(new Set(types.map(t => t[part])).size, 15);
+  // The five kinds of judge in the brief are the middle column.
+  assert.deepEqual(c.ROWS.map(r => r.types[1][0]).sort(), ['The Institutionalist', 'The Loophole Architect', 'The Reasonable Person', 'The Textualist', 'The Weathervane']);
+
+  const moves = ['ffffff', 'fffffe', 'ffeeoo', 'eeeeff', 'oooooo'];
+  for (const p of packs()) {
+    const reached = new Set();
+    for (let hearts = 0; hearts <= 6; hearts++) {
+      const letters = p.pairs.map((pair, i) => 'abcd'[pair.rules.findIndex(r => r.lean === (i < hearts ? 'heart' : 'book'))]).join('');
+      moves.forEach((m, row) => {
+        const { judge, tally } = c.constitution(p, letters, m);
+        assert.equal(tally.hearts, hearts);
+        assert.deepEqual([judge.row, judge.column], [row, hearts < 3 ? 0 : hearts === 3 ? 1 : 2]);
+        assert.equal(judge.name, c.ROWS[judge.row].types[judge.column][0]);
+        reached.add(judge.name);
+      });
+    }
+    assert.equal(reached.size, 15, p.id);
+  }
 });
 
 test('over 1,000 shuffles, a pair always has at least three cases between it', () => {
@@ -101,10 +126,11 @@ test('a second pack is found as soon as its file exists', async () => {
 });
 
 test('every pack passes the validator, and the validator catches broken ones', () => {
-  const all = fs.readdirSync(new URL('../packs/', import.meta.url)).map(f => f.slice(0, -5));
-  for (const id of all) assert.deepEqual(c.problems(read(id), id), [], id);
-  const cases = all.flatMap(id => read(id).pairs.flatMap(p => [p.first.name, p.later.name]));
+  const all = packs().sort((x, y) => (x.id < y.id ? -1 : 1));
+  all.forEach((p, i) => assert.deepEqual(c.problems(p, 'abcdefghijklmnopqrstuvwxyz'[i]), [], p.id));
+  const pairs = all.flatMap(p => p.pairs), cases = pairs.flatMap(p => [p.first.name, p.later.name]), rules = pairs.flatMap(p => p.rules.map(r => r.text));
   assert.equal(new Set(cases).size, cases.length, 'two cases share a name');
+  assert.equal(new Set(rules).size, rules.length, 'two rules are the same');
   const broken = (change, message) => {
     const p = structuredClone(pack);
     change(p);
@@ -120,6 +146,9 @@ test('every pack passes the validator, and the validator catches broken ones', (
   broken(p => { p.pairs.pop(); }, /needs 6 pairs, has 5/);
   broken(p => { p.id = 'b'; }, /id must be "a"/);
   broken(p => { delete p.title; }, /title is missing/);
+  broken(p => { delete p.pairs[3].rules[0].lean; }, /pair 4, rule a: lean must be book or heart/);
+  broken(p => { p.pairs[0].rules[0].lean = 'heart'; }, /needs 12 book rules and 12 heart rules, so results don’t tilt, has 11 book/);
+  broken(p => { for (const r of p.pairs[0].rules) r.lean = 'heart'; }, /pair 1: needs at least one book rule/);
   broken(p => { p.pairs[0].rules[1].exception = 'in the daytime.'; }, /pair 1, rule b: exception/);
   for (const junk of [null, [], {}, { id: 'a', pairs: [null, 1, {}] }]) assert.ok(c.problems(junk, 'a').length);
 });
@@ -128,7 +157,7 @@ test('shared links survive a round trip, and damaged ones are refused', () => {
   const hash = '#v1.a.acbdca.ffeofe', back = c.fromLink(hash);
   assert.deepEqual(back, { id: 'a', letters: 'acbdca', moves: 'ffeofe', name: '' });
   assert.equal(c.toLink(back), hash);
-  const { articles, struck, judge } = c.constitution(pack, back.letters, back.moves);
+  const { articles, struck, judge, tally } = c.constitution(pack, back.letters, back.moves);
   assert.deepEqual(articles.map(a => a.text), [
     'You control what you paid for.',
     'Shared things get split evenly.',
@@ -137,6 +166,8 @@ test('shared links survive a round trip, and damaged ones are refused', () => {
     'If it’s in your hands, it’s on you, except when it was already falling apart.',
   ]);
   assert.deepEqual(struck.map(a => a.text), ['Speak up if silence will embarrass them later.']);
+  // Rules 1a, 2c and 6a go by the book, 3b, 4d and 5c by the heart, so this lands in the middle column.
+  assert.deepEqual(tally, { f: 3, e: 2, o: 1, hearts: 3 });
   assert.equal(judge.name, 'The Reasonable Person');
   for (const bad of ['', '#', '#v2.a.acbdca.ffeofe', '#v1.a.acbdc.ffeofe', '#v1.a.acbdce.ffeofe', '#v1.a.acbdca.ffeofx', '#v1.../x.acbdca.ffeofe', '#v1.a.acbdca.ffeofe.Brian.x']) assert.equal(c.fromLink(bad), null, bad);
 });

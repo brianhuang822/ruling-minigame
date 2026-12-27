@@ -17,10 +17,10 @@
         "B": "Finn pays less"
       },
       "rules": [
-        { "after": "A", "text": "An even split is the price of good company.", "pointsTo": "A" },
-        { "after": "A", "text": "If you didn’t object at the start, you agreed.", "pointsTo": "A" },
-        { "after": "B", "text": "Pay for what you got.", "pointsTo": "B" },
-        { "after": "B", "text": "Whoever got the best part pays more.", "pointsTo": "B" }
+        { "after": "A", "text": "An even split is the price of good company.", "pointsTo": "A", "lean": "heart" },
+        { "after": "A", "text": "If you didn’t object at the start, you agreed.", "pointsTo": "A", "lean": "book" },
+        { "after": "B", "text": "Pay for what you got.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Whoever got the best part pays more.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when someone shows up last",
@@ -42,10 +42,10 @@
         "B": "Luke owes the bride an apology"
       },
       "rules": [
-        { "after": "A", "text": "If it isn’t written down, it isn’t a rule.", "pointsTo": "A" },
-        { "after": "A", "text": "Only the bride and groom get to be offended.", "pointsTo": "B" },
-        { "after": "B", "text": "Some rules don’t need writing down.", "pointsTo": "B" },
-        { "after": "B", "text": "Don’t upstage people on their own day.", "pointsTo": "B" }
+        { "after": "A", "text": "If it isn’t written down, it isn’t a rule.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Only the bride and groom get to be offended.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "Some rules don’t need writing down.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Don’t upstage people on their own day.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when the answer is yes",
@@ -67,10 +67,10 @@
         "B": "The roommate should have kept quiet"
       },
       "rules": [
-        { "after": "A", "text": "Once it’s out, it’s out.", "pointsTo": "A" },
-        { "after": "A", "text": "If you cared, you’d have seen it by now.", "pointsTo": "A" },
-        { "after": "B", "text": "Ask who’s seen it before you talk.", "pointsTo": "B" },
-        { "after": "B", "text": "After a week, it’s fair game.", "pointsTo": "A" }
+        { "after": "A", "text": "Once it’s out, it’s out.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If you cared, you’d have seen it by now.", "pointsTo": "A", "lean": "book" },
+        { "after": "B", "text": "Ask who’s seen it before you talk.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "After a week, it’s fair game.", "pointsTo": "A", "lean": "book" }
       ],
       "exceptions": {
         "A": "except when it’s from 1995",
@@ -92,10 +92,10 @@
         "B": "Rhea buys it back"
       },
       "rules": [
-        { "after": "A", "text": "A gift is yours to do what you like with.", "pointsTo": "A" },
-        { "after": "A", "text": "Better used than kept in a drawer.", "pointsTo": "A" },
-        { "after": "B", "text": "Keep the gift, keep the friend.", "pointsTo": "B" },
-        { "after": "B", "text": "It’s only wrong if they find out.", "pointsTo": "A" }
+        { "after": "A", "text": "A gift is yours to do what you like with.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Better used than kept in a drawer.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Keep the gift, keep the friend.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "It’s only wrong if they find out.", "pointsTo": "A", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when someone offers $900",
@@ -117,10 +117,10 @@
         "B": "Bo should have lined up"
       },
       "rules": [
-        { "after": "A", "text": "If nobody objects, go ahead.", "pointsTo": "B", "exception": "and honking doesn’t count" },
-        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "A" },
-        { "after": "B", "text": "A line is a line.", "pointsTo": "B" },
-        { "after": "B", "text": "Being late is your own problem.", "pointsTo": "B" }
+        { "after": "A", "text": "If nobody objects, go ahead.", "pointsTo": "B", "lean": "heart", "exception": "and honking doesn’t count" },
+        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "A line is a line.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Being late is your own problem.", "pointsTo": "B", "lean": "book" }
       ],
       "exceptions": {
         "A": "except when there’s a sign",
@@ -142,10 +142,10 @@
         "B": "Quinn hands it back"
       },
       "rules": [
-        { "after": "A", "text": "Finders keepers.", "pointsTo": "A" },
-        { "after": "A", "text": "Once you’re out the door, it’s settled.", "pointsTo": "B", "exception": "or once you’ve opened the sauce" },
-        { "after": "B", "text": "If it isn’t yours, give it back.", "pointsTo": "B" },
-        { "after": "B", "text": "If you notice, you have to say so.", "pointsTo": "B" }
+        { "after": "A", "text": "Finders keepers.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Once you’re out the door, it’s settled.", "pointsTo": "B", "lean": "book", "exception": "or once you’ve opened the sauce" },
+        { "after": "B", "text": "If it isn’t yours, give it back.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "If you notice, you have to say so.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when it’s a nugget",

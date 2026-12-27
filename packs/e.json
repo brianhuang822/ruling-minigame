@@ -1,0 +1,156 @@
+{
+  "id": "e",
+  "title": "Geese, ghosts and fries",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "The Tidy Ghost",
+        "text": "Tara signs a one-year lease. Then the landlord mentions the ghost. It mostly does the dishes.",
+        "A": "Tara gets out of the lease",
+        "B": "Tara lives with the ghost"
+      },
+      "later": {
+        "name": "The Rooster",
+        "text": "Beth sells her house. The listing says “lively mornings.” At 4:50 am on day one, the buyer meets the rooster next door.",
+        "A": "Beth should have said so",
+        "B": "The buyer lives with the rooster"
+      },
+      "rules": [
+        { "after": "A", "text": "Put the bad news in writing.", "pointsTo": "B", "lean": "book", "exception": "and don’t call it ‘lively’" },
+        { "after": "A", "text": "Nobody should find out the hard way.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "You signed it, you live with it.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Live and let live.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except before 5 am",
+        "B": "except when the listing hinted at it"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Goose",
+        "text": "A goose is nesting against the front door of a café. The owner needs the door. The goose has made its position clear.",
+        "A": "The goose stays",
+        "B": "The goose moves along"
+      },
+      "later": {
+        "name": "The Cat on the Lap",
+        "text": "It is Meera’s turn to do the dishes. The cat has just fallen asleep on her lap. Everyone else has already done their share.",
+        "A": "Meera is excused",
+        "B": "Meera does the dishes"
+      },
+      "rules": [
+        { "after": "A", "text": "Squatters have rights.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Never move someone who’s comfortable.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Work comes first.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Don’t make everyone else work around you.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when something is purring",
+        "B": "except on dish night"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Parrot",
+        "text": "Faye’s parrot repeats everything. At dinner it announces, in Faye’s voice, what she really thinks of Craig’s potato salad. Craig says nothing.",
+        "A": "Faye owes Craig an apology",
+        "B": "Faye never said a word"
+      },
+      "later": {
+        "name": "The Four-Year-Old",
+        "text": "“Daddy hides when you ring the bell,” Dale’s daughter, four, tells the neighbour. The neighbour turns to Dale and asks if that’s true.",
+        "A": "Dale comes clean",
+        "B": "Dale changes the subject"
+      },
+      "rules": [
+        { "after": "A", "text": "If it came from you, you said it.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Own it before it gets worse.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "You only have to answer if they ask.", "pointsTo": "A", "lean": "book" },
+        { "after": "B", "text": "Everyone’s allowed to grumble at home.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when there’s a four-year-old in the room",
+        "B": "except when nobody can prove it"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Candy Tax",
+        "text": "Gwen, six, comes home on Halloween with 94 candies. Her dad, who carried the bag, eats eleven and calls it a tax. Gwen’s lip is wobbling.",
+        "A": "The tax stands",
+        "B": "Dad pays her back"
+      },
+      "later": {
+        "name": "The Fries",
+        "text": "Nora, who drove, says she isn’t hungry and doesn’t want fries. Then she eats half of Ed’s. Ed is about to say something.",
+        "A": "Nora keeps eating",
+        "B": "Nora buys more fries"
+      },
+      "rules": [
+        { "after": "A", "text": "If you helped, you get a cut.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If you love someone, they get some of your snacks.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "If you want some, get your own.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "If it’ll end in tears, let it go.", "pointsTo": "A", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except with fries",
+        "B": "except when someone said they weren’t hungry"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Escaped Vacuum",
+        "text": "Jude’s robot vacuum gets out, crosses the hall and eats Fern’s earring. It also does a lovely job on her rug.",
+        "A": "Jude buys an earring",
+        "B": "They call it even"
+      },
+      "later": {
+        "name": "The Prize Pumpkin",
+        "text": "Otto the dog digs up next door’s prize pumpkin, a week before the fair. Under it is the wedding ring the neighbour lost in 2009.",
+        "A": "Otto’s owner pays for the pumpkin",
+        "B": "They call it even"
+      },
+      "rules": [
+        { "after": "A", "text": "If it’s yours, so is its mess.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Sorry means fixing it.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Count the good with the bad.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Be nice about accidents.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except a week before the fair",
+        "B": "except when a wedding ring turns up"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Kids’ Menu",
+        "text": "Bram was born on February 29. He is 40, has had ten birthdays, and would like the kids’ menu. It says “12 and under.”",
+        "A": "Bram gets the kids’ menu",
+        "B": "Bram orders like an adult"
+      },
+      "later": {
+        "name": "The Senior Tortoise",
+        "text": "The museum is free for anyone over 65. Lottie asks for one adult ticket, and one free one for her tortoise, who is 82.",
+        "A": "The tortoise gets in free",
+        "B": "No tortoise"
+      },
+      "rules": [
+        { "after": "A", "text": "If the sign says so, it’s so.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Let people have their fun.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Age goes by years, not birthdays.", "pointsTo": "A", "lean": "book" },
+        { "after": "B", "text": "Be kind to whoever’s working the counter.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when your guest is 82",
+        "B": "except for reptiles"
+      }
+    }
+  ]
+}

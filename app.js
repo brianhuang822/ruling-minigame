@@ -1,4 +1,4 @@
-import { PAIRS, LETTERS, findPacks, problems, docket, quote, decide, constitution, cleanName, toLink, fromLink } from './core.js';
+import { PAIRS, LETTERS, ROWS, COLUMNS, findPacks, problems, docket, quote, decide, constitution, cleanName, toLink, fromLink } from './core.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -189,8 +189,23 @@ $('bench').addEventListener('click', e => {
 
 /* ── constitution ── */
 
+// All fifteen archetypes, with this judge's stamped.
+function map({ row, column }, { f, e, o, hearts }, title) {
+  const short = name => esc(name.replace('The ', '')).replace(/(Institution|Revolution)/, '$1&shy;'); // where to break on a narrow phone
+  const cell = (name, here) => (here ? `<td aria-current="true"><span class="stamp">${short(name)}</span></td>` : `<td>${short(name)}</td>`);
+  return `<section class="paper map">
+    <h2>${esc(title)}</h2>
+    <p>Six rules: ${f} followed, ${e} amended, ${o} overturned.<br>Six reasons: ${PAIRS - hearts} by the book, ${hearts} from the heart.</p>
+    <table>
+      <thead><tr>${COLUMNS.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+      ${ROWS.map((r, y) => `<tbody><tr><th colspan="3" scope="rowgroup">${r.label}</th></tr>
+        <tr>${r.types.map(([name], x) => cell(name, y === row && x === column)).join('')}</tr></tbody>`).join('')}
+    </table>
+  </section>`;
+}
+
 async function renderConstitution(from, link, mine) {
-  const { articles, struck, judge } = constitution(from, link.letters, link.moves), name = cleanName(link.name);
+  const { articles, struck, judge, tally } = constitution(from, link.letters, link.moves), name = cleanName(link.name);
   const title = name ? `The constitution of Judge ${name}` : mine ? 'Your constitution' : 'Another judge’s constitution';
   const source = a => `<p class="from">${esc(a.first)}. ${a.struck ? 'Overturned' : a.clause ? 'Amended' : 'Followed'} in ${esc(a.later)}.</p>`;
   const packs = mine ? await allPacks() : [];
@@ -205,6 +220,7 @@ async function renderConstitution(from, link, mine) {
       ${struck.length ? `<h2>Struck out</h2><ol class="gone">${struck.map(a => `<li><p class="held"><del>${esc(a.text)}</del></p>${source(a)}</li>`).join('')}</ol>` : ''}
     </article>
     <section class="plate"><p>${name ? `Judge ${esc(name)} is` : mine ? 'You are' : 'This judge is'}</p><h2>${esc(judge.name)}</h2><p>${esc(judge.line)}</p></section>
+    ${map(judge, tally, name ? `Where Judge ${name} landed` : mine ? 'Where you landed' : 'Where this judge landed')}
     <div class="after">
       ${mine
         ? `<div class="buttons"><button class="go" id="copy">Copy link</button><button class="plain" id="share" ${navigator.share ? '' : 'hidden'}>Share</button>
