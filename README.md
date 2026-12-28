@@ -18,7 +18,7 @@ A shared link is `#v1.<pack>.<six rule letters a–d>.<six moves f, e or o>`, bo
 
 Two things place a judge on a map of fifteen archetypes, both in `core.js`:
 
-- The row is how firmly they held to their own rules, from the number followed (F), amended (E) and overturned (O). The first match wins: F = 6, O ≥ 3, E ≥ 4, F ≥ 4, anything else.
+- The row is what they mostly did with their own rules, from the number followed (F), amended (E) and overturned (O). The first match wins: F = 6, O ≥ 3, E ≥ 4, F ≥ 4, anything else.
 - The column is what their six reasons cared about. Each rule leans to the `book` or the `heart`: up to two heart rules is by the book, three is a bit of both, four or more is from the heart.
 
 ## Run and test
@@ -33,11 +33,12 @@ Two things place a judge on a map of fifteen archetypes, both in `core.js`:
 2. Write six pairs. Each has a `first` and a `later` case, four `rules` and two `exceptions`.
    - `after` is the first ruling that offers the rule, two for A and two for B.
    - `pointsTo` is the ruling it leads to in the later case.
-   - `lean` is `book` if the rule is about what was agreed, owned or written, and `heart` if it is about how people feel. A pack needs twelve of each, with both in every pair.
+   - `lean` is `book` if the rule is about rules, deals or ownership, and `heart` if it is about how people feel. Each ruling offers one of each, so the player's reason decides the column and not the side they took.
+   - `because` is optional: a short sentence counsel adds when the later case falls outside the rule, such as “He hasn’t found out.” after “It’s only wrong if they find out.”
    - `exceptions.A` is the clause added when the player makes an exception by ruling A, and `exceptions.B` when they rule B.
-   - `exception` on a rule replaces the shared clause. Use it when the rule only leads to the later ruling by implication, or the clause reads backwards: “If it’s built to do that, it’s allowed” stops the drums, so its exception is “and so is anything in the daytime”.
+   - `exception` on a rule replaces the shared clause. Use it when the shared clause would read wrongly: “You only have to answer if they ask, except when nobody can prove it” would make Dale answer more, so that rule has “and not even then if nobody can prove it”.
 3. Run the validator.
 
 The site finds the file by itself and adds it to the docket list. It asks for each letter in turn until one is missing, so don't skip letters, and expect one harmless 404 in the browser console.
 
-Once people have shared links, don't reorder a pack's pairs or rules: the links point to them by position.
+Once people have shared links, don't reorder a pack's pairs or rules, or change a rule's lean: old links would show a different result.

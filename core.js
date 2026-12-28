@@ -2,7 +2,7 @@
 
 export const PAIRS = 6;
 export const LETTERS = 'abcd';
-export const LEANS = ['book', 'heart']; // what a rule cares about: what was agreed, or how people feel
+export const LEANS = ['book', 'heart']; // what a rule cares about: rules, deals and ownership, or how people feel
 export const GAP = 3; // the fewest cases heard between a first case and its later one
 
 const other = ruling => (ruling === 'A' ? 'B' : 'A');
@@ -40,8 +40,9 @@ export function problems(pack, id) {
     }
     const rules = Array.isArray(pair?.rules) ? pair.rules : [];
     for (const ruling of 'AB') {
-      const n = rules.filter(r => r?.after === ruling).length;
+      const offered = rules.filter(r => r?.after === ruling), n = offered.length;
       need(n === 2, `${at}: needs two rules after ruling ${ruling}, has ${n}`);
+      need(n !== 2 || LEANS.every(lean => offered.some(r => r.lean === lean)), `${at}: ruling ${ruling} needs one book rule and one heart rule`);
     }
     rules.forEach((rule, k) => {
       const name = `${at}, rule ${LETTERS[k] ?? k + 1}`;
@@ -49,15 +50,13 @@ export function problems(pack, id) {
       need(['A', 'B'].includes(rule?.pointsTo), `${name}: pointsTo must be A or B`);
       need(/\S\.$/.test(rule?.text ?? ''), `${name}: text must be a sentence ending in a full stop`);
       need(LEANS.includes(rule?.lean), `${name}: lean must be ${LEANS.join(' or ')}`);
+      need(rule?.because === undefined || /\S\.$/.test(rule.because), `${name}: because must be a sentence ending in a full stop`);
       need(rule?.exception === undefined || /^(except|and|or) .*[^.\s]$/.test(rule.exception), `${name}: exception must start with “except”, “and” or “or” and have no full stop`);
     });
-    for (const lean of LEANS) need(rules.some(r => r?.lean === lean), `${at}: needs at least one ${lean} rule`);
     for (const ruling of 'AB') {
       need(/^except .*[^.\s]$/.test(pair?.exceptions?.[ruling] ?? ''), `${at}: exceptions.${ruling} must start with “except” and have no full stop`);
     }
   });
-  const books = pairs.flatMap(p => (Array.isArray(p?.rules) ? p.rules : [])).filter(r => r?.lean === 'book').length;
-  need(books === PAIRS * 2, `needs ${PAIRS * 2} book rules and ${PAIRS * 2} heart rules, so results don’t tilt, has ${books} book`);
   return found;
 }
 
@@ -83,15 +82,24 @@ export function docket(rand = Math.random) {
 
 /* ── rulings ── */
 
-// What counsel reads out: the earlier case, the rule as given, and where it points now.
+// The two reasons on offer after a ruling. One goes by the book and one by the heart, and swap decides
+// which is on top: three times each in a game, so always tapping the top one lands in the middle column, not at one end.
+export function reasons(pair, ruling, swap) {
+  const two = pair.rules.map((rule, k) => ({ letter: LETTERS[k], text: rule.text, after: rule.after, lean: rule.lean }))
+    .filter(r => r.after === ruling).sort((x, y) => LEANS.indexOf(x.lean) - LEANS.indexOf(y.lean));
+  return swap ? two.reverse() : two;
+}
+
+// What counsel reads out: the earlier case, the rule as given, and where it points now. When a rule only
+// gets there because this case falls outside it, because says so: “He hasn’t found out.”
 export function quote(pair, letter) {
   const rule = ruleOf(pair, letter);
-  return { name: pair.first.name, ruled: pair.first[rule.after], held: rule.text, must: pair.later[rule.pointsTo] };
+  return { name: pair.first.name, ruled: pair.first[rule.after], held: rule.text, because: rule.because ?? '', must: pair.later[rule.pointsTo] };
 }
 
 // move: f follows the rule, e makes an exception, o overturns it.
-// A rule can carry its own exception. It needs one when it only points to the later ruling by implication:
-// “If it’s built to do that, it’s allowed” stops the drums, so “except in the daytime” would stop them twice.
+// A rule can carry its own exception, for when the shared one would read backwards after it:
+// “You only have to answer if they ask” makes Dale answer, so “except when nobody can prove it” would make him answer more.
 export function decide(pair, letter, move) {
   const { text, pointsTo, exception } = ruleOf(pair, letter);
   const ruling = move === 'f' ? pointsTo : other(pointsTo);
@@ -101,17 +109,17 @@ export function decide(pair, letter, move) {
 
 /* ── archetypes ── */
 
-// Two questions place a judge on the map. How firmly did they hold to their own rules? That picks the row.
+// Two questions place a judge on the map. What did they mostly do with their own rules? That picks the row.
 // Did their reasons go by the book or by the heart? That picks the column.
 export const COLUMNS = ['By the book', 'Bit of both', 'From the heart'];
 export const ROWS = [
   { id: 'textualist', label: 'Never budges', types: [
     ['The Bylaw Officer', 'Has a rule for everything and has never let one slide. Measures your hedge on holidays.'],
-    ['The Textualist', 'Would evict their own grandmother on a technicality. Would be very fair about the moving date.'],
+    ['The Textualist', 'Would evict their own grandmother on a technicality, then carry every box.'],
     ['The True Believer', 'Chose kindness as a policy and enforces it without mercy. Returns your dish washed, with cookies in it.'],
   ] },
-  { id: 'institutionalist', label: 'Rarely budges', types: [
-    ['The Landlord', 'Knows what was signed, who paid and where the receipt is. Will bend once, and will mention it for years.'],
+  { id: 'institutionalist', label: 'Mostly holds firm', types: [
+    ['The Bookkeeper', 'Knows what was signed, who paid and where the receipt is. Bends when pushed, and mentions it for years.'],
     ['The Institutionalist', 'Slow to change, and quietly proud of it. Still has the original box for everything.'],
     ['The Crossing Guard', 'Gets everybody home safely and remembers all their names. Do not step off the curb early.'],
   ] },
@@ -123,12 +131,12 @@ export const ROWS = [
   { id: 'architect', label: 'Finds an exception', types: [
     ['The Fine Print', 'Loves a rule, mostly for what it leaves out. Read everything before you sign, including the napkin.'],
     ['The Loophole Architect', 'Every rule is sacred, except all of them. Puts a lovely back door in each one.'],
-    ['The Soft Touch', 'Means to be strict, then hears the whole story. Has made an exception for everyone, including you.'],
+    ['The Soft Touch', 'Has a big heart and a long list of special cases. You are probably on it.'],
   ] },
   { id: 'weathervane', label: 'Rewrites the law', types: [
     ['The Revolutionary', 'Passes a firm law in the morning and overthrows it by three. The paperwork is immaculate.'],
     ['The Weathervane', 'The law is whatever you had for lunch. Nobody knows what you’ll have tomorrow.'],
-    ['The Free Spirit', 'Follows the heart, which changes lanes without signalling. Never wrong for more than an hour.'],
+    ['The Free Spirit', 'Leads with the heart, then has a change of heart. Never wrong for more than an hour.'],
   ] },
 ];
 

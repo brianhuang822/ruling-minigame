@@ -18,8 +18,8 @@
       },
       "rules": [
         { "after": "A", "text": "You control what you paid for.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If it’s built to do that, it’s allowed.", "pointsTo": "B", "lean": "book", "exception": "and so is anything in the daytime" },
-        { "after": "B", "text": "Your comfort ends where someone else’s discomfort starts.", "pointsTo": "B", "lean": "heart" },
+        { "after": "A", "text": "Rest comes first.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "Your space ends where someone else’s starts.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "If someone asks politely, give way.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
@@ -43,9 +43,9 @@
       },
       "rules": [
         { "after": "A", "text": "If nobody claims it, it’s up for grabs.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "First come, first served.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Nobody should be counting slices.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Shared things get split evenly.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Never take the last one without asking.", "pointsTo": "A", "lean": "heart", "exception": "or half of it either" }
+        { "after": "B", "text": "Never take the last one without asking.", "pointsTo": "A", "lean": "heart", "because": "Half a cake isn’t the last one.", "exception": "or half of it either" }
       ],
       "exceptions": {
         "A": "except for leftovers",
@@ -73,7 +73,7 @@
         { "after": "B", "text": "You can back out with fair notice.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
-        "A": "except when it was promised to a child",
+        "A": "except when you promised a child",
         "B": "except when a living animal is involved"
       }
     },
@@ -92,8 +92,8 @@
         "B": "She should have told him"
       },
       "rules": [
-        { "after": "A", "text": "Kindness beats accuracy when nothing can be changed.", "pointsTo": "B", "lean": "heart", "exception": "or when there’s a surprise to protect" },
-        { "after": "A", "text": "White lies are fine if they’re meant well.", "pointsTo": "A", "lean": "heart" },
+        { "after": "A", "text": "Kindness beats accuracy when nothing can be changed.", "pointsTo": "B", "lean": "heart", "because": "Eli could still have changed his pants.", "exception": "or when there’s a surprise to protect" },
+        { "after": "A", "text": "It’s only a lie under oath.", "pointsTo": "A", "lean": "book" },
         { "after": "B", "text": "A direct question gets an honest answer.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Speak up if silence will embarrass them later.", "pointsTo": "B", "lean": "heart" }
       ],
@@ -118,8 +118,8 @@
       },
       "rules": [
         { "after": "A", "text": "Nobody owns an idea.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Whoever uses it first gets it.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "What’s said in confidence is off limits.", "pointsTo": "A", "lean": "heart", "exception": "and so is anything that wins a trophy" },
+        { "after": "A", "text": "Being copied is a compliment.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "What’s said in confidence is off limits.", "pointsTo": "A", "lean": "book", "because": "Nobody called the chili a secret.", "exception": "and so is anything that wins a trophy" },
         { "after": "B", "text": "If you got it from someone, ask before using it.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
@@ -143,9 +143,9 @@
       },
       "rules": [
         { "after": "A", "text": "If it’s in your hands, it’s on you.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Return things as you found them.", "pointsTo": "A", "lean": "book" },
-        { "after": "B", "text": "No fault, no debt.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "Only lend what you can afford to lose.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "If they were nice enough to lend it, be nice enough to replace it.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "No fault, no debt.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Only lend what you can afford to lose.", "pointsTo": "B", "lean": "heart", "exception": "except when the borrower was the one driving" }
       ],
       "exceptions": {
         "A": "except when you were the one driving",

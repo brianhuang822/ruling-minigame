@@ -18,8 +18,8 @@
       },
       "rules": [
         { "after": "A", "text": "If you mark it, it’s yours.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Whoever did the work gets the reward.", "pointsTo": "B", "lean": "heart", "exception": "and so does whoever got up at seven" },
-        { "after": "B", "text": "You can’t reserve what belongs to everyone.", "pointsTo": "B", "lean": "heart" },
+        { "after": "A", "text": "Never take what someone worked hard for.", "pointsTo": "B", "lean": "heart", "because": "Hank went back to bed.", "exception": "and getting up at seven counts" },
+        { "after": "B", "text": "Sharing beats saving.", "pointsTo": "B", "lean": "heart" },
         { "after": "B", "text": "Use it or lose it.", "pointsTo": "B", "lean": "book" }
       ],
       "exceptions": {
@@ -44,7 +44,7 @@
       "rules": [
         { "after": "A", "text": "Whoever gets the bill gets the say.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "If you can fix it for yourself, don’t change it for everyone.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Comfort beats cost.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "Nobody should have to suffer in silence.", "pointsTo": "B", "lean": "heart" },
         { "after": "B", "text": "Shared space, shared controls.", "pointsTo": "B", "lean": "book" }
       ],
       "exceptions": {
@@ -68,7 +68,7 @@
       },
       "rules": [
         { "after": "A", "text": "If it’s on your side, it’s yours.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If they won’t miss it, it isn’t stealing.", "pointsTo": "B", "lean": "heart", "exception": "and neither is anything without a password" },
+        { "after": "A", "text": "If they won’t miss it, it isn’t stealing.", "pointsTo": "B", "lean": "heart", "because": "The neighbour has noticed.", "exception": "and neither is anything without a password" },
         { "after": "B", "text": "Whoever looks after it owns it.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Ask first, even if you’re sure they’d say yes.", "pointsTo": "B", "lean": "heart" }
       ],
@@ -92,10 +92,10 @@
         "B": "It’s Bea’s hoodie now"
       },
       "rules": [
-        { "after": "A", "text": "Nobody should have to replace their own things.", "pointsTo": "A", "lean": "heart" },
+        { "after": "A", "text": "Nobody should have to replace their own things.", "pointsTo": "A", "lean": "heart", "exception": "except the ones in someone’s engagement photos" },
         { "after": "A", "text": "Keep it long enough and you’ve bought it.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "If you never ask for it back, you don’t need it.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Give it back and you’re even.", "pointsTo": "A", "lean": "heart" }
+        { "after": "B", "text": "If you could wait this long, you don’t need it.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Give it back and all is forgiven.", "pointsTo": "A", "lean": "heart", "exception": "or get engaged in it and it’s yours" }
       ],
       "exceptions": {
         "A": "except when it’s a favourite hoodie",
@@ -117,7 +117,7 @@
         "B": "The cookies continue"
       },
       "rules": [
-        { "after": "A", "text": "Whoever pays for the checkups makes the rules.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Whoever you go home to makes the rules.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "If you’re asked to stop, stop.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Your house, your rules.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "The one eating gets a vote.", "pointsTo": "B", "lean": "heart" }
@@ -145,7 +145,7 @@
         { "after": "A", "text": "You break it, you buy it.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "If you say yes, do it right.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Favours don’t come with a warranty.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "If nobody gets paid, nobody pays.", "pointsTo": "A", "lean": "book", "exception": "and pizza doesn’t count" }
+        { "after": "B", "text": "If nobody gets paid, nobody pays.", "pointsTo": "A", "lean": "book", "because": "Dev was paid in pizza.", "exception": "and pizza doesn’t count" }
       ],
       "exceptions": {
         "A": "except when there’s pizza",

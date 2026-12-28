@@ -18,12 +18,12 @@
       },
       "rules": [
         { "after": "A", "text": "House rules beat the rule book.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Don’t change the rules halfway through.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "If nobody wrote it down, it doesn’t count.", "pointsTo": "B", "lean": "book" },
+        { "after": "A", "text": "Never take away what someone is already enjoying.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "If you want a rule, write it down.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Nobody loses to a rule they never heard of.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
-        "A": "except when Dad is standing there",
+        "A": "except when it’s Dad’s chair",
         "B": "except when there’s soup"
       }
     },
@@ -124,7 +124,7 @@
       ],
       "exceptions": {
         "A": "except in fiction",
-        "B": "except when their mother can tell"
+        "B": "except when someone’s mother can tell"
       }
     },
     {
@@ -143,8 +143,8 @@
       },
       "rules": [
         { "after": "A", "text": "A bet is a bet.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If they did their part, do yours.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "It’s not a bet until you shake on it.", "pointsTo": "A", "lean": "book", "exception": "and never for a million dollars" },
+        { "after": "A", "text": "Don’t get someone’s hopes up and walk away.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "It’s not a bet until you shake on it.", "pointsTo": "A", "lean": "book", "because": "Edie made him shake on it.", "exception": "and never for a million dollars" },
         { "after": "B", "text": "If it got a laugh, it was a joke.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {

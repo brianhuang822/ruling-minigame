@@ -1,4 +1,4 @@
-import { PAIRS, LETTERS, ROWS, COLUMNS, findPacks, problems, docket, quote, decide, constitution, cleanName, toLink, fromLink } from './core.js';
+import { PAIRS, ROWS, COLUMNS, findPacks, problems, docket, reasons, quote, decide, constitution, cleanName, toLink, fromLink } from './core.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -143,12 +143,13 @@ function firstCase(pair, letter, sheet) {
 function renderReasons(ruling) {
   const pair = pack.pairs[game.order[game.step]];
   for (const b of $('bench').querySelectorAll('[data-ruling]')) b.setAttribute('aria-pressed', b.dataset.ruling === ruling);
-  $('reasons').innerHTML = `<p class="ask">Your reason</p>${pair.rules.map((rule, k) => (rule.after === ruling
-    ? `<button class="box" data-letter="${LETTERS[k]}"><b>${esc(rule.text)}</b></button>` : '')).join('')}`;
+  const swap = game.order[game.step + PAIRS] % 2; // three in every six, shuffled, and the same after a reload
+  $('reasons').innerHTML = `<p class="ask">Your reason</p>${reasons(pair, ruling, swap)
+    .map(r => `<button class="box" data-letter="${r.letter}"><b>${esc(r.text)}</b></button>`).join('')}`;
 }
 
 function laterCase(pair, letter, move, sheet, settled) {
-  const { name, ruled, held, must } = quote(pair, letter), done = move && decide(pair, letter, move);
+  const { name, ruled, held, because, must } = quote(pair, letter), done = move && decide(pair, letter, move);
   const rule = !done ? esc(held)
     : done.struck ? `<del>${esc(held)}</del>`
     : done.clause ? `${esc(held.slice(0, -1))}<ins>, ${esc(done.clause)}</ins>.` : esc(held);
@@ -157,7 +158,7 @@ function laterCase(pair, letter, move, sheet, settled) {
     <section class="exhibit ${settled ? '' : 'arriving'}" aria-label="Counsel’s exhibit">
       <div class="head"><p>Counsel: In <cite>${esc(name)}</cite> you held:</p><p class="sticker">Exhibit <b>${'ABCDEF'[game.step - PAIRS]}</b></p></div>
       <blockquote class="held">“${rule}”</blockquote>
-      <p>So you must rule <strong>${esc(must)}.</strong></p>
+      <p>${because && `${esc(because)} `}So you must rule <strong>${esc(must)}.</strong></p>
       ${stamp(soOrdered(game.name), ruled)}
     </section>
     <div class="paper">${done

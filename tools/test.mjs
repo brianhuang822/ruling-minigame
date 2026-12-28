@@ -8,20 +8,20 @@ const read = id => JSON.parse(fs.readFileSync(new URL(`../packs/${id}.json`, imp
 const pack = read('a');
 const packs = () => fs.readdirSync(new URL('../packs/', import.meta.url)).map(f => read(f.slice(0, -5)));
 
-// Typed from the brief, not read from the pack, so a slip in the JSON shows up here.
-const POINTS = ['ABBB', 'AABA', 'AABB', 'BABB', 'ABAB', 'AABB'];
+// Typed out here, not read from the pack, so a slip in the JSON shows up.
+const POINTS = ['ABBB', 'AABA', 'AABB', 'BABB', 'AAAB', 'AABB'];
 const CLAUSES = [
   { A: 'except in the daytime', B: 'except when someone is trying to sleep' },
   { A: 'except for leftovers', B: 'except when you take half' },
-  { A: 'except when it was promised to a child', B: 'except when a living animal is involved' },
+  { A: 'except when you promised a child', B: 'except when a living animal is involved' },
   { A: 'except to protect a surprise', B: 'except when cameras are involved' },
   { A: 'except when they told you freely', B: 'except when there’s a trophy' },
   { A: 'except when you were the one driving', B: 'except when it was already falling apart' },
 ];
-// Rules that point to the later ruling by implication, and the exception each one carries instead.
+// Rules the shared clause would read wrongly after, and the exception each one carries instead.
 const OWN = {
-  '1b': 'and so is anything in the daytime', '2d': 'or half of it either',
-  '4a': 'or when there’s a surprise to protect', '5c': 'and so is anything that wins a trophy',
+  '2d': 'or half of it either', '4a': 'or when there’s a surprise to protect',
+  '5c': 'and so is anything that wins a trophy', '6d': 'except when the borrower was the one driving',
 };
 const flip = { A: 'B', B: 'A' };
 
@@ -48,7 +48,7 @@ test('all 24 rules through all three moves give the right ruling, clause and str
   }
   assert.equal(played, 72);
   assert.equal(c.decide(pack.pairs[0], 'a', 'e').text, 'You control what you paid for, except when someone is trying to sleep.');
-  assert.equal(c.decide(pack.pairs[0], 'b', 'e').text, 'If it’s built to do that, it’s allowed, and so is anything in the daytime.');
+  assert.equal(c.decide(pack.pairs[4], 'c', 'e').text, 'What’s said in confidence is off limits, and so is anything that wins a trophy.');
 });
 
 test('every F, E and O that adds up to six reaches exactly one row of the map', () => {
@@ -94,6 +94,21 @@ test('fifteen archetypes, all different, and every docket can reach every one', 
   }
 });
 
+test('always tapping the top reason, or the bottom one, lands in the middle column', () => {
+  for (const p of packs()) for (let n = 0; n < 200; n++) {
+    const order = c.docket();
+    for (const tap of [0, 1]) {
+      const leans = order.slice(0, 6).map((i, step) => {
+        const two = c.reasons(p.pairs[i], 'AB'[Math.floor(Math.random() * 2)], order[step + 6] % 2);
+        assert.deepEqual(two.map(r => r.lean).sort(), ['book', 'heart']);
+        for (const r of two) assert.equal(p.pairs[i].rules['abcd'.indexOf(r.letter)].text, r.text);
+        return two[tap].lean;
+      });
+      assert.equal(leans.filter(l => l === 'heart').length, 3);
+    }
+  }
+});
+
 test('over 1,000 shuffles, a pair always has at least three cases between it', () => {
   const orders = new Set();
   let closest = Infinity;
@@ -115,6 +130,7 @@ test('the quote names the right earlier case and the exact rule chosen', () => {
     assert.equal(q.held, rule.text);
     assert.equal(q.ruled, pair.first['AABB'[k]]);
     assert.equal(q.must, pair.later[POINTS[i][k]]);
+    assert.equal(q.because, rule.because ?? '');
   }));
 });
 
@@ -147,8 +163,9 @@ test('every pack passes the validator, and the validator catches broken ones', (
   broken(p => { p.id = 'b'; }, /id must be "a"/);
   broken(p => { delete p.title; }, /title is missing/);
   broken(p => { delete p.pairs[3].rules[0].lean; }, /pair 4, rule a: lean must be book or heart/);
-  broken(p => { p.pairs[0].rules[0].lean = 'heart'; }, /needs 12 book rules and 12 heart rules, so results don’t tilt, has 11 book/);
-  broken(p => { for (const r of p.pairs[0].rules) r.lean = 'heart'; }, /pair 1: needs at least one book rule/);
+  broken(p => { p.pairs[0].rules[0].lean = 'heart'; }, /pair 1: ruling A needs one book rule and one heart rule/);
+  broken(p => { p.pairs[5].rules[2].lean = 'heart'; }, /pair 6: ruling B needs one book rule and one heart rule/);
+  broken(p => { p.pairs[1].rules[3].because = 'Half a cake'; }, /pair 2, rule d: because/);
   broken(p => { p.pairs[0].rules[1].exception = 'in the daytime.'; }, /pair 1, rule b: exception/);
   for (const junk of [null, [], {}, { id: 'a', pairs: [null, 1, {}] }]) assert.ok(c.problems(junk, 'a').length);
 });
@@ -166,9 +183,9 @@ test('shared links survive a round trip, and damaged ones are refused', () => {
     'If it’s in your hands, it’s on you, except when it was already falling apart.',
   ]);
   assert.deepEqual(struck.map(a => a.text), ['Speak up if silence will embarrass them later.']);
-  // Rules 1a, 2c and 6a go by the book, 3b, 4d and 5c by the heart, so this lands in the middle column.
-  assert.deepEqual(tally, { f: 3, e: 2, o: 1, hearts: 3 });
-  assert.equal(judge.name, 'The Reasonable Person');
+  // Rules 1a, 2c, 5c and 6a go by the book, 3b and 4d by the heart, so this lands in the first column.
+  assert.deepEqual(tally, { f: 3, e: 2, o: 1, hearts: 2 });
+  assert.equal(judge.name, 'The Referee');
   for (const bad of ['', '#', '#v2.a.acbdca.ffeofe', '#v1.a.acbdc.ffeofe', '#v1.a.acbdce.ffeofe', '#v1.a.acbdca.ffeofx', '#v1.../x.acbdca.ffeofe', '#v1.a.acbdca.ffeofe.Brian.x']) assert.equal(c.fromLink(bad), null, bad);
 });
 

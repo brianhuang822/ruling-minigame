@@ -17,7 +17,7 @@
         "B": "The buyer lives with the rooster"
       },
       "rules": [
-        { "after": "A", "text": "Put the bad news in writing.", "pointsTo": "B", "lean": "book", "exception": "and don’t call it ‘lively’" },
+        { "after": "A", "text": "Put the bad news in writing.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Nobody should find out the hard way.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "You signed it, you live with it.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Live and let live.", "pointsTo": "B", "lean": "heart" }
@@ -69,7 +69,7 @@
       "rules": [
         { "after": "A", "text": "If it came from you, you said it.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Own it before it gets worse.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "You only have to answer if they ask.", "pointsTo": "A", "lean": "book" },
+        { "after": "B", "text": "You only have to answer if they ask.", "pointsTo": "A", "lean": "book", "because": "The neighbour asked.", "exception": "and not even then if nobody can prove it" },
         { "after": "B", "text": "Everyone’s allowed to grumble at home.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
@@ -87,19 +87,19 @@
       },
       "later": {
         "name": "The Fries",
-        "text": "Nora, who drove, says she isn’t hungry and doesn’t want fries. Then she eats half of Ed’s. Ed is about to say something.",
-        "A": "Nora keeps eating",
-        "B": "Nora buys more fries"
+        "text": "On date night, Ed, who drove, says he isn’t hungry and doesn’t want fries. Then he eats half of Nora’s. Nora is about to say something.",
+        "A": "Ed keeps eating",
+        "B": "Ed buys more fries"
       },
       "rules": [
         { "after": "A", "text": "If you helped, you get a cut.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If you love someone, they get some of your snacks.", "pointsTo": "A", "lean": "heart" },
+        { "after": "A", "text": "If you love someone, they get some of your snacks.", "pointsTo": "A", "lean": "heart", "exception": "except when they said they weren’t hungry" },
         { "after": "B", "text": "If you want some, get your own.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "If it’ll end in tears, let it go.", "pointsTo": "A", "lean": "heart" }
+        { "after": "B", "text": "If it’ll end in tears, let it go.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except with fries",
-        "B": "except when someone said they weren’t hungry"
+        "B": "except when you said you weren’t hungry"
       }
     },
     {
