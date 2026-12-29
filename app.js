@@ -1,4 +1,5 @@
 import { PAIRS, ROWS, COLUMNS, findPacks, problems, docket, reasons, quote, decide, constitution, crossExamine, together, precedents, cleanName, toLink, fromLink } from './core.js';
+import { slug, sprite, meaning } from './judges.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -215,7 +216,7 @@ $('bench').addEventListener('click', e => {
 // All fifteen archetypes, with this judge's stamped.
 function map({ row, column }, { f, e, o, hearts }, title) {
   const short = name => esc(name.replace('The ', '')).replace(/(Institution|Revolution)/, '$1&shy;'); // where to break on a narrow phone
-  const cell = (name, here) => (here ? `<td aria-current="true"><span class="stamp">${short(name)}</span></td>` : `<td>${short(name)}</td>`);
+  const cell = (name, here) => `<td ${here ? 'aria-current="true"' : ''}><a href="archetypes.html#${slug(name)}">${sprite(name)}<span class="${here ? 'stamp' : ''}">${short(name)}</span></a></td>`;
   return `<section class="paper map">
     <h2>${esc(title)}</h2>
     <p>Six rules: ${f} followed, ${e} amended, ${o} overturned.<br>Six reasons: ${PAIRS - hearts} by the book, ${hearts} from the heart.</p>
@@ -239,7 +240,7 @@ function examination(link, packs) {
     : matched === n ? `${n} questions came up again, and you gave the same answers. Nothing further.`
     : `${n} questions came up again. Your answers matched on ${matched || 'none'} of them.`;
   const all = [here, ...others].sort((x, y) => (x.id < y.id ? -1 : 1));
-  const row = (label, { name }) => `<div><dt>${label}</dt><dd>${esc(name)}</dd></div>`;
+  const row = (label, { name }) => `<div><dt>${label}</dt><dd>${esc(name)}${sprite(name)}</dd></div>`;
   return `<h2>Cross-examination</h2>
     <p>Counsel compared docket ${link.id.toUpperCase()} with the rest of your record. ${verdict}</p>
     ${n ? `<ul>${found.map(({ asks, same, quotes: [now, before] }) => `<li><h3>${esc(asks)}</h3>
@@ -279,7 +280,9 @@ async function renderConstitution(from, link, mine) {
         : '<p class="none">No rule survived the afternoon.</p>'}
       ${struck.length ? `<h2>Struck out</h2><ol class="gone">${struck.map(a => `<li><p class="held"><del>${esc(a.text)}</del></p>${source(a)}</li>`).join('')}</ol>` : ''}
     </article>
-    <section class="plate"><p>${name ? `Judge ${esc(name)} is` : mine ? 'You are' : 'This judge is'}</p><h2>${esc(judge.name)}</h2><p>${esc(judge.line)}</p></section>
+    <section class="plate"><div class="canvas c${judge.column}">${sprite(judge.name, true)}</div><p>${name ? `Judge ${esc(name)} is` : mine ? 'You are' : 'This judge is'}</p><h2>${esc(judge.name)}</h2><p>${esc(judge.line)}</p></section>
+    <section class="paper about"><h2>What that means</h2><div class="meaning">${meaning(judge.name)}</div>
+      <p><a href="archetypes.html">Meet all fifteen judges</a></p></section>
     ${map(judge, tally, name ? `Where Judge ${name} landed` : mine ? 'Where you landed' : 'Where this judge landed')}
     ${packs.length > 1 ? `<section class="paper exam" id="exam" tabindex="-1">${examination(link, packs)}</section>` : ''}
     <div class="after">
@@ -320,5 +323,6 @@ async function renderConstitution(from, link, mine) {
   $('constitution').querySelector('h1').focus({ preventScroll: true });
 }
 
+$('line-up').innerHTML = ['The Bylaw Officer', 'The Institutionalist', 'The Peacemaker', 'The Loophole Architect', 'The Weathervane'].map(name => sprite(name)).join('');
 addEventListener('popstate', route); // Back, Forward, and a link pasted into this tab
 route();

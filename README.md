@@ -23,6 +23,10 @@ Two things place a judge on a map of fifteen archetypes, both in `core.js`:
 
 The row and column are shares of the total, so the same map works for every docket a player has heard put together.
 
+What each one means, and what it looks like, is in `judges.js`. `archetypes.html` shows all fifteen, and `archetypes.html#referee` opens one of them. If you change who lands where in `core.js`, change the “How do you get one?” section of that page too.
+
+The sprites are in `sprites/`, one 64 × 32 PNG each, and any pixel editor can open them. The left half is the judge with eyes open and the right half is the blink. `judges.png` is the page's share picture, so redo it if a sprite changes.
+
 ## Cross-examination
 
 A player's own result compares that docket with the others they have heard under the same name. The dockets are kept in the browser's local storage as links, and nothing is sent anywhere.

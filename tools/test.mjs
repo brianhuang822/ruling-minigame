@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as c from '../core.js';
+import { JUDGES, slug } from '../judges.js';
 
 const read = id => JSON.parse(fs.readFileSync(new URL(`../packs/${id}.json`, import.meta.url)));
 const pack = read('a');
@@ -92,6 +93,21 @@ test('fifteen archetypes, all different, and every docket can reach every one', 
     }
     assert.equal(reached.size, 15, p.id);
   }
+});
+
+test('every archetype has its own meaning and its own two-frame sprite', () => {
+  const ids = c.ROWS.flatMap(r => r.types.map(([name]) => slug(name)));
+  assert.deepEqual(Object.keys(JUDGES), ids);
+  for (const part of ['looks', 'means', 'best', 'blind']) {
+    const texts = ids.map(id => JUDGES[id][part]);
+    assert.equal(new Set(texts).size, 15, part);
+    for (const t of texts) assert.ok(t && !/["<>&]/.test(t), t); // written straight into the page
+  }
+  const folder = new URL('../sprites/', import.meta.url);
+  assert.deepEqual(fs.readdirSync(folder).sort(), ids.map(id => `${id}.png`).sort());
+  const drawings = ids.map(id => fs.readFileSync(new URL(`${id}.png`, folder)));
+  for (const png of drawings) assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [64, 32]);
+  assert.equal(new Set(drawings.map(png => png.toString('base64'))).size, 15);
 });
 
 test('always tapping the top reason, or the bottom one, lands in the middle column', () => {
