@@ -68,7 +68,7 @@
       },
       "rules": [
         { "after": "A", "text": "If it came from you, you said it.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Own it before it gets worse.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
+        { "after": "A", "text": "Admit it before it gets worse.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
         { "after": "B", "text": "You only have to answer if they ask.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "The neighbour asked.", "exception": "and not even then if nobody can prove it" },
         { "after": "B", "text": "Everyone’s allowed to grumble at home.", "pointsTo": "B", "lean": "heart" }
       ],
@@ -118,7 +118,7 @@
       },
       "rules": [
         { "after": "A", "text": "If it’s yours, so is its mess.", "pointsTo": "A", "lean": "book", "belief": "fault", "says": "yes" },
-        { "after": "A", "text": "Sorry means fixing it.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "yes" },
+        { "after": "A", "text": "If you’re sorry, fix it.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "yes" },
         { "after": "B", "text": "Count the good with the bad.", "pointsTo": "B", "lean": "book", "belief": "fault", "says": "no" },
         { "after": "B", "text": "Be nice about accidents.", "pointsTo": "B", "lean": "heart", "belief": "fault", "says": "no" }
       ],
@@ -167,10 +167,10 @@
       "text": "It’s illegal to disturb or remove a migratory bird’s nest while there’s a live bird or viable egg in it. The goose was right about the door.",
       "url": "https://www.canada.ca/en/environment-climate-change/services/avoiding-harm-migratory-birds/fact-sheet-nest-protection-under-mbr-2022.html" },
     { "case": "The Four-Year-Old", "name": "Canada Evidence Act, section 16.1", "where": "Canada",
-      "text": "A child can testify if they understand questions, can answer them, and promise to tell the truth. Dale should hope it never gets that far.",
+      "text": "Dale’s daughter could testify, if she can understand the questions, answer them, and promise to tell the truth.",
       "url": "https://canada.justice.gc.ca/eng/rp-pr/fl-lf/famil/rr10_vic3/p2.html" },
     { "case": "The Prize Pumpkin", "name": "Dog Owners’ Liability Act, section 2", "where": "Ontario",
-      "text": "An owner pays when their dog bites or attacks a person or a pet. The section doesn’t mention pumpkins.",
+      "text": "An owner pays when their dog bites or attacks a person or a pet. A pumpkin is neither.",
       "url": "https://www.ontario.ca/laws/statute/90d16" },
     { "case": "The Senior Tortoise", "name": "Human Rights Code, section 15", "where": "Ontario",
       "text": "Better treatment for people 65 and over isn’t age discrimination. The Code is silent on tortoises.",

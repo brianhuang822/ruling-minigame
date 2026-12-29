@@ -1,5 +1,6 @@
-import { PAIRS, ROWS, COLUMNS, findPacks, problems, docket, reasons, quote, decide, constitution, crossExamine, together, precedents, cleanName, toLink, fromLink } from './core.js';
+import { PAIRS, ROWS, COLUMNS, findPacks, docket, reasons, quote, decide, constitution, crossExamine, together, precedents, cleanName, toLink, fromLink } from './core.js';
 import { slug, sprite, meaning } from './judges.js';
+import { load, myName, setName, hearings, file, clearRecord, been } from './records.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -7,62 +8,22 @@ const BASE = location.origin + location.pathname;
 
 /* ── packs ── */
 
-const loading = new Map();
-function load(id) {
-  if (!loading.has(id)) loading.set(id, fetchPack(id).catch(e => { loading.delete(id); throw e; }));
-  return loading.get(id);
-}
-async function fetchPack(id) {
-  const r = await fetch(`packs/${id}.json`);
-  if (!r.ok) throw new Error(`packs/${id}.json: ${r.status}`);
-  const pack = await r.json(), found = problems(pack, id);
-  if (found.length) {
-    console.error(`packs/${id}.json can’t be played:\n${found.join('\n')}`);
-    throw new Error(found[0]);
-  }
-  return pack;
-}
-
 // Every pack there is, looked up once.
 let known;
 const allPacks = () => known ??= findPacks(load).then(packs => { if (!packs.length) known = null; return packs; });
 
 /* ── the judge's name ── */
 
-// Kept in this browser for next time. It leaves the browser only inside a link the player shares.
-const KEY = 'matter-of-knees-name';
-let myName = '';
-try { myName = cleanName(localStorage.getItem(KEY)); } catch { /* storage blocked: the name lasts until the page closes */ }
 function showName() {
-  $('hon').textContent = `Hon. ${myName || 'You'}`;
+  const name = myName();
+  $('hon').textContent = `Hon. ${name || 'You'}`;
+  been(name).then(({ size }) => { if (name === myName()) $('been').textContent = size ? `You’ve been ${size} of them` : ''; });
 }
 document.addEventListener('input', e => {
   if (e.target.name !== 'judge') return;
-  myName = cleanName(e.target.value);
+  setName(e.target.value);
   showName();
-  try { localStorage.setItem(KEY, myName); } catch { /* as above */ }
 });
-
-/* ── the record ── */
-
-// Every docket this browser has heard to the end, newest last, so a judge can be cross-examined across them.
-// It is stored as links and never leaves the browser. Phones get passed around, so only dockets under one name are compared.
-const RECORD = 'matter-of-knees-record';
-const sameJudge = (a, b) => a.name.toLowerCase() === b.name.toLowerCase();
-let record = [];
-function readRecord() {
-  try { record = JSON.parse(localStorage.getItem(RECORD) ?? '[]').map(fromLink).filter(Boolean); } catch { /* blocked or damaged: use what this page knows */ }
-  return record;
-}
-function saveRecord(links) {
-  record = links.slice(-100);
-  try { localStorage.setItem(RECORD, JSON.stringify(record.map(toLink))); } catch { /* as above */ }
-}
-// A docket heard again replaces the last hearing. Just looking at an old result doesn't.
-function file(link, heard) {
-  const others = readRecord().filter(r => r.id !== link.id || !sameJudge(r, link));
-  if (heard || others.length === record.length) saveRecord([...others, link]);
-}
 
 /* ── where we are ── */
 
@@ -94,7 +55,7 @@ async function start(id) {
     console.error(e);
     return renderHome('The cases didn’t load. Check your connection and try again.');
   }
-  game = { id, name: myName, order: docket(), step: 0, letters: [], moves: [] };
+  game = { id, name: myName(), order: docket(), step: 0, letters: [], moves: [] };
   history.pushState({ game }, '', BASE);
   allPacks(); // so the next docket is ready to offer at the end
   renderCase();
@@ -104,7 +65,7 @@ async function start(id) {
 
 function renderHome(problem = '') {
   $('problem').textContent = problem;
-  $('start').elements.judge.value = myName;
+  $('start').elements.judge.value = myName();
   $('start').querySelector('button').disabled = false;
   showName();
   show('home');
@@ -230,8 +191,8 @@ function map({ row, column }, { f, e, o, hearts }, title) {
 
 // This docket against everything else on the judge's record.
 function examination(link, packs) {
-  const dockets = record.filter(r => sameJudge(r, link) && packs.some(p => p.id === r.id)).map(r => ({ ...r, pack: packs.find(p => p.id === r.id) }));
-  const here = { ...link, pack: packs.find(p => p.id === link.id) }, others = dockets.filter(d => d.id !== link.id).reverse();
+  const withPack = r => ({ ...r, pack: packs.find(p => p.id === r.id) }), seen = new Set([link.id]);
+  const here = withPack(link), others = hearings(link.name).reverse().filter(r => !seen.has(r.id) && seen.add(r.id)).map(withPack).filter(d => d.pack); // the last hearing of each, newest first
   if (!others.length) return '<h2>Cross-examination</h2><p>This is the only docket on your record. Hear another, and counsel will check whether you still believe the same things.</p>';
 
   const found = crossExamine(here, others).sort((x, y) => x.same - y.same), n = found.length, matched = found.filter(f => f.same).length;
@@ -270,6 +231,7 @@ async function renderConstitution(from, link, mine) {
   const source = a => `<p class="from">${esc(a.first)}. ${a.struck ? 'Overturned' : a.clause ? 'Amended' : 'Followed'} in ${esc(a.later)}.</p>`;
   const packs = mine ? await allPacks() : [];
   if (mine) file(link);
+  const met = mine ? (await been(link.name)).size : 0;
   const following = packs[(packs.findIndex(p => p.id === link.id) + 1) % packs.length];
 
   $('constitution').innerHTML = `
@@ -281,15 +243,15 @@ async function renderConstitution(from, link, mine) {
       ${struck.length ? `<h2>Struck out</h2><ol class="gone">${struck.map(a => `<li><p class="held"><del>${esc(a.text)}</del></p>${source(a)}</li>`).join('')}</ol>` : ''}
     </article>
     <section class="plate"><div class="canvas c${judge.column}">${sprite(judge.name, true)}</div><p>${name ? `Judge ${esc(name)} is` : mine ? 'You are' : 'This judge is'}</p><h2>${esc(judge.name)}</h2><p>${esc(judge.line)}</p></section>
+    ${mine ? `<div class="sharing"><div class="buttons">${navigator.share ? '<button class="go" id="share">Share</button>' : ''}<button class="${navigator.share ? 'plain' : 'go'}" id="copy">Copy link</button></div>
+      <p role="status" id="said"></p></div>` : ''}
     <section class="paper about"><h2>What that means</h2><div class="meaning">${meaning(judge.name)}</div>
-      <p><a href="archetypes.html">Meet all fifteen judges</a></p></section>
+      <p>${mine ? `You’ve been ${met} of the fifteen judges. ` : ''}<a href="archetypes.html">${mine ? 'Meet them all' : 'Meet all fifteen judges'}</a></p></section>
     ${map(judge, tally, name ? `Where Judge ${name} landed` : mine ? 'Where you landed' : 'Where this judge landed')}
     ${packs.length > 1 ? `<section class="paper exam" id="exam" tabindex="-1">${examination(link, packs)}</section>` : ''}
     <div class="after">
       ${mine
-        ? `<div class="buttons"><button class="go" id="copy">Copy link</button><button class="plain" id="share" ${navigator.share ? '' : 'hidden'}>Share</button>
-            <button class="plain" id="next-docket">${packs.length > 1 ? `Hear docket ${following.id.toUpperCase()}` : 'Take the bench again'}</button></div>
-          <p role="status" id="said"></p>`
+        ? `<div class="buttons"><button class="go" id="next-docket">${packs.length > 1 ? `Hear docket ${following.id.toUpperCase()}` : 'Take the bench again'}</button></div>`
         : '<form class="paper notice" id="challenge"><p>Would you rule the same way on these cases?</p><button class="go">Take the bench</button></form>'}
       <a href="./">Back to the lobby</a>
     </div>
@@ -303,18 +265,18 @@ async function renderConstitution(from, link, mine) {
         $('said').textContent = 'Link copied';
       } catch { $('said').textContent = 'Copying is blocked here. The link is in your address bar.'; }
     };
-    $('share').onclick = () => navigator.share({ title: document.title, text: `I’m ${judge.name}. ${judge.line}`, url })
+    if (navigator.share) $('share').onclick = () => navigator.share({ title: document.title, text: `I’m ${judge.name}. ${judge.line}`, url })
       .catch(e => { if (e.name !== 'AbortError') $('copy').click(); });
     $('next-docket').onclick = () => start(following?.id ?? link.id);
     $('exam')?.addEventListener('click', e => {
       if (e.target.id !== 'clear') return;
-      saveRecord([...readRecord().filter(r => !sameJudge(r, link)), link]);
+      clearRecord(link);
       $('exam').innerHTML = examination(link, packs);
       $('exam').focus();
     });
   } else {
     const field = $('start').querySelector('.field').cloneNode(true);
-    field.querySelector('input').value = myName;
+    field.querySelector('input').value = myName();
     $('challenge').querySelector('p').after(field);
     $('challenge').onsubmit = e => { e.preventDefault(); start(link.id); };
   }

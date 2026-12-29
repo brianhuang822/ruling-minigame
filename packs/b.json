@@ -19,7 +19,7 @@
       "rules": [
         { "after": "A", "text": "If you mark it, it’s yours.", "pointsTo": "A", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "A", "text": "Never take what someone worked hard for.", "pointsTo": "B", "lean": "heart", "belief": "earn", "says": "yes", "because": "Hank went back to bed.", "exception": "and getting up at seven counts" },
-        { "after": "B", "text": "Sharing beats saving.", "pointsTo": "B", "lean": "heart", "belief": "share", "says": "yes" },
+        { "after": "B", "text": "Don’t hog what everybody uses.", "pointsTo": "B", "lean": "heart", "belief": "share", "says": "yes" },
         { "after": "B", "text": "Use it or lose it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "no" }
       ],
       "exceptions": {
@@ -45,7 +45,7 @@
         { "after": "A", "text": "Whoever gets the bill gets the say.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
         { "after": "A", "text": "If you can fix it for yourself, don’t change it for everyone.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes" },
         { "after": "B", "text": "Nobody should have to suffer in silence.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" },
-        { "after": "B", "text": "Shared space, shared controls.", "pointsTo": "B", "lean": "book" }
+        { "after": "B", "text": "If you share it, you both get a say.", "pointsTo": "B", "lean": "book" }
       ],
       "exceptions": {
         "A": "except in someone else’s car",

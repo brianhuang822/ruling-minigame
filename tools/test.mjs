@@ -98,7 +98,7 @@ test('fifteen archetypes, all different, and every docket can reach every one', 
 test('every archetype has its own meaning and its own two-frame sprite', () => {
   const ids = c.ROWS.flatMap(r => r.types.map(([name]) => slug(name)));
   assert.deepEqual(Object.keys(JUDGES), ids);
-  for (const part of ['looks', 'means', 'best', 'blind']) {
+  for (const part of ['looks', 'means', 'good', 'bad']) {
     const texts = ids.map(id => JUDGES[id][part]);
     assert.equal(new Set(texts).size, 15, part);
     for (const t of texts) assert.ok(t && !/["<>&]/.test(t), t); // written straight into the page

@@ -10,6 +10,7 @@ It is a static site with no build step. GitHub Pages serves the repo as is.
 
 - `core.js` has the game logic: hearing order, quotes, exceptions, archetypes, cross-examination and shared links.
 - `app.js` has the page itself, and `style.css` the look.
+- `records.js` loads the packs and keeps the player's name and past dockets in their browser.
 - `packs/` has the cases, one JSON file per pack of six pairs.
 
 A shared link is `#v1.<pack>.<six rule letters a–d>.<six moves f, e or o>`, both in pair order, with `.<name>` at the end if the player gave one. The link holds the whole result, so there is no server. The name is also kept in the player's own browser for next time.
@@ -23,13 +24,13 @@ Two things place a judge on a map of fifteen archetypes, both in `core.js`:
 
 The row and column are shares of the total, so the same map works for every docket a player has heard put together.
 
-What each one means, and what it looks like, is in `judges.js`. `archetypes.html` shows all fifteen, and `archetypes.html#referee` opens one of them. If you change who lands where in `core.js`, change the “How do you get one?” section of that page too.
+What each one means, and what it looks like, is in `judges.js`. `archetypes.html` shows all fifteen and marks the ones the player has been, and `archetypes.html#referee` opens one of them. If you change who lands where in `core.js`, change the “How do you get one?” section of that page too.
 
 The sprites are in `sprites/`, one 64 × 32 PNG each, and any pixel editor can open them. The left half is the judge with eyes open and the right half is the blink. `judges.png` is the page's share picture, so redo it if a sprite changes.
 
 ## Cross-examination
 
-A player's own result compares that docket with the others they have heard under the same name. The dockets are kept in the browser's local storage as links, and nothing is sent anywhere.
+A player's own result compares that docket with the others they have heard under the same name. The dockets are kept in the browser's local storage as links, and nothing is sent anywhere. If a docket was heard twice, the last hearing is the one that's compared.
 
 Most rules answer one of thirteen questions, listed as `BELIEFS` in `core.js`, such as “Do you pay for an accident?” If two dockets answer the same question, the page quotes a rule from each and stamps them consistent or a contradiction. Rules the player overturned don't count.
 

@@ -134,18 +134,18 @@ export const ROWS = [
     ['The Crossing Guard', 'Gets everybody home safely and remembers all their names. Do not step off the curb early.'],
   ] },
   { id: 'reasonable', label: 'It depends', types: [
-    ['The Referee', 'Knows the rule, sees the problem, makes the call. Both teams are a little annoyed, which is how you know it worked.'],
+    ['The Referee', 'Knows the rule and saw what happened. Both benches are yelling.'],
     ['The Reasonable Person', 'Often cited in law. Rarely seen in public.'],
-    ['The Peacemaker', 'Starts with a rule and ends with everyone hugging. Nobody is sure who won, and that was the plan.'],
+    ['The Peacemaker', 'Starts with a rule and ends with everyone hugging. Nobody is sure who won.'],
   ] },
   { id: 'architect', label: 'Finds an exception', types: [
     ['The Fine Print', 'Loves a rule, mostly for what it leaves out. Read everything before you sign, including the napkin.'],
-    ['The Loophole Architect', 'Every rule is sacred, except all of them. Puts a lovely back door in each one.'],
+    ['The Loophole Architect', 'Every rule is sacred, except all of them. Keeps a list of the exceptions, and the list has exceptions.'],
     ['The Soft Touch', 'Has a big heart and a long list of special cases. You are probably on it.'],
   ] },
   { id: 'weathervane', label: 'Rewrites the law', types: [
     ['The Revolutionary', 'Passes a firm law in the morning and overthrows it by three. The paperwork is immaculate.'],
-    ['The Weathervane', 'The law is whatever you had for lunch. Nobody knows what you’ll have tomorrow.'],
+    ['The Weathervane', 'The law is whatever you had for lunch. Tomorrow it might be soup.'],
     ['The Free Spirit', 'Leads with the heart, then has a change of heart. Never wrong for more than an hour.'],
   ] },
 ];

@@ -17,7 +17,7 @@
         "B": "Finn pays less"
       },
       "rules": [
-        { "after": "A", "text": "An even split is the price of good company.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
+        { "after": "A", "text": "Splitting it evenly is friendlier.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
         { "after": "A", "text": "If you didn’t object at the start, you agreed.", "pointsTo": "A", "lean": "book", "belief": "ask", "says": "no" },
         { "after": "B", "text": "Pay for what you got.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "no" },
         { "after": "B", "text": "Nobody should pay extra to have less fun.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
@@ -94,7 +94,7 @@
       "rules": [
         { "after": "A", "text": "A gift is yours to do what you like with.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
         { "after": "A", "text": "Better used than kept in a drawer.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Keep the gift, keep the friend.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" },
+        { "after": "B", "text": "If you like the person, keep the gift.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" },
         { "after": "B", "text": "It’s only wrong if they find out.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "He hasn’t found out." }
       ],
       "exceptions": {
@@ -161,7 +161,7 @@
       "text": "A Toronto mall tied red ribbons around the necks of Michael Snow’s sculpted geese. He had made them for the mall, but a judge still ordered the ribbons off by Monday.",
       "url": "https://www.cipil.law.cam.ac.uk/virtual-museum/snow-v-eaton-centre-ltd-1982-70-cpr-2d-105" },
     { "case": "The Zipper Merge", "name": "How to zipper merge", "where": "City of Brantford, Ontario",
-      "text": "In heavy traffic, stay in your lane up to the merge point, then take turns. In other words, do what Bo did.",
+      "text": "In heavy traffic, stay in your lane up to the merge point, then take turns. That’s what Bo did.",
       "url": "https://www.brantford.ca/transportation/traffic/zipper-merge/" },
     { "case": "The Extra Twenty", "name": "The $194,000 cheque", "where": "Ontario, 2015",
       "text": "The government mailed someone $194,000 by mistake. They had to give it back, with $85,000 in interest and $50,000 in costs.",
