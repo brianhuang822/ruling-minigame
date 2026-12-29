@@ -17,10 +17,10 @@
         "B": "The drums stop"
       },
       "rules": [
-        { "after": "A", "text": "You control what you paid for.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Rest comes first.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "Your space ends where someone else’s starts.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "If someone asks politely, give way.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "You control what you paid for.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
+        { "after": "A", "text": "Rest comes first.", "pointsTo": "B", "lean": "heart", "belief": "comfort", "says": "yes" },
+        { "after": "B", "text": "Your space ends where someone else’s starts.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "yes" },
+        { "after": "B", "text": "If someone asks politely, give way.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
       ],
       "exceptions": {
         "A": "except in the daytime",
@@ -42,10 +42,10 @@
         "B": "Tom owes the office a cake"
       },
       "rules": [
-        { "after": "A", "text": "If nobody claims it, it’s up for grabs.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If nobody claims it, it’s up for grabs.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes" },
         { "after": "A", "text": "Nobody should be counting slices.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Shared things get split evenly.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Never take the last one without asking.", "pointsTo": "A", "lean": "heart", "because": "Half a cake isn’t the last one.", "exception": "or half of it either" }
+        { "after": "B", "text": "Shared things get split evenly.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "yes" },
+        { "after": "B", "text": "Never take the last one without asking.", "pointsTo": "A", "lean": "heart", "belief": "own", "says": "no", "because": "Half a cake isn’t the last one.", "exception": "or half of it either" }
       ],
       "exceptions": {
         "A": "except for leftovers",
@@ -67,10 +67,10 @@
         "B": "No kitten"
       },
       "rules": [
-        { "after": "A", "text": "A yes is a yes, however casual.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If someone planned around your word, you owe it.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Casual offers expire.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "You can back out with fair notice.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "A yes is a yes, however casual.", "pointsTo": "A", "lean": "book", "belief": "word", "says": "yes" },
+        { "after": "A", "text": "If someone planned around your word, you owe it.", "pointsTo": "A", "lean": "heart", "belief": "word", "says": "yes" },
+        { "after": "B", "text": "Casual offers expire.", "pointsTo": "B", "lean": "book", "belief": "word", "says": "no" },
+        { "after": "B", "text": "You can back out with fair notice.", "pointsTo": "B", "lean": "heart", "belief": "word", "says": "no" }
       ],
       "exceptions": {
         "A": "except when you promised a child",
@@ -92,10 +92,10 @@
         "B": "She should have told him"
       },
       "rules": [
-        { "after": "A", "text": "Kindness beats accuracy when nothing can be changed.", "pointsTo": "B", "lean": "heart", "because": "Eli could still have changed his pants.", "exception": "or when there’s a surprise to protect" },
-        { "after": "A", "text": "It’s only a lie under oath.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Kindness beats accuracy when nothing can be changed.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no", "because": "Eli could still have changed his pants.", "exception": "or when there’s a surprise to protect" },
+        { "after": "A", "text": "It’s only a lie under oath.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no" },
         { "after": "B", "text": "A direct question gets an honest answer.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Speak up if silence will embarrass them later.", "pointsTo": "B", "lean": "heart" }
+        { "after": "B", "text": "Speak up if silence will embarrass them later.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }
       ],
       "exceptions": {
         "A": "except to protect a surprise",
@@ -117,10 +117,10 @@
         "B": "The trophy is Lena’s"
       },
       "rules": [
-        { "after": "A", "text": "Nobody owns an idea.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Being copied is a compliment.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "What’s said in confidence is off limits.", "pointsTo": "A", "lean": "book", "because": "Nobody called the chili a secret.", "exception": "and so is anything that wins a trophy" },
-        { "after": "B", "text": "If you got it from someone, ask before using it.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "Nobody owns an idea.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes" },
+        { "after": "A", "text": "Being copied is a compliment.", "pointsTo": "A", "lean": "heart", "belief": "copy", "says": "yes" },
+        { "after": "B", "text": "What’s said in confidence is off limits.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "no", "because": "Nobody called the chili a secret.", "exception": "and so is anything that wins a trophy" },
+        { "after": "B", "text": "If you got it from someone, ask before using it.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "yes" }
       ],
       "exceptions": {
         "A": "except when they told you freely",
@@ -142,15 +142,35 @@
         "B": "The friend pays"
       },
       "rules": [
-        { "after": "A", "text": "If it’s in your hands, it’s on you.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If they were nice enough to lend it, be nice enough to replace it.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "No fault, no debt.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Only lend what you can afford to lose.", "pointsTo": "B", "lean": "heart", "exception": "except when the borrower was the one driving" }
+        { "after": "A", "text": "If it’s in your hands, it’s on you.", "pointsTo": "A", "lean": "book", "belief": "fault", "says": "yes" },
+        { "after": "A", "text": "If they were nice enough to lend it, be nice enough to replace it.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "yes" },
+        { "after": "B", "text": "No fault, no debt.", "pointsTo": "B", "lean": "book", "belief": "fault", "says": "no" },
+        { "after": "B", "text": "Only lend what you can afford to lose.", "pointsTo": "B", "lean": "heart", "belief": "fault", "says": "no", "exception": "except when the borrower was the one driving" }
       ],
       "exceptions": {
         "A": "except when you were the one driving",
         "B": "except when it was already falling apart"
       }
     }
+  ],
+  "law": [
+    { "case": "Recline v. Knees", "name": "Flyers Rights v. FAA", "where": "U.S. Court of Appeals, 2017",
+      "text": "Passengers asked for a minimum seat size and were turned down. The judges called it “the Case of the Incredible Shrinking Airline Seat” and told the regulator to take another look.",
+      "url": "https://media.cadc.uscourts.gov/opinions/docs/2017/07/16-1101-1686279.pdf" },
+    { "case": "Drums v. Sleep", "name": "Condominium Act, section 117", "where": "Ontario",
+      "text": "Nobody in a condo may make unreasonable noise that is “a nuisance, annoyance or disruption” to someone else. It doesn’t say what time of day.",
+      "url": "https://www.ontario.ca/laws/statute/98c19" },
+    { "case": "The Airport Promise", "name": "Gratuitous promises", "where": "University of Waterloo law notes",
+      "text": "A promise made for nothing in return usually can’t be enforced. Ken can keep the tickets.",
+      "url": "https://ece.uwaterloo.ca/~dwharder/epel/Lecture_materials/Gratuitous_promise.pdf" },
+    { "case": "The Chili", "name": "Lac Minerals v. International Corona", "where": "Supreme Court of Canada, 1989",
+      "text": "To win a case about a stolen secret, it has to be confidential, shared in confidence, and then misused. Lena never called it a secret.",
+      "url": "https://wiki.ubc.ca/Documentation:Torts/Breach_of_confidence" },
+    { "case": "The Umbrella", "name": "The borrowed handbag", "where": "B.C. Civil Resolution Tribunal, 2023",
+      "text": "A friend’s designer bag came back from Dubai damaged. The borrower had to pay $1,468, because a borrower answers for “even the slightest negligence.” Omar’s best defence is that he held it properly.",
+      "url": "https://www.ctvnews.ca/vancouver/article/dispute-over-damage-to-designer-purse-settled-by-bc-tribunal/" },
+    { "case": "The Flat Tire", "name": "Highway Traffic Act, section 84", "where": "Ontario",
+      "text": "Nobody may drive an unsafe vehicle, or let someone else drive one. A bald tire could be trouble for Kim and for the friend.",
+      "url": "https://www.ontario.ca/laws/statute/90h08" }
   ]
 }

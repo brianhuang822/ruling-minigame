@@ -17,10 +17,10 @@
         "B": "Finn pays less"
       },
       "rules": [
-        { "after": "A", "text": "An even split is the price of good company.", "pointsTo": "A", "lean": "heart" },
-        { "after": "A", "text": "If you didn’t object at the start, you agreed.", "pointsTo": "A", "lean": "book" },
-        { "after": "B", "text": "Pay for what you got.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Nobody should pay extra to have less fun.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "An even split is the price of good company.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
+        { "after": "A", "text": "If you didn’t object at the start, you agreed.", "pointsTo": "A", "lean": "book", "belief": "ask", "says": "no" },
+        { "after": "B", "text": "Pay for what you got.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "no" },
+        { "after": "B", "text": "Nobody should pay extra to have less fun.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
       ],
       "exceptions": {
         "A": "except when someone shows up last",
@@ -42,10 +42,10 @@
         "B": "Luke owes the bride an apology"
       },
       "rules": [
-        { "after": "A", "text": "If it isn’t written down, it isn’t a rule.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If it isn’t written down, it isn’t a rule.", "pointsTo": "A", "lean": "book", "belief": "written", "says": "yes" },
         { "after": "A", "text": "Only the bride and groom get to be offended.", "pointsTo": "B", "lean": "heart", "because": "This time, the bride is.", "exception": "and not even they do when the answer is yes" },
-        { "after": "B", "text": "Some rules don’t need writing down.", "pointsTo": "B", "lean": "book", "exception": "and ‘no proposals’ isn’t one of them" },
-        { "after": "B", "text": "Don’t upstage people on their own day.", "pointsTo": "B", "lean": "heart" }
+        { "after": "B", "text": "Some rules don’t need writing down.", "pointsTo": "B", "lean": "book", "belief": "written", "says": "no", "exception": "and ‘no proposals’ isn’t one of them" },
+        { "after": "B", "text": "Don’t upstage people on their own day.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
       ],
       "exceptions": {
         "A": "except when the answer is yes",
@@ -67,10 +67,10 @@
         "B": "The roommate should have kept quiet"
       },
       "rules": [
-        { "after": "A", "text": "Once it’s out, it’s out.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Good stories are for sharing.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Ask who’s seen it before you talk.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "After a week, it’s fair game.", "pointsTo": "A", "lean": "book" }
+        { "after": "A", "text": "Once it’s out, it’s out.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes" },
+        { "after": "A", "text": "Good stories are for sharing.", "pointsTo": "A", "lean": "heart", "belief": "copy", "says": "yes" },
+        { "after": "B", "text": "Ask who’s seen it before you talk.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "yes" },
+        { "after": "B", "text": "After a week, it’s fair game.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes" }
       ],
       "exceptions": {
         "A": "except when it’s from 1995",
@@ -92,10 +92,10 @@
         "B": "Rhea buys it back"
       },
       "rules": [
-        { "after": "A", "text": "A gift is yours to do what you like with.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "A gift is yours to do what you like with.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
         { "after": "A", "text": "Better used than kept in a drawer.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Keep the gift, keep the friend.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "It’s only wrong if they find out.", "pointsTo": "A", "lean": "book", "because": "He hasn’t found out." }
+        { "after": "B", "text": "Keep the gift, keep the friend.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" },
+        { "after": "B", "text": "It’s only wrong if they find out.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "He hasn’t found out." }
       ],
       "exceptions": {
         "A": "except when someone offers $900",
@@ -117,9 +117,9 @@
         "B": "Bo should have lined up"
       },
       "rules": [
-        { "after": "A", "text": "If nobody objects, go ahead.", "pointsTo": "B", "lean": "book", "because": "Someone objected, with a horn.", "exception": "and honking doesn’t count" },
-        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "A line is a line.", "pointsTo": "B", "lean": "book" },
+        { "after": "A", "text": "If nobody objects, go ahead.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "no", "because": "Someone objected, with a horn.", "exception": "and honking doesn’t count" },
+        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes" },
+        { "after": "B", "text": "A line is a line.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "B", "text": "Don’t make people feel silly for waiting.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
@@ -142,15 +142,29 @@
         "B": "Quinn hands it back"
       },
       "rules": [
-        { "after": "A", "text": "Finders keepers.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "A little luck is good for you.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "If it isn’t yours, give it back.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "If you notice, you have to say so.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "Finders keepers.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes" },
+        { "after": "A", "text": "A little luck is good for you.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no" },
+        { "after": "B", "text": "If it isn’t yours, give it back.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
+        { "after": "B", "text": "If you notice, you have to say so.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }
       ],
       "exceptions": {
         "A": "except when it’s a nugget",
         "B": "except when you were counting"
       }
     }
+  ],
+  "law": [
+    { "case": "The Proposal", "name": "Marriage Act, section 33", "where": "Ontario",
+      "text": "If the wedding never happens, whose fault it was doesn’t count when someone wants an engagement gift back. Luke should keep the receipt.",
+      "url": "https://www.ontario.ca/laws/statute/90m03" },
+    { "case": "The Cat Portrait", "name": "Snow v. The Eaton Centre", "where": "Ontario, 1982",
+      "text": "A Toronto mall tied red ribbons around the necks of Michael Snow’s sculpted geese. He had made them for the mall, but a judge still ordered the ribbons off by Monday.",
+      "url": "https://www.cipil.law.cam.ac.uk/virtual-museum/snow-v-eaton-centre-ltd-1982-70-cpr-2d-105" },
+    { "case": "The Zipper Merge", "name": "How to zipper merge", "where": "City of Brantford, Ontario",
+      "text": "In heavy traffic, stay in your lane up to the merge point, then take turns. In other words, do what Bo did.",
+      "url": "https://www.brantford.ca/transportation/traffic/zipper-merge/" },
+    { "case": "The Extra Twenty", "name": "The $194,000 cheque", "where": "Ontario, 2015",
+      "text": "The government mailed someone $194,000 by mistake. They had to give it back, with $85,000 in interest and $50,000 in costs.",
+      "url": "https://lians.ca/news/lianswers/monies-paid-under-mistake-of-fact-oops-does-not-mean-woohoo/" }
   ]
 }

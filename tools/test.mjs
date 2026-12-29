@@ -167,7 +167,78 @@ test('every pack passes the validator, and the validator catches broken ones', (
   broken(p => { p.pairs[5].rules[2].lean = 'heart'; }, /pair 6: ruling B needs one book rule and one heart rule/);
   broken(p => { p.pairs[1].rules[3].because = 'Half a cake'; }, /pair 2, rule d: because/);
   broken(p => { p.pairs[0].rules[1].exception = 'in the daytime.'; }, /pair 1, rule b: exception/);
-  for (const junk of [null, [], {}, { id: 'a', pairs: [null, 1, {}] }]) assert.ok(c.problems(junk, 'a').length);
+  broken(p => { p.pairs[0].rules[0].belief = 'justice'; }, /pair 1, rule a: belief must be one of say, /);
+  broken(p => { delete p.pairs[0].rules[0].says; }, /pair 1, rule a: belief .* says yes or no/);
+  broken(p => { p.law[0].case = 'The Lost Case'; }, /law for The Lost Case: case must be the name of a case/);
+  broken(p => { p.law[0].url = 'http://example.com'; }, /law for Recline v\. Knees: url must start with https/);
+  broken(p => { p.law[1].text = ''; }, /law for Drums v\. Sleep: text is missing/);
+  const bare = structuredClone(pack);
+  delete bare.law;
+  for (const r of bare.pairs.flatMap(p => p.rules)) { delete r.belief; delete r.says; }
+  assert.deepEqual(c.problems(bare, 'a'), []); // both are optional
+  for (const junk of [null, [], {}, { id: 'a', pairs: [null, 1, {}], law: [null, 1] }]) assert.ok(c.problems(junk, 'a').length);
+});
+
+// One docket on the record, from a link's letters and moves.
+const heard = (id, letters, moves = 'ffffff') => ({ pack: read(id), letters, moves });
+
+test('cross-examination quotes both dockets and gets matches and contradictions right', () => {
+  // Docket A: 1a you control what you paid for, 6c no fault no debt. Docket B: 5c your house your rules, 6a you break it you buy it.
+  const a = heard('a', 'abdbac', 'effffe'), b = heard('b', 'cddaca');
+  const found = c.crossExamine(b, [a]);
+  assert.deepEqual(found.map(f => [f.asks, f.same, ...f.quotes.map(q => `${q.id} ${q.says} ${q.text}`)]), [
+    ['Does it matter if someone minds?', true, 'b no Your house, your rules.', 'a no You control what you paid for, except when someone is trying to sleep.'],
+    ['Do you pay for an accident?', false, 'b yes You break it, you buy it.', 'a no No fault, no debt, except when you were the one driving.'],
+  ]);
+  // A rule struck out in the afternoon is no longer a belief.
+  assert.deepEqual(c.crossExamine({ ...b, moves: 'fffffo' }, [a]).map(f => f.asks), ['Does it matter if someone minds?']);
+  assert.deepEqual(c.crossExamine(b, []), []);
+  // B3a and B4b both say finders keepers. Against A2d, a no, that is a contradiction; one yes and one no is a tie, so a contradiction too.
+  const own = (one, two) => c.crossExamine(heard('b', one), [heard('a', two)]).find(f => f.asks === c.BELIEFS.own);
+  assert.equal(own('aaabaa', 'adaaaa').same, false);
+  assert.equal(own('aaadaa', 'adaaaa').same, false);
+  assert.equal(own('aacdaa', 'adaaaa').same, true);
+});
+
+test('a judge with firm beliefs is consistent, and one who flips every belief never is', () => {
+  const all = packs(), rule = (p, i, says) => 'abcd'[p.pairs[i].rules.findIndex(r => r.belief && r.says === says)];
+  const as = says => p => ({ pack: p, letters: p.pairs.map((_, i) => rule(p, i, says) ?? 'a').join(''), moves: p.pairs.map((_, i) => (rule(p, i, says) ? 'f' : 'o')).join('') });
+  let compared = 0;
+  for (const p of all) for (const q of all) if (p !== q) {
+    for (const says of ['yes', 'no']) for (const f of c.crossExamine(as(says)(p), [as(says)(q)])) { assert.ok(f.same); compared++; }
+    for (const f of c.crossExamine(as('yes')(p), [as('no')(q)])) { assert.ok(!f.same); compared++; }
+  }
+  assert.ok(compared > 100);
+  // Every belief can be both matched and contradicted between some two dockets.
+  for (const id of Object.keys(c.BELIEFS)) {
+    const on = all.flatMap(p => p.pairs.flatMap(q => q.rules.filter(r => r.belief === id).map(r => p.id + r.says)));
+    const crossed = same => on.some(x => on.some(y => x[0] !== y[0] && (x.slice(1) === y.slice(1)) === same));
+    assert.ok(crossed(true) && crossed(false), id);
+  }
+});
+
+test('several dockets together land on the map by the same shares as one', () => {
+  for (const [letters, moves] of [['acbdca', 'ffeofe'], ['bbbbbb', 'ffffff'], ['aaaaaa', 'eeeeff']]) {
+    const one = heard('a', letters, moves);
+    assert.deepEqual(c.together([one]), c.constitution(pack, letters, moves).judge);
+    assert.deepEqual(c.together([one, one, one]), c.together([one]));
+  }
+  assert.deepEqual([[12, 0, 0], [11, 1, 0], [8, 4, 0], [7, 5, 0], [4, 8, 0], [3, 3, 6]].map(x => c.rowFor(...x)),
+    ['textualist', 'institutionalist', 'institutionalist', 'reasonable', 'architect', 'weathervane']);
+  assert.deepEqual([4, 5, 7, 8].map(hearts => c.archetype(12, 0, 0, hearts).column), [0, 1, 1, 2]);
+});
+
+test('real law belongs to a real case and shows the ruling this judge gave', () => {
+  const law = c.precedents(pack, 'acbdca', 'ffeofe');
+  assert.deepEqual(law.map(l => [l.case, l.ruled]), [
+    ['Recline v. Knees', 'Dana may recline'], ['Drums v. Sleep', 'The drums continue'], ['The Airport Promise', 'Ken drives'],
+    ['The Chili', 'Rob keeps the trophy'], ['The Umbrella', 'Omar buys a new one'], ['The Flat Tire', 'The friend pays'],
+  ]);
+  for (const p of packs()) {
+    assert.ok(p.law.length >= 4, p.id);
+    assert.equal(new Set(p.law.map(l => l.url)).size, p.law.length, p.id);
+  }
+  assert.deepEqual(c.precedents({ ...pack, law: undefined }, 'aaaaaa', 'ffffff'), []);
 });
 
 test('shared links survive a round trip, and damaged ones are refused', () => {

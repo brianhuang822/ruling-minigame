@@ -1,4 +1,4 @@
-import { PAIRS, ROWS, COLUMNS, findPacks, problems, docket, reasons, quote, decide, constitution, cleanName, toLink, fromLink } from './core.js';
+import { PAIRS, ROWS, COLUMNS, findPacks, problems, docket, reasons, quote, decide, constitution, crossExamine, together, precedents, cleanName, toLink, fromLink } from './core.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -41,6 +41,27 @@ document.addEventListener('input', e => {
   showName();
   try { localStorage.setItem(KEY, myName); } catch { /* as above */ }
 });
+
+/* ── the record ── */
+
+// Every docket this browser has heard to the end, newest last, so a judge can be cross-examined across them.
+// It is stored as links and never leaves the browser. Phones get passed around, so only dockets under one name are compared.
+const RECORD = 'matter-of-knees-record';
+const sameJudge = (a, b) => a.name.toLowerCase() === b.name.toLowerCase();
+let record = [];
+function readRecord() {
+  try { record = JSON.parse(localStorage.getItem(RECORD) ?? '[]').map(fromLink).filter(Boolean); } catch { /* blocked or damaged: use what this page knows */ }
+  return record;
+}
+function saveRecord(links) {
+  record = links.slice(-100);
+  try { localStorage.setItem(RECORD, JSON.stringify(record.map(toLink))); } catch { /* as above */ }
+}
+// A docket heard again replaces the last hearing. Just looking at an old result doesn't.
+function file(link, heard) {
+  const others = readRecord().filter(r => r.id !== link.id || !sameJudge(r, link));
+  if (heard || others.length === record.length) saveRecord([...others, link]);
+}
 
 /* ── where we are ── */
 
@@ -182,6 +203,7 @@ $('bench').addEventListener('click', e => {
   else if (++game.step === 2 * PAIRS) {
     const link = { id: game.id, name: game.name, letters: game.letters.join(''), moves: game.moves.join('') };
     history.replaceState({ mine: true }, '', toLink(link));
+    file(link, true);
     return renderConstitution(pack, link, true);
   }
   history.replaceState({ game }, '');
@@ -205,11 +227,48 @@ function map({ row, column }, { f, e, o, hearts }, title) {
   </section>`;
 }
 
+// This docket against everything else on the judge's record.
+function examination(link, packs) {
+  const dockets = record.filter(r => sameJudge(r, link) && packs.some(p => p.id === r.id)).map(r => ({ ...r, pack: packs.find(p => p.id === r.id) }));
+  const here = { ...link, pack: packs.find(p => p.id === link.id) }, others = dockets.filter(d => d.id !== link.id).reverse();
+  if (!others.length) return '<h2>Cross-examination</h2><p>This is the only docket on your record. Hear another, and counsel will check whether you still believe the same things.</p>';
+
+  const found = crossExamine(here, others).sort((x, y) => x.same - y.same), n = found.length, matched = found.filter(f => f.same).length;
+  const verdict = !n ? 'None of the same questions came up, so there’s nothing to argue about yet.'
+    : n === 1 ? `One question came up again, and you gave ${matched ? 'the same answer' : 'a different answer'}.`
+    : matched === n ? `${n} questions came up again, and you gave the same answers. Nothing further.`
+    : `${n} questions came up again. Your answers matched on ${matched || 'none'} of them.`;
+  const all = [here, ...others].sort((x, y) => (x.id < y.id ? -1 : 1));
+  const row = (label, { name }) => `<div><dt>${label}</dt><dd>${esc(name)}</dd></div>`;
+  return `<h2>Cross-examination</h2>
+    <p>Counsel compared docket ${link.id.toUpperCase()} with the rest of your record. ${verdict}</p>
+    ${n ? `<ul>${found.map(({ asks, same, quotes: [now, before] }) => `<li><h3>${esc(asks)}</h3>
+      ${[before, now].map(q => `<p class="from">Docket ${q.id.toUpperCase()}: ${q.says}</p><p class="held">“${esc(q.text)}”</p>`).join('')}
+      <p class="stamp ${same ? '' : 'o'}">${same ? 'Consistent' : 'Contradiction'}</p></li>`).join('')}</ul>` : ''}
+    <h3>Your record</h3>
+    <dl>${all.map(d => row(`Docket ${d.id.toUpperCase()}`, constitution(d.pack, d.letters, d.moves).judge)).join('')}${row(all.length === 2 ? 'Both together' : `All ${all.length} together`, together(all))}</dl>
+    <p class="from">Your record stays in this browser.</p>
+    <button class="plain" id="clear">Clear my record</button>`;
+}
+
+// The real cases and laws behind the docket. Only the judge who heard it sees them, since they give the cases away.
+function realLaw({ letters, moves }, from) {
+  const law = precedents(from, letters, moves);
+  return law.length ? `<section class="paper law">
+    <h2>The real law</h2>
+    <p>These are the closest real cases and rules. None of them is an exact match, or legal advice.</p>
+    <ul>${law.map((l, n) => `${l.case === law[n - 1]?.case ? '<li class="also">' : `<li><h3>${esc(l.case)}</h3><p class="from">You ruled: ${esc(l.ruled)}</p>`}
+      <p class="cite"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a><span>, ${esc(l.where)}</span></p>
+      <p>${esc(l.text)}</p></li>`).join('')}</ul>
+  </section>` : '';
+}
+
 async function renderConstitution(from, link, mine) {
   const { articles, struck, judge, tally } = constitution(from, link.letters, link.moves), name = cleanName(link.name);
   const title = name ? `The constitution of Judge ${name}` : mine ? 'Your constitution' : 'Another judge’s constitution';
   const source = a => `<p class="from">${esc(a.first)}. ${a.struck ? 'Overturned' : a.clause ? 'Amended' : 'Followed'} in ${esc(a.later)}.</p>`;
   const packs = mine ? await allPacks() : [];
+  if (mine) file(link);
   const following = packs[(packs.findIndex(p => p.id === link.id) + 1) % packs.length];
 
   $('constitution').innerHTML = `
@@ -222,6 +281,7 @@ async function renderConstitution(from, link, mine) {
     </article>
     <section class="plate"><p>${name ? `Judge ${esc(name)} is` : mine ? 'You are' : 'This judge is'}</p><h2>${esc(judge.name)}</h2><p>${esc(judge.line)}</p></section>
     ${map(judge, tally, name ? `Where Judge ${name} landed` : mine ? 'Where you landed' : 'Where this judge landed')}
+    ${packs.length > 1 ? `<section class="paper exam" id="exam" tabindex="-1">${examination(link, packs)}</section>` : ''}
     <div class="after">
       ${mine
         ? `<div class="buttons"><button class="go" id="copy">Copy link</button><button class="plain" id="share" ${navigator.share ? '' : 'hidden'}>Share</button>
@@ -229,7 +289,8 @@ async function renderConstitution(from, link, mine) {
           <p role="status" id="said"></p>`
         : '<form class="paper notice" id="challenge"><p>Would you rule the same way on these cases?</p><button class="go">Take the bench</button></form>'}
       <a href="./">Back to the lobby</a>
-    </div>`;
+    </div>
+    ${mine ? realLaw(link, from) : ''}`;
 
   if (mine) {
     const url = BASE + toLink(link);
@@ -242,6 +303,12 @@ async function renderConstitution(from, link, mine) {
     $('share').onclick = () => navigator.share({ title: document.title, text: `I’m ${judge.name}. ${judge.line}`, url })
       .catch(e => { if (e.name !== 'AbortError') $('copy').click(); });
     $('next-docket').onclick = () => start(following?.id ?? link.id);
+    $('exam')?.addEventListener('click', e => {
+      if (e.target.id !== 'clear') return;
+      saveRecord([...readRecord().filter(r => !sameJudge(r, link)), link]);
+      $('exam').innerHTML = examination(link, packs);
+      $('exam').focus();
+    });
   } else {
     const field = $('start').querySelector('.field').cloneNode(true);
     field.querySelector('input').value = myName;

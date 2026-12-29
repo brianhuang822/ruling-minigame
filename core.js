@@ -50,6 +50,8 @@ export function problems(pack, id) {
       need(['A', 'B'].includes(rule?.pointsTo), `${name}: pointsTo must be A or B`);
       need(/\S\.$/.test(rule?.text ?? ''), `${name}: text must be a sentence ending in a full stop`);
       need(LEANS.includes(rule?.lean), `${name}: lean must be ${LEANS.join(' or ')}`);
+      need((rule?.belief === undefined && rule?.says === undefined) || (Object.hasOwn(BELIEFS, rule?.belief) && ['yes', 'no'].includes(rule?.says)),
+        `${name}: belief must be one of ${Object.keys(BELIEFS).join(', ')}, with says yes or no`);
       need(rule?.because === undefined || /\S\.$/.test(rule.because), `${name}: because must be a sentence ending in a full stop`);
       need(rule?.exception === undefined || /^(except|and|or) .*[^.\s]$/.test(rule.exception), `${name}: exception must start with “except”, “and” or “or” and have no full stop`);
     });
@@ -57,6 +59,14 @@ export function problems(pack, id) {
       need(/^except .*[^.\s]$/.test(pair?.exceptions?.[ruling] ?? ''), `${at}: exceptions.${ruling} must start with “except” and have no full stop`);
     }
   });
+
+  const cases = pairs.flatMap(p => [p?.first?.name, p?.later?.name]);
+  for (const entry of [pack?.law ?? []].flat()) {
+    const at = `law for ${entry?.case ?? 'a case with no name'}`;
+    need(filled(entry?.case) && cases.includes(entry.case), `${at}: case must be the name of a case in this pack`);
+    for (const key of ['name', 'where', 'text']) need(filled(entry?.[key]), `${at}: ${key} is missing`);
+    need(/^https:\/\/\S+$/.test(entry?.url ?? ''), `${at}: url must start with https://`);
+  }
   return found;
 }
 
@@ -140,17 +150,20 @@ export const ROWS = [
   ] },
 ];
 
-// The first test that passes wins. f, e and o add up to six.
+// The first test that passes wins. Written as shares so it also works for several dockets together;
+// for the six rules in one docket it is f = 6, o ≥ 3, e ≥ 4, f ≥ 4, anything else.
 export function rowFor(f, e, o) {
-  if (f === 6) return 'textualist';
-  if (o >= 3) return 'weathervane';
-  if (e >= 4) return 'architect';
-  if (f >= 4) return 'institutionalist';
+  const all = f + e + o;
+  if (f === all) return 'textualist';
+  if (o * 2 >= all) return 'weathervane';
+  if (e * 3 >= all * 2) return 'architect';
+  if (f * 3 >= all * 2) return 'institutionalist';
   return 'reasonable';
 }
-// hearts: how many of the six chosen rules lean to the heart.
+// hearts: how many of the chosen rules lean to the heart. In one docket, up to two is by the book and four or more is from the heart.
 export function archetype(f, e, o, hearts) {
-  const id = rowFor(f, e, o), row = ROWS.findIndex(r => r.id === id), column = hearts < 3 ? 0 : hearts === 3 ? 1 : 2;
+  const id = rowFor(f, e, o), row = ROWS.findIndex(r => r.id === id), all = f + e + o;
+  const column = hearts * 3 <= all ? 0 : hearts * 3 < all * 2 ? 1 : 2;
   const [name, line] = ROWS[row].types[column];
   return { name, line, row, column };
 }
@@ -161,6 +174,66 @@ export function constitution(pack, letters, moves) {
   const [f, e, o] = [...'feo'].map(move => [...moves].filter(m => m === move).length);
   const hearts = pack.pairs.filter((pair, i) => ruleOf(pair, letters[i]).lean === 'heart').length;
   return { articles: all.filter(a => !a.struck), struck: all.filter(a => a.struck), judge: archetype(f, e, o, hearts), tally: { f, e, o, hearts } };
+}
+
+/* ── cross-examination ── */
+
+// What a judge can be caught contradicting themselves on. A rule that answers one of these questions says so
+// in its pack: "belief" is the question and "says" is the answer. Two rules that share a question must read as
+// a fair match or a fair contradiction whichever dockets they come from, so a rule that only half fits has no belief.
+export const BELIEFS = {
+  say: 'Does it matter if someone minds?',
+  ask: 'Do you need a yes first?',
+  own: 'Can you keep what comes your way?',
+  word: 'Does a casual promise count?',
+  truth: 'Do you speak up when nobody asks?',
+  fault: 'Do you pay for an accident?',
+  written: 'Does a rule have to be written down?',
+  share: 'Is it better to share than to keep count?',
+  crowd: 'Does the group come before one person?',
+  first: 'Does it matter who was there first?',
+  comfort: 'Does comfort come first?',
+  earn: 'Do you have to earn it?',
+  copy: 'Once it’s out there, can anyone use it?',
+};
+
+// A docket on the record is { pack, letters, moves }. Its beliefs are the rules that survived the afternoon.
+const beliefs = ({ pack, letters, moves }) => pack.pairs.flatMap((pair, i) => {
+  const { belief, says } = ruleOf(pair, letters[i]), { struck, text } = decide(pair, letters[i], moves[i]);
+  return belief && !struck ? [{ belief, says, text, id: pack.id }] : [];
+});
+
+// Sets one docket against the others and quotes a rule from each side wherever both answer the same question.
+// With several rules on one question the majority decides, and a tie counts as a contradiction.
+export function crossExamine(current, others) {
+  const now = beliefs(current), before = others.flatMap(beliefs);
+  return Object.keys(BELIEFS).flatMap(id => {
+    const pairings = now.filter(r => r.belief === id).flatMap(a => before.filter(r => r.belief === id).map(b => [a, b]));
+    if (!pairings.length) return [];
+    const agree = ([a, b]) => a.says === b.says, same = pairings.filter(agree).length * 2 > pairings.length;
+    return [{ asks: BELIEFS[id], same, quotes: pairings.find(p => agree(p) === same) }];
+  });
+}
+
+// One archetype for every ruling on the record.
+export function together(dockets) {
+  const sum = { f: 0, e: 0, o: 0, hearts: 0 };
+  for (const { pack, letters, moves } of dockets) {
+    const { tally } = constitution(pack, letters, moves);
+    for (const key in sum) sum[key] += tally[key];
+  }
+  return archetype(sum.f, sum.e, sum.o, sum.hearts);
+}
+
+/* ── real law ── */
+
+// The real cases and laws behind a docket, each with what this judge ruled.
+export function precedents(pack, letters, moves) {
+  return (pack.law ?? []).map(entry => {
+    const i = pack.pairs.findIndex(p => [p.first.name, p.later.name].includes(entry.case)), pair = pack.pairs[i];
+    const ruled = pair.first.name === entry.case ? pair.first[ruleOf(pair, letters[i]).after] : pair.later[decide(pair, letters[i], moves[i]).ruling];
+    return { ...entry, ruled };
+  });
 }
 
 /* ── names and links ── */

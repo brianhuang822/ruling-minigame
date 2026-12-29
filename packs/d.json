@@ -17,10 +17,10 @@
         "B": "Eddie finishes his soup"
       },
       "rules": [
-        { "after": "A", "text": "House rules beat the rule book.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Never take away what someone is already enjoying.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "If you want a rule, write it down.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Nobody loses to a rule they never heard of.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "House rules beat the rule book.", "pointsTo": "A", "lean": "book", "belief": "written", "says": "no" },
+        { "after": "A", "text": "Never take away what someone is already enjoying.", "pointsTo": "B", "lean": "heart", "belief": "comfort", "says": "yes" },
+        { "after": "B", "text": "If you want a rule, write it down.", "pointsTo": "B", "lean": "book", "belief": "written", "says": "yes" },
+        { "after": "B", "text": "Nobody loses to a rule they never heard of.", "pointsTo": "B", "lean": "heart", "belief": "written", "says": "yes" }
       ],
       "exceptions": {
         "A": "except when it’s Dad’s chair",
@@ -42,10 +42,10 @@
         "B": "Kevin goes"
       },
       "rules": [
-        { "after": "A", "text": "Silence is a yes.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If everyone else is in, you’re in.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Only a yes is a yes.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Always check with the quiet one.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "Silence is a yes.", "pointsTo": "A", "lean": "book", "belief": "ask", "says": "no" },
+        { "after": "A", "text": "If everyone else is in, you’re in.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes" },
+        { "after": "B", "text": "Only a yes is a yes.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "yes" },
+        { "after": "B", "text": "Always check with the quiet one.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
       ],
       "exceptions": {
         "A": "except when it already has a name",
@@ -67,10 +67,10 @@
         "B": "The puppy gets a new name"
       },
       "rules": [
-        { "after": "A", "text": "Whoever got there first gets it.", "pointsTo": "B", "lean": "book" },
-        { "after": "A", "text": "There’s room for two.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Seniority counts.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Don’t take the thing someone is known for.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "Whoever got there first gets it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
+        { "after": "A", "text": "There’s room for two.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
+        { "after": "B", "text": "Seniority counts.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
+        { "after": "B", "text": "Don’t take the thing someone is known for.", "pointsTo": "B", "lean": "heart", "belief": "copy", "says": "no" }
       ],
       "exceptions": {
         "A": "except when the puppy already answers to it",
@@ -92,10 +92,10 @@
         "B": "Hal goes back with the news"
       },
       "rules": [
-        { "after": "A", "text": "It’s not your job to protect the other side.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Luck is part of the fun.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "The win goes to whoever did the homework.", "pointsTo": "A", "lean": "book" },
-        { "after": "B", "text": "If you’d hide how you did it, don’t do it.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "It’s not your job to protect the other side.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no" },
+        { "after": "A", "text": "Luck is part of the fun.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no" },
+        { "after": "B", "text": "The win goes to whoever did the homework.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes" },
+        { "after": "B", "text": "If you’d hide how you did it, don’t do it.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }
       ],
       "exceptions": {
         "A": "except at a garage sale",
@@ -117,10 +117,10 @@
         "B": "The villain gets a new car"
       },
       "rules": [
-        { "after": "A", "text": "Whoever made it decides.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If everyone else loves it, let it be.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "You need a yes from everyone in it.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "If it hurts one person, it isn’t funny.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "Whoever made it decides.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
+        { "after": "A", "text": "If everyone else loves it, let it be.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes" },
+        { "after": "B", "text": "You need a yes from everyone in it.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "yes" },
+        { "after": "B", "text": "If it hurts one person, it isn’t funny.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
       ],
       "exceptions": {
         "A": "except in fiction",
@@ -142,15 +142,41 @@
         "B": "Ray owes her nothing"
       },
       "rules": [
-        { "after": "A", "text": "A bet is a bet.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Don’t get someone’s hopes up and walk away.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "It’s not a bet until you shake on it.", "pointsTo": "A", "lean": "book", "because": "Edie made him shake on it.", "exception": "and never for a million dollars" },
-        { "after": "B", "text": "If it got a laugh, it was a joke.", "pointsTo": "B", "lean": "heart" }
+        { "after": "A", "text": "A bet is a bet.", "pointsTo": "A", "lean": "book", "belief": "word", "says": "yes" },
+        { "after": "A", "text": "Don’t get someone’s hopes up and walk away.", "pointsTo": "A", "lean": "heart", "belief": "word", "says": "yes" },
+        { "after": "B", "text": "It’s not a bet until you shake on it.", "pointsTo": "A", "lean": "book", "belief": "word", "says": "no", "because": "Edie made him shake on it.", "exception": "and never for a million dollars" },
+        { "after": "B", "text": "If it got a laugh, it was a joke.", "pointsTo": "B", "lean": "heart", "belief": "word", "says": "no" }
       ],
       "exceptions": {
         "A": "except when you’re five",
         "B": "except for a million dollars"
       }
     }
+  ],
+  "law": [
+    { "case": "Free Parking", "name": "The rules of Monopoly", "where": "Hasbro",
+      "text": "Whoever lands on Free Parking “does not receive any money, property or reward of any kind.” It isn’t law, but Ivy will take it.",
+      "url": "https://www.hasbro.com/common/instruct/00009.pdf" },
+    { "case": "The Group Gift", "name": "Felthouse v Bindley", "where": "England, 1862",
+      "text": "An uncle wrote to his nephew, “If I hear no more about him, I consider the horse mine.” The nephew didn’t answer. The court said silence hadn’t sold the horse.",
+      "url": "https://www.australiancontractlaw.info/cases/database/felthouse-bindley" },
+    { "case": "The Snake", "name": "Residential Tenancies Act, section 14", "where": "Ontario",
+      "text": "A “no pets” clause in a lease is void. That stops the landlord. It doesn’t help with Moe.",
+      "url": "https://www.ontario.ca/laws/statute/06r17" },
+    { "case": "The Five-Dollar Lamp", "name": "Estate of Nelson v. Rice", "where": "Arizona, 2000",
+      "text": "A man paid $60 for two paintings at an estate sale, then sold them for $1,072,000. The estate sued, and he kept the money.",
+      "url": "https://elder-law.com/purchase-at-tucson-estate-sale-generates-574730-profit/" },
+    { "case": "The Group Photo", "name": "Aubry v. Éditions Vice-Versa", "where": "Supreme Court of Canada, 1998",
+      "text": "A magazine ran a photo of a woman sitting on a Montreal step without asking her. She sued under Quebec’s right to privacy, and won.",
+      "url": "https://globalfreedomofexpression.columbia.edu/cases/aubry-v-editions-vice-versa-inc/" },
+    { "case": "The Villain", "name": "Bindrim v. Mitchell", "where": "California, 1979",
+      "text": "A therapist recognized himself in a novel, and so did his witnesses. He sued for libel and won.",
+      "url": "https://www.csmonitor.com/1980/0424/042441.html" },
+    { "case": "The Tattoo", "name": "Blue v Ashley", "where": "England, 2017",
+      "text": "After a night in the pub, a man said he’d been promised £15 million. The judge found that everyone there had thought it was a joke, including him.",
+      "url": "https://www.judiciary.uk/wp-content/uploads/2017/07/blue-v-ashley-2010726.pdf" },
+    { "case": "The Million-Dollar Peas", "name": "The rock, paper, scissors debt", "where": "Quebec Court of Appeal, 2020",
+      "text": "A man lost $517,000 at rock, paper, scissors and mortgaged his house to pay it. The court cancelled the debt: too much luck, and far too much money.",
+      "url": "https://globalnews.ca/news/6862635/quebec-rock-paper-scissors-debt-court/" }
   ]
 }
