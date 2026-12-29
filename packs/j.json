@@ -1,0 +1,187 @@
+{
+  "id": "j",
+  "title": "Season’s Grievances",
+  "about": "Skeletons, eggs and half a horse",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "The Carollers",
+        "text": "“We won’t go until we get some,” sing the carollers. That was twenty minutes ago. There is no figgy pudding.",
+        "A": "They get a snack",
+        "B": "They go home"
+      },
+      "later": {
+        "name": "The Driveway",
+        "text": "Two kids shovel Mr. Tran’s driveway without asking, then ring the bell and say it’s ten dollars. Mr. Tran likes shovelling.",
+        "A": "He pays the ten dollars",
+        "B": "He owes them nothing"
+      },
+      "rules": [
+        { "after": "A", "text": "If someone does the work, they get something.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Be nice to anyone who comes out in the cold.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "If you didn’t order it, you don’t owe for it.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "yes" },
+        { "after": "B", "text": "Nobody should feel trapped on their own doorstep.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when the driveway’s clear",
+        "B": "except when you like shovelling"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Early Midnight",
+        "text": "On New Year’s Eve, the parents set every clock ahead three hours. The kids cheer at “midnight” and are asleep by 9:15.",
+        "A": "The parents did fine",
+        "B": "The kids were owed a real midnight"
+      },
+      "later": {
+        "name": "The Groundhog",
+        "text": "It’s Groundhog Day, and the groundhog won’t wake up. Eight hundred people and a TV crew are waiting. The mayor holds up a stuffed one and predicts an early spring.",
+        "A": "The mayor did fine",
+        "B": "The crowd was owed a real groundhog"
+      },
+      "rules": [
+        { "after": "A", "text": "The show must go on.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If everyone goes home happy, no harm done.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "no" },
+        { "after": "B", "text": "Don’t pass it off as real if it isn’t.", "pointsTo": "B", "lean": "book", "belief": "truth", "says": "yes" },
+        { "after": "B", "text": "People can handle the truth.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when there’s a TV crew",
+        "B": "except when it’s stuffed"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Egg Hunt",
+        "text": "There are forty eggs. Leo, eleven, finds thirty-one of them in four minutes. His cousins are three, four and five.",
+        "A": "Leo keeps his eggs",
+        "B": "Leo shares his eggs"
+      },
+      "later": {
+        "name": "The Candy Bowl",
+        "text": "It’s 8:55 on Halloween and the street is empty. The sign on the bowl says “please take one.” There are thirty left. Tariq, sixteen, pours them all into his bag.",
+        "A": "Tariq keeps them all",
+        "B": "Tariq keeps one"
+      },
+      "rules": [
+        { "after": "A", "text": "Everybody had their chance.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Let kids be kids.", "pointsTo": "A", "lean": "heart", "because": "Sixteen still counts." },
+        { "after": "B", "text": "Nobody needs thirty of anything.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "yes" },
+        { "after": "B", "text": "Leave some for the little ones.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes", "because": "The little ones are in bed.", "exception": "and when the sign says one, take one" }
+      ],
+      "exceptions": {
+        "A": "except at 8:55 on Halloween",
+        "B": "except when the sign says one"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Skeleton",
+        "text": "Dot’s twelve-foot skeleton went up for Halloween. It’s March. He has been Santa and Cupid, and today he is a leprechaun.",
+        "A": "The skeleton stays",
+        "B": "The skeleton comes down"
+      },
+      "later": {
+        "name": "The Tree",
+        "text": "It’s February, and the Christmas tree is still up. It has almost no needles left. The cat lives in it.",
+        "A": "The tree stays",
+        "B": "The tree goes"
+      },
+      "rules": [
+        { "after": "A", "text": "If you keep it up to date, it can stay up.", "pointsTo": "B", "lean": "book", "because": "Nobody has put a heart on the tree.", "exception": "and so can anything with a cat in it" },
+        { "after": "A", "text": "If it makes people smile, leave it alone.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Every season ends.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Other people have to look at it too.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when the cat lives in it",
+        "B": "except when it has no needles"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Christmas Baby",
+        "text": "Noelle was born on December 25. Every year she gets one present, “for both.”",
+        "A": "One present is fine",
+        "B": "Noelle gets two"
+      },
+      "later": {
+        "name": "The Twins",
+        "text": "Mia and Theo are turning five, and there is one cake. Mia asked for a unicorn. Theo asked for a digger. The cake is a unicorn.",
+        "A": "One cake is fine",
+        "B": "Theo gets a digger"
+      },
+      "rules": [
+        { "after": "A", "text": "One day, one party.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Don’t keep count.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
+        { "after": "B", "text": "Two celebrations, two presents.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Everyone should get their own day.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
+      ],
+      "exceptions": {
+        "A": "except when it’s a unicorn",
+        "B": "except when one of you wanted a digger"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Kids’ Table",
+        "text": "The big table seats ten, and there are eleven adults. Ben, 34, is at the kids’ table again. His knees don’t fit under it.",
+        "A": "Ben stays with the kids",
+        "B": "Ben moves up"
+      },
+      "later": {
+        "name": "The Horse",
+        "text": "Nigel and Faye go out as a horse every Halloween. This is year six, and Nigel has always been the back half. He is very good at it.",
+        "A": "Nigel stays at the back",
+        "B": "Nigel gets the front"
+      },
+      "rules": [
+        { "after": "A", "text": "If it worked last year, do it again.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Be a good sport.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes" },
+        { "after": "B", "text": "If it’s always the same person, take turns.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Look out for the one who never complains.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
+      ],
+      "exceptions": {
+        "A": "except when he’s very good at it",
+        "B": "except after six years of it"
+      }
+    }
+  ],
+  "law": [
+    {
+      "case": "The Driveway",
+      "name": "Consumer Protection Act, section 13",
+      "where": "Ontario",
+      "text": "When a business does something you never asked for, you don’t owe it anything. Whether two kids with a shovel are a business is another question.",
+      "url": "https://www.ontario.ca/laws/statute/02c30"
+    },
+    {
+      "case": "The Groundhog",
+      "name": "Wiarton Willie",
+      "where": "Wiarton, Ontario, 1999",
+      "text": "The famous groundhog died days before the big event. Organizers held a funeral with a groundhog that had been stuffed years earlier. Children cried, and it made the news around the world.",
+      "url": "https://globalnews.ca/news/8398739/wiarton-willie-dead-groundhog-day"
+    },
+    {
+      "case": "The Candy Bowl",
+      "name": "The trick-or-treat bylaw",
+      "where": "Bathurst, New Brunswick, 2017",
+      "text": "The city banned trick-or-treating for anyone over 16, with a curfew of 8 pm. Tariq is young enough and 55 minutes late.",
+      "url": "https://globalnews.ca/news/3756827/new-brunswick-city-bans-trick-or-treating-for-kids-over-16-sets-halloween-curfew"
+    },
+    {
+      "case": "The Skeleton",
+      "name": "Luttrell v. City of Germantown",
+      "where": "Tennessee, 2025",
+      "text": "A town charged a woman for dressing up her Halloween skeletons for other holidays. She sued. The town dropped the charge, repealed the bylaw and paid $24,999.",
+      "url": "https://www.abajournal.com/news/article/law-grad-settles-first-amendment-suit-against-town-that-objected-to-her-repurposed-skeleton-display"
+    }
+  ]
+}

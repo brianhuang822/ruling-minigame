@@ -1,6 +1,7 @@
 {
   "id": "b",
-  "title": "Neighbours and roommates",
+  "title": "Love Thy Neighbour",
+  "about": "Casseroles, cats and a lawn chair",
   "pairs": [
     {
       "id": "1",
@@ -12,7 +13,7 @@
       },
       "later": {
         "name": "The Pool Towels",
-        "text": "At 7 am, Hank puts towels on four pool chairs and goes back to bed. At 10, Rosa moves one and lies down.",
+        "text": "At 7 am, Hank puts towels on four chairs at the condo pool and goes back to bed. At 10, Rosa from 4B moves one and lies down.",
         "A": "Hank keeps the chairs",
         "B": "Rosa may stay"
       },
@@ -37,7 +38,7 @@
       },
       "later": {
         "name": "The Long Drive",
-        "text": "Nina is driving her own car, nine hours each way. When she stops for gas, Theo, who has headphones, turns off her album. It was on its fifth play.",
+        "text": "Nina is giving her neighbour Theo a lift in her own car, nine hours each way. When she stops for gas, Theo, who has headphones, turns off her album. It was on its fifth play.",
         "A": "The album goes back on",
         "B": "Theo picks the music"
       },
@@ -81,13 +82,13 @@
       "id": "4",
       "first": {
         "name": "The Casserole Dish",
-        "text": "Ines returns Paul’s casserole dish after eight months. He never asked for it. He did buy a new one, and he sends her the bill.",
+        "text": "Ines, from upstairs, returns Paul’s casserole dish after eight months. He never asked for it. He did buy a new one, and he sends her the bill.",
         "A": "Ines pays",
         "B": "Ines owes nothing"
       },
       "later": {
         "name": "The Hoodie",
-        "text": "Kai left his favourite hoodie at Bea’s two years ago and never mentioned it. She wears it in her engagement photos. Now he wants it back.",
+        "text": "Kai, from across the hall, left his favourite hoodie at Bea’s two years ago and never mentioned it. She wears it in her engagement photos. Now he wants it back.",
         "A": "Bea gives it back",
         "B": "It’s Bea’s hoodie now"
       },
@@ -112,7 +113,7 @@
       },
       "later": {
         "name": "The Four O’Clock Cookie",
-        "text": "The rule at home is no sugar before dinner. At Grandma’s, there is a cookie at four. The parents have asked her twice.",
+        "text": "The rule at home is no sugar before dinner. At Grandma’s, two doors down, there is a cookie at four. The parents have asked her twice.",
         "A": "No more cookies",
         "B": "The cookies continue"
       },
@@ -131,7 +132,7 @@
       "id": "6",
       "first": {
         "name": "The Fern",
-        "text": "Vic waters Noor’s plants for two weeks as a favour. The fern dies. It was the only one she mentioned by name.",
+        "text": "Vic, next door, waters Noor’s plants for two weeks as a favour. The fern dies. It was the only one she mentioned by name.",
         "A": "Vic buys a new fern",
         "B": "Vic owes nothing"
       },

@@ -72,10 +72,15 @@ function renderHome(problem = '') {
   scrollTo(0, 0);
   allPacks().then(packs => {
     const picked = $('docket').value;
-    if (packs.length) $('docket').innerHTML = packs.map(p => `<option value="${p.id}">${p.id.toUpperCase()}: ${esc(p.title)}</option>`).join('');
-    if (packs.some(p => p.id === picked)) $('docket').value = picked;
+    if (packs.length) $('docket').innerHTML = packs.map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join('');
+    // Someone coming back starts on the first docket they haven't heard, unless they've picked one already.
+    const heard = new Set(hearings(myName()).map(r => r.id)), fresh = packs.find(p => !heard.has(p.id))?.id;
+    $('docket').value = [picked !== 'a' && picked, fresh, 'a'].find(id => packs.some(p => p.id === id)) ?? '';
+    showAbout(packs);
   });
 }
+const showAbout = packs => { $('about').textContent = packs.find(p => p.id === $('docket').value)?.about ?? ''; };
+$('docket').addEventListener('change', () => allPacks().then(showAbout));
 $('start').addEventListener('submit', e => {
   e.preventDefault();
   start($('docket').value);
@@ -94,7 +99,7 @@ const MOVES = {
 function renderCase({ settled = false } = {}) {
   const i = game.order[game.step], pair = pack.pairs[i], morning = game.step < PAIRS;
   const side = morning ? pair.first : pair.later;
-  const sheet = `<div class="line"><span>${morning ? 'Morning' : 'Afternoon'} docket</span><span>Case ${game.step % PAIRS + 1} of ${PAIRS}</span></div>
+  const sheet = `<div class="line"><span>${esc(pack.title)}</span><span>${morning ? 'Morning' : 'Afternoon'}, case ${game.step % PAIRS + 1} of ${PAIRS}</span></div>
     <h1 tabindex="-1">${esc(side.name)}</h1>
     <p class="facts">${esc(side.text)}</p>`;
   $('bench').innerHTML = morning ? firstCase(pair, game.letters[i], sheet) : laterCase(pair, game.letters[i], game.moves[i], sheet, settled);
@@ -189,6 +194,12 @@ function map({ row, column }, { f, e, o, hearts }, title) {
   </section>`;
 }
 
+// The next docket along that this judge hasn't heard, or simply the next one once they've heard them all.
+function upNext({ id, name }, packs) {
+  const at = packs.findIndex(p => p.id === id), rest = [...packs.slice(at + 1), ...packs.slice(0, at)], heard = new Set(hearings(name).map(r => r.id));
+  return rest.find(p => !heard.has(p.id)) ?? rest[0];
+}
+
 // This docket against everything else on the judge's record.
 function examination(link, packs) {
   const withPack = r => ({ ...r, pack: packs.find(p => p.id === r.id) }), seen = new Set([link.id]);
@@ -203,12 +214,12 @@ function examination(link, packs) {
   const all = [here, ...others].sort((x, y) => (x.id < y.id ? -1 : 1));
   const row = (label, { name }) => `<div><dt>${label}</dt><dd>${esc(name)}${sprite(name)}</dd></div>`;
   return `<h2>Cross-examination</h2>
-    <p>Counsel compared docket ${link.id.toUpperCase()} with the rest of your record. ${verdict}</p>
+    <p>Counsel compared <cite>${esc(here.pack.title)}</cite> with the rest of your record. ${verdict}</p>
     ${n ? `<ul>${found.map(({ asks, same, quotes: [now, before] }) => `<li><h3>${esc(asks)}</h3>
-      ${[before, now].map(q => `<p class="from">Docket ${q.id.toUpperCase()}: ${q.says}</p><p class="held">“${esc(q.text)}”</p>`).join('')}
+      ${[before, now].map(q => `<p class="from">${esc(packs.find(p => p.id === q.id).title)}: ${q.says}</p><p class="held">“${esc(q.text)}”</p>`).join('')}
       <p class="stamp ${same ? '' : 'o'}">${same ? 'Consistent' : 'Contradiction'}</p></li>`).join('')}</ul>` : ''}
     <h3>Your record</h3>
-    <dl>${all.map(d => row(`Docket ${d.id.toUpperCase()}`, constitution(d.pack, d.letters, d.moves).judge)).join('')}${row(all.length === 2 ? 'Both together' : `All ${all.length} together`, together(all))}</dl>
+    <dl>${all.map(d => row(esc(d.pack.title), constitution(d.pack, d.letters, d.moves).judge)).join('')}${row(all.length === 2 ? 'Both together' : `All ${all.length} together`, together(all))}</dl>
     <p class="from">Your record stays in this browser.</p>
     <button class="plain" id="clear">Clear my record</button>`;
 }
@@ -232,7 +243,7 @@ async function renderConstitution(from, link, mine) {
   const packs = mine ? await allPacks() : [];
   if (mine) file(link);
   const met = mine ? (await been(link.name)).size : 0;
-  const following = packs[(packs.findIndex(p => p.id === link.id) + 1) % packs.length];
+  const following = mine && upNext(link, packs);
 
   $('constitution').innerHTML = `
     <article class="paper constitution">
@@ -251,7 +262,7 @@ async function renderConstitution(from, link, mine) {
     ${packs.length > 1 ? `<section class="paper exam" id="exam" tabindex="-1">${examination(link, packs)}</section>` : ''}
     <div class="after">
       ${mine
-        ? `<div class="buttons"><button class="go" id="next-docket">${packs.length > 1 ? `Hear docket ${following.id.toUpperCase()}` : 'Take the bench again'}</button></div>`
+        ? `<div class="buttons"><button class="go" id="next-docket">${packs.length > 1 ? `Next docket: ${esc(following.title)}` : 'Take the bench again'}</button></div>`
         : '<form class="paper notice" id="challenge"><p>Would you rule the same way on these cases?</p><button class="go">Take the bench</button></form>'}
       <a href="./">Back to the lobby</a>
     </div>

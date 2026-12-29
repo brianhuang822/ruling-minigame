@@ -11,7 +11,7 @@ It is a static site with no build step. GitHub Pages serves the repo as is.
 - `core.js` has the game logic: hearing order, quotes, exceptions, archetypes, cross-examination and shared links.
 - `app.js` has the page itself, and `style.css` the look.
 - `records.js` loads the packs and keeps the player's name and past dockets in their browser.
-- `packs/` has the cases, one JSON file per pack of six pairs.
+- `packs/` has the cases. Each file is a docket: a theme and six pairs of cases.
 
 A shared link is `#v1.<pack>.<six rule letters a–d>.<six moves f, e or o>`, both in pair order, with `.<name>` at the end if the player gave one. The link holds the whole result, so there is no server. The name is also kept in the player's own browser for next time.
 
@@ -34,7 +34,7 @@ A player's own result compares that docket with the others they have heard under
 
 Most rules answer one of thirteen questions, listed as `BELIEFS` in `core.js`, such as “Do you pay for an accident?” If two dockets answer the same question, the page quotes a rule from each and stamps them consistent or a contradiction. Rules the player overturned don't count.
 
-In a simulation, a player with firm beliefs matched on 98% of questions between two dockets, and one tapping at random matched on 49%. Real players haven't been measured.
+In a simulation, a player with firm beliefs matched on 99% of questions between two dockets, and one tapping at random matched on 50%. Real players haven't been measured.
 
 ## Real law
 
@@ -48,7 +48,7 @@ Each pack can list real cases and laws that resemble its own. They appear at the
 
 ## Add a pack
 
-1. Copy `packs/a.json` to the next free letter, such as `packs/b.json`, and set its `id` to that letter and its `title`.
+1. Copy `packs/a.json` to the next free letter, such as `packs/b.json`, and set its `id` to that letter. Give it a theme: a short, silly `title`, and an `about` line naming two or three things in it. Players pick dockets by title and never see the letter.
 2. Write six pairs. Each has a `first` and a `later` case, four `rules` and two `exceptions`.
    - `after` is the first ruling that offers the rule, two for A and two for B.
    - `pointsTo` is the ruling it leads to in the later case.

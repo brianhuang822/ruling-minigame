@@ -1,0 +1,187 @@
+{
+  "id": "h",
+  "title": "Recess Is Adjourned",
+  "about": "Dibs, hamsters and a missing tooth",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "Shotgun",
+        "text": "Zoe yells “shotgun!” from the kitchen. Her brother is already standing at the car with his hand on the door.",
+        "A": "Zoe rides up front",
+        "B": "Her brother rides up front"
+      },
+      "later": {
+        "name": "The Top Bunk",
+        "text": "Sam and Max are twins with a new bunk bed. Sam has been calling the top since it was ordered in March. On delivery day, Max is already up there with a flashlight and snacks.",
+        "A": "Sam gets the top bunk",
+        "B": "Max stays up there"
+      },
+      "rules": [
+        { "after": "A", "text": "Dibs is dibs.", "pointsTo": "A", "lean": "book", "belief": "first", "says": "yes" },
+        { "after": "A", "text": "Let whoever wants it most have it.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "You have to be there to claim it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
+        { "after": "B", "text": "Yelling shouldn’t get you things.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when you’ve been asking since March",
+        "B": "except when someone’s up there with snacks"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Tooth",
+        "text": "Ollie lost a tooth at school. Then he lost the tooth. He leaves a note under his pillow explaining the situation.",
+        "A": "Ollie gets the money",
+        "B": "No tooth, no money"
+      },
+      "later": {
+        "name": "The Homework",
+        "text": "Tess’s dog really did eat her fractions homework. She has brought the X-ray.",
+        "A": "Tess gets her marks",
+        "B": "Tess does it again"
+      },
+      "rules": [
+        { "after": "A", "text": "A good explanation counts.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Losing it was bad enough.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "no", "exception": "except when it was fractions" },
+        { "after": "B", "text": "You have to hand it in to get paid.", "pointsTo": "B", "lean": "book", "belief": "earn", "says": "yes" },
+        { "after": "B", "text": "That’s how you learn to look after things.", "pointsTo": "B", "lean": "heart", "belief": "fault", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when you brought the X-ray",
+        "B": "except when it’s the one about the dog"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Lemonade Stand",
+        "text": "Ava sells lemonade for a dollar. Her friend Ben sets up across the street and charges fifty cents. He also has cookies.",
+        "A": "Ben may sell lemonade",
+        "B": "Ben closes up"
+      },
+      "later": {
+        "name": "Show and Tell",
+        "text": "Ruby brings her hamster. Her friend Finn is up next, and Finn has brought his aunt, who is an astronaut.",
+        "A": "Finn goes ahead",
+        "B": "Finn waits a week"
+      },
+      "rules": [
+        { "after": "A", "text": "Everybody gets a turn.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "A little competition is fun.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Get your own idea.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "no", "because": "An astronaut is a different idea.", "exception": "and save it for next week" },
+        { "after": "B", "text": "Don’t show up a friend.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when you’ve brought an astronaut",
+        "B": "except right after a hamster"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Substitute",
+        "text": "The substitute teacher asks if there was any homework. The class says no. Owen puts up his hand.",
+        "A": "Owen tells the truth",
+        "B": "Owen puts his hand down"
+      },
+      "later": {
+        "name": "Hide and Seek",
+        "text": "Rosie has been hiding behind the couch for forty minutes. The game ended thirty minutes ago, and there is pizza.",
+        "A": "Somebody tells Rosie",
+        "B": "Rosie is still winning"
+      },
+      "rules": [
+        { "after": "A", "text": "If someone asks, tell them.", "pointsTo": "B", "lean": "book", "because": "Rosie hasn’t asked.", "exception": "and tell them about the pizza either way" },
+        { "after": "A", "text": "Don’t make a fool of someone who trusts you.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
+        { "after": "B", "text": "Finding out is their job.", "pointsTo": "B", "lean": "book", "belief": "truth", "says": "no" },
+        { "after": "B", "text": "Stick with your friends.", "pointsTo": "A", "lean": "heart", "because": "Rosie is your friend." }
+      ],
+      "exceptions": {
+        "A": "except when there’s pizza",
+        "B": "except when they’re winning"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Trophies",
+        "text": "The Moles lost all eleven games. The coach orders everybody a trophy.",
+        "A": "Everyone gets a trophy",
+        "B": "No trophies this year"
+      },
+      "later": {
+        "name": "The Science Fair",
+        "text": "Ivan’s volcano has a hydraulic pump, real smoke and a control panel. His dad is an engineer. Ivan carried it in from the car.",
+        "A": "Ivan gets the ribbon",
+        "B": "No ribbon for Ivan"
+      },
+      "rules": [
+        { "after": "A", "text": "Showing up counts.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "no" },
+        { "after": "A", "text": "Everybody should go home with something.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no" },
+        { "after": "B", "text": "The prize goes to the best one.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes", "because": "It is the best volcano." },
+        { "after": "B", "text": "Kids can tell when they didn’t earn it.", "pointsTo": "B", "lean": "heart", "belief": "earn", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when it really erupts",
+        "B": "except when your dad is an engineer"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Party Invitations",
+        "text": "Nell is turning seven and may invite ten kids. There are eleven others in her class.",
+        "A": "Nell picks ten",
+        "B": "Nell invites all eleven"
+      },
+      "later": {
+        "name": "The Tent",
+        "text": "Beth’s tent sleeps four. There are five cousins, and the fifth is Murray, who is three and sings in his sleep.",
+        "A": "Murray sleeps in the house",
+        "B": "They make room for Murray"
+      },
+      "rules": [
+        { "after": "A", "text": "Whoever’s hosting decides.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
+        { "after": "A", "text": "You don’t have to include everybody every time.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "If it’s nearly everyone, it has to be everyone.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Nobody should be the only one left out.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when he sings in his sleep",
+        "B": "except when he’s already in his sleeping bag"
+      }
+    }
+  ],
+  "law": [
+    {
+      "case": "Shotgun",
+      "name": "Child car safety, Parachute",
+      "where": "Canada",
+      "text": "Canada’s injury prevention charity says anyone under 13 is safest in the back. If neither of them is 13, nobody gets shotgun.",
+      "url": "https://parachute.ca/en/injury-topic/car-seats/child-car-safety/"
+    },
+    {
+      "case": "The Top Bunk",
+      "name": "Bunk bed safety, Health Canada",
+      "where": "Canada",
+      "text": "Nobody under six should be in the top bunk, and it’s one kid at a time up there. If the twins are five, they both lose.",
+      "url": "https://www.canada.ca/en/health-canada/services/safe-sleep/bunk-beds.html"
+    },
+    {
+      "case": "The Lemonade Stand",
+      "name": "The Andrews sisters’ stand",
+      "where": "Ottawa, 2016",
+      "text": "An officer shut down two sisters, five and seven, for selling lemonade on federal land without a permit. The next day the commission said sorry.",
+      "url": "https://globalnews.ca/news/2801824/ottawa-girls-lemonade-stand-shut-down-for-not-having-permit"
+    },
+    {
+      "case": "The Party Invitations",
+      "name": "The birthday invitations",
+      "where": "Lund, Sweden, 2008",
+      "text": "A school took away an eight-year-old’s party invitations because he’d left out two classmates. Parliament’s ombudsman ruled that the teachers had no right to.",
+      "url": "https://www.thelocal.com/20081113/15672"
+    }
+  ]
+}

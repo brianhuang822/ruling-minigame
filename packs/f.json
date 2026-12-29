@@ -1,0 +1,187 @@
+{
+  "id": "f",
+  "title": "Per My Last Email",
+  "about": "Fridges, naps and a cat in a tie",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "The Fridge Purge",
+        "text": "The sign says the office fridge gets emptied on Fridays at five. At 5:01, Joan throws out Viktor’s lasagna, along with the nice glass dish it was in.",
+        "A": "Joan did her job",
+        "B": "Joan owes Viktor a lasagna"
+      },
+      "later": {
+        "name": "The Whiteboard",
+        "text": "“DO NOT ERASE,” says the whiteboard. It has said so since 2022. Whoever wrote it has left the company, and Lin needs the board.",
+        "A": "Lin may erase it",
+        "B": "The board stays"
+      },
+      "rules": [
+        { "after": "A", "text": "Read the sign.", "pointsTo": "B", "lean": "book" },
+        { "after": "A", "text": "Be nice to whoever does the cleaning.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "What you leave behind is still yours.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
+        { "after": "B", "text": "Check before you do something you can’t undo.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when it’s from 2022",
+        "B": "except when it says DO NOT ERASE"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "Reply All",
+        "text": "Someone replies “Thanks!” to all 4,000 employees. Dozens more reply all to ask everyone to stop replying all. Bert replies all with a photo of his cat in a tie.",
+        "A": "Bert helped",
+        "B": "Bert made it worse"
+      },
+      "later": {
+        "name": "The Fire Drill",
+        "text": "It’s minus four, and the whole office is on the sidewalk for a fire drill. Winston orders forty hot chocolates and puts all $212 on the company card.",
+        "A": "The company pays",
+        "B": "Winston pays it back"
+      },
+      "rules": [
+        { "after": "A", "text": "If there’s no policy, there’s no problem.", "pointsTo": "A", "lean": "book", "belief": "written", "says": "yes" },
+        { "after": "A", "text": "Cheer people up when you can.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Work things are for work.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Your fun shouldn’t cost everyone else.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when it’s minus four",
+        "B": "except when it costs $212"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Repeated Idea",
+        "text": "Priti has an idea in a meeting. Nobody reacts. Ten minutes later Doug says the same thing, louder, and everyone loves it.",
+        "A": "Doug gets the credit",
+        "B": "Priti gets the credit"
+      },
+      "later": {
+        "name": "The Printer",
+        "text": "Ola spends three weeks trying to fix the printer. Gord walks by, turns it off and on again, and it prints.",
+        "A": "Gord fixed the printer",
+        "B": "Ola fixed the printer"
+      },
+      "rules": [
+        { "after": "A", "text": "Whoever gets it done gets the credit.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Let people enjoy their moment.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Whoever started it gets the credit.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
+        { "after": "B", "text": "Stick up for whoever got ignored.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
+      ],
+      "exceptions": {
+        "A": "except when the printer finally works",
+        "B": "except when all they did was turn it off and on"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Sick Day",
+        "text": "Wes calls in sick. At two o’clock his boss sees him on TV, catching a foul ball at the Jays game.",
+        "A": "Wes is in trouble",
+        "B": "The boss saw nothing"
+      },
+      "later": {
+        "name": "The Nap",
+        "text": "Every day at one, Ingrid’s calendar says she is meeting with P. Illow. She is asleep in her car. Her work is always done on time.",
+        "A": "The naps stop",
+        "B": "The naps continue"
+      },
+      "rules": [
+        { "after": "A", "text": "Call it what it is.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Don’t leave other people to cover for you.", "pointsTo": "B", "lean": "heart", "because": "Ingrid’s work is done.", "exception": "and don’t nap on them either" },
+        { "after": "B", "text": "What you do with your time off is your business.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "no" },
+        { "after": "B", "text": "Everybody needs a break.", "pointsTo": "B", "lean": "heart", "belief": "comfort", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when it’s every day at one",
+        "B": "except when it’s a nap"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Fish",
+        "text": "At noon, Olga microwaves last night’s salmon. Sixty people work in this room, and now they all know.",
+        "A": "Olga may have her salmon",
+        "B": "No more fish"
+      },
+      "later": {
+        "name": "The Office Dog",
+        "text": "Hana brings her dog, Muffin, to work. Everybody adores Muffin. Karl, at the next desk, has been sneezing since Tuesday.",
+        "A": "Muffin stays",
+        "B": "Muffin works from home"
+      },
+      "rules": [
+        { "after": "A", "text": "You can use whatever the office gives you.", "pointsTo": "B", "lean": "book", "because": "The office didn’t give anyone a Muffin.", "exception": "and Muffin" },
+        { "after": "A", "text": "If it makes someone’s day, allow it.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "If everyone has to live with it, everyone gets a vote.", "pointsTo": "A", "lean": "book", "because": "Muffin would win that vote." },
+        { "after": "B", "text": "Think of whoever sits next to you.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when it’s Muffin",
+        "B": "except when someone is sneezing"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Mute Button",
+        "text": "Paul has been talking for four minutes with his microphone off. Everyone on the call can see it. He is building to something.",
+        "A": "Somebody tells him",
+        "B": "They let him finish"
+      },
+      "later": {
+        "name": "Inside Out",
+        "text": "It’s 4:45. Ruth’s sweater has been inside out since nine, and her last meeting is with the CEO.",
+        "A": "Somebody tells her",
+        "B": "Nobody says a word"
+      },
+      "rules": [
+        { "after": "A", "text": "Say it early or not at all.", "pointsTo": "B", "lean": "book", "because": "It’s 4:45." },
+        { "after": "A", "text": "You’d want to know.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
+        { "after": "B", "text": "Don’t interrupt people.", "pointsTo": "A", "lean": "book", "because": "Ruth’s meeting hasn’t started.", "exception": "and don’t start at 4:45" },
+        { "after": "B", "text": "Some things are kinder to ignore.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no" }
+      ],
+      "exceptions": {
+        "A": "except when there’s a CEO",
+        "B": "except when it’s almost five"
+      }
+    }
+  ],
+  "law": [
+    {
+      "case": "Reply All",
+      "name": "The NHS email storm",
+      "where": "England, 2016",
+      "text": "A blank test message went to about 850,000 health workers. Around 80 of them replied to everyone, asking to be taken off the list. The network handled 500 million emails in 75 minutes.",
+      "url": "https://www.theregister.com/2017/01/31/nhs_reply_all_email_fail_half_billion_messages/"
+    },
+    {
+      "case": "The Repeated Idea",
+      "name": "Copyright Act, section 13(3)",
+      "where": "Canada",
+      "text": "What you write as part of your job usually belongs to your employer. If the idea was on a slide, the slide isn’t Priti’s or Doug’s.",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/C-42/section-13.html"
+    },
+    {
+      "case": "The Sick Day",
+      "name": "Sick leave, Employment Standards Act",
+      "where": "Ontario",
+      "text": "Your boss can’t make you get a doctor’s note for the three unpaid sick days the law gives you. They can still ask for some other proof. Being on TV is proof of something else.",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/sick-leave"
+    },
+    {
+      "case": "The Nap",
+      "name": "Eating periods, Employment Standards Act",
+      "where": "Ontario",
+      "text": "After five hours of work in a row, you’re owed a half-hour meal break, free from work. The guide doesn’t say Ingrid has to eat.",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work"
+    }
+  ]
+}

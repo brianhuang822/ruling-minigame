@@ -163,6 +163,7 @@ test('every pack passes the validator, and the validator catches broken ones', (
   const pairs = all.flatMap(p => p.pairs), cases = pairs.flatMap(p => [p.first.name, p.later.name]), rules = pairs.flatMap(p => p.rules.map(r => r.text));
   assert.equal(new Set(cases).size, cases.length, 'two cases share a name');
   assert.equal(new Set(rules).size, rules.length, 'two rules are the same');
+  for (const key of ['title', 'about']) assert.equal(new Set(all.map(p => p[key])).size, all.length, `two dockets share a ${key}`);
   const broken = (change, message) => {
     const p = structuredClone(pack);
     change(p);

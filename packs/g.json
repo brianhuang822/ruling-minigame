@@ -1,0 +1,187 @@
+{
+  "id": "g",
+  "title": "Once Upon a Crime",
+  "about": "Porridge, beans and a frog at the door",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "Goldilocks",
+        "text": "The bears are out and the door is open. Goldilocks tries all three bowls of porridge and finishes the small one.",
+        "A": "Goldilocks did nothing wrong",
+        "B": "Goldilocks owes the bears breakfast"
+      },
+      "later": {
+        "name": "The Gingerbread House",
+        "text": "Hansel and Gretel are lost and starving. The house is made of gingerbread, and they eat a window. The owner is home.",
+        "A": "The children may eat",
+        "B": "They owe her a window"
+      },
+      "rules": [
+        { "after": "A", "text": "An open door is an invitation.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "no", "because": "This door was shut.", "exception": "and so is an edible one" },
+        { "after": "A", "text": "If you’re hungry, eat.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "If you didn’t bring it, don’t eat it.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
+        { "after": "B", "text": "Somebody was looking forward to that.", "pointsTo": "B", "lean": "heart", "exception": "except when it was a window" }
+      ],
+      "exceptions": {
+        "A": "except when it’s a house",
+        "B": "except when it’s holding up the roof"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Frog at the Door",
+        "text": "The princess said a frog could eat from her plate if he fetched her golden ball out of the well. He fetched it. He is at the door, and it’s dinnertime.",
+        "A": "The frog comes in",
+        "B": "The frog goes home"
+      },
+      "later": {
+        "name": "Rumpelstiltskin",
+        "text": "The queen promised a little man her firstborn if he spun a room full of straw into gold. He spun it. Now there’s a baby, and he has come to collect.",
+        "A": "He gets the baby",
+        "B": "The baby stays"
+      },
+      "rules": [
+        { "after": "A", "text": "If they did their part, do yours.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Don’t promise something and hope they forget.", "pointsTo": "A", "lean": "heart", "belief": "word", "says": "yes" },
+        { "after": "B", "text": "Promises made in a panic don’t count.", "pointsTo": "B", "lean": "book", "belief": "word", "says": "no" },
+        { "after": "B", "text": "Nobody should have to keep a promise that makes them miserable.", "pointsTo": "B", "lean": "heart", "belief": "word", "says": "no" }
+      ],
+      "exceptions": {
+        "A": "except when there’s gold",
+        "B": "except when it’s a baby"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Magic Beans",
+        "text": "Jack is sent to sell the family cow and comes home with five magic beans. Nothing has grown yet. His mother wants the cow back.",
+        "A": "The beans were a fair trade",
+        "B": "The cow comes home"
+      },
+      "later": {
+        "name": "The Old Lamp",
+        "text": "While Aladdin is out, a stranger offers his wife a shiny new lamp for the dusty old one. She takes the deal. The old one had a genie in it.",
+        "A": "The stranger keeps the lamp",
+        "B": "The old lamp comes back"
+      },
+      "rules": [
+        { "after": "A", "text": "A trade is a trade.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Let people take a chance.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "You can’t trade what isn’t yours.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Don’t take advantage of someone who trusts you.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when you get a shiny new one",
+        "B": "except when there’s a genie in it"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Little Red Hen",
+        "text": "Nobody would help the hen plant the wheat, or cut it, or bake it. Now there is bread, and everybody is free for lunch.",
+        "A": "The hen eats alone",
+        "B": "The hen shares"
+      },
+      "later": {
+        "name": "The Ant and the Grasshopper",
+        "text": "The ant stored food all summer and told the grasshopper to do the same. The grasshopper played him the fiddle instead. Now it’s snowing, and the grasshopper is at the door.",
+        "A": "The ant says no",
+        "B": "The ant shares"
+      },
+      "rules": [
+        { "after": "A", "text": "If you didn’t help, you don’t get any.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes" },
+        { "after": "A", "text": "Be good to whoever’s good to you.", "pointsTo": "B", "lean": "heart", "because": "He did play the fiddle all summer." },
+        { "after": "B", "text": "You can only say no if you warned them first.", "pointsTo": "A", "lean": "book", "because": "The ant did warn him.", "exception": "and not when it’s snowing" },
+        { "after": "B", "text": "Never eat in front of someone hungry.", "pointsTo": "B", "lean": "heart", "belief": "share", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when it has to last until April",
+        "B": "except when it’s snowing"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Emperor’s New Clothes",
+        "text": "The emperor is leading a parade in his new suit, which is not there. A small boy points this out, loudly, to the whole street.",
+        "A": "The boy did right",
+        "B": "The boy should have kept quiet"
+      },
+      "later": {
+        "name": "The Magic Mirror",
+        "text": "Every morning the queen asks her mirror who is the fairest of them all. Every morning it has been her. Today it isn’t.",
+        "A": "The mirror tells her",
+        "B": "The mirror fibs"
+      },
+      "rules": [
+        { "after": "A", "text": "If it’s true, you can say it.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "A friend would tell you.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
+        { "after": "B", "text": "If nobody asked, don’t answer.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "The queen did ask.", "exception": "and don’t give the queen ideas" },
+        { "after": "B", "text": "Don’t ruin someone’s parade.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no" }
+      ],
+      "exceptions": {
+        "A": "except when you’re a mirror",
+        "B": "except when she owns a poison apple"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Pied Piper",
+        "text": "The town offers the piper a thousand coins to get rid of the rats. It takes him one song. The mayor says fifty sounds about right.",
+        "A": "The piper gets a thousand",
+        "B": "The piper gets fifty"
+      },
+      "later": {
+        "name": "The Elves and the Shoemaker",
+        "text": "Every night, elves come in and finish the shoemaker’s shoes. Nobody hired them, and they have never sent a bill. Business is booming.",
+        "A": "He owes the elves",
+        "B": "He owes the elves nothing"
+      },
+      "rules": [
+        { "after": "A", "text": "Pay what you agreed to pay.", "pointsTo": "B", "lean": "book", "because": "He never agreed to anything.", "exception": "and if you never agreed, pay anyway" },
+        { "after": "A", "text": "Good work deserves good money.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Pay for the hours.", "pointsTo": "A", "lean": "book", "because": "The elves are there all night." },
+        { "after": "B", "text": "If it was easy for you, don’t make a fuss.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when it’s every night",
+        "B": "except when they’re elves"
+      }
+    }
+  ],
+  "law": [
+    {
+      "case": "Goldilocks",
+      "name": "Trespass to Property Act, section 3",
+      "where": "Ontario",
+      "text": "The law presumes you’re allowed to walk up to someone’s door. It says “to the door,” which is where Goldilocks went wrong.",
+      "url": "https://www.ontario.ca/laws/statute/90t21"
+    },
+    {
+      "case": "Rumpelstiltskin",
+      "name": "Child, Youth and Family Services Act, section 240",
+      "where": "Ontario",
+      "text": "Nobody may give or receive “a payment or reward of any kind” for an adoption, before or after the baby is born. Gold is a payment.",
+      "url": "https://www.ontario.ca/laws/statute/17c14"
+    },
+    {
+      "case": "The Old Lamp",
+      "name": "Sale of Goods Act, section 22",
+      "where": "Ontario",
+      "text": "If you sell something that isn’t yours, the buyer usually doesn’t end up owning it. This was a swap, so the stranger would argue it wasn’t a sale.",
+      "url": "https://www.ontario.ca/laws/statute/90s01"
+    },
+    {
+      "case": "The Elves and the Shoemaker",
+      "name": "Deglman v. Guaranty Trust",
+      "where": "Supreme Court of Canada, 1954",
+      "text": "A man did chores for his aunt, who had said she’d leave him a house. She died without a will. He didn’t get the house, but the court gave him $3,000 for the work.",
+      "url": "https://www.stevehedley.com/restitution/archive/canacases/deglman.HTM"
+    }
+  ]
+}

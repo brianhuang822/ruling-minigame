@@ -1,0 +1,187 @@
+{
+  "id": "i",
+  "title": "Love, Honour and Dispute",
+  "about": "Blankets, boats and a very vivid dream",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "The Next Episode",
+        "text": "Cam and Ali are watching the show together. On a work trip, Cam watches two episodes alone, then comes home and acts surprised.",
+        "A": "Cam did nothing wrong",
+        "B": "Cam has to confess"
+      },
+      "later": {
+        "name": "The Last Piece",
+        "text": "Abby and Luis have spent four months on a 2,000-piece puzzle. On Sunday, Abby gets up early and puts in the last piece.",
+        "A": "Abby did nothing wrong",
+        "B": "Abby owes Luis a puzzle"
+      },
+      "rules": [
+        { "after": "A", "text": "If nobody said you couldn’t, you could.", "pointsTo": "A", "lean": "book", "belief": "ask", "says": "no" },
+        { "after": "A", "text": "You’re allowed some fun on your own.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "If you started it together, finish it together.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Do what you like, but don’t hide it.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes", "because": "It’s right there on the table." }
+      ],
+      "exceptions": {
+        "A": "except when there’s only one piece left",
+        "B": "except for the last piece"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Blanket",
+        "text": "Every night, Rob steals the whole blanket. Every morning, Jo wakes up cold. Rob is asleep for all of it.",
+        "A": "Rob did nothing wrong",
+        "B": "Rob says sorry"
+      },
+      "later": {
+        "name": "The Dream",
+        "text": "Kate dreamed that Mo left her for a baker. It was very vivid. She hasn’t spoken to him since breakfast.",
+        "A": "Mo says sorry",
+        "B": "Kate lets it go"
+      },
+      "rules": [
+        { "after": "A", "text": "It isn’t your fault if you were asleep.", "pointsTo": "B", "lean": "book", "belief": "fault", "says": "no", "because": "Mo was asleep the whole time." },
+        { "after": "A", "text": "Let the small things go.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "If you did it, say sorry.", "pointsTo": "B", "lean": "book", "belief": "fault", "says": "yes", "because": "Mo didn’t do it.", "exception": "and if you did it in a dream, say it twice" },
+        { "after": "B", "text": "If someone’s upset, start with sorry.", "pointsTo": "A", "lean": "heart", "belief": "say", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when it was very vivid",
+        "B": "except when it was a dream"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Mug",
+        "text": "Priya’s favourite mug was a present from her ex. It’s a very good mug. Her husband has asked about it twice.",
+        "A": "The mug stays",
+        "B": "The mug goes"
+      },
+      "later": {
+        "name": "The Suzanne",
+        "text": "Hal’s boat is called the Suzanne. Hal’s girlfriend is called Linda. Hal says it’s bad luck to rename a boat.",
+        "A": "The boat stays the Suzanne",
+        "B": "The boat gets a new name"
+      },
+      "rules": [
+        { "after": "A", "text": "If it still works, keep it.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Everybody had a life before you.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "When it’s over, clear it out.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "If it bothers them, that’s reason enough.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
+      ],
+      "exceptions": {
+        "A": "except when it’s bad luck to rename it",
+        "B": "except when it’s written on the side"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Dishwasher",
+        "text": "Lee loads the dishwasher. Max takes everything out and loads it again. Lee can hear this from the couch.",
+        "A": "Max may reload it",
+        "B": "Max leaves it alone"
+      },
+      "later": {
+        "name": "The Crib",
+        "text": "Ines is building the crib without the instructions. Omar is holding the instructions. There are eleven screws left over.",
+        "A": "Omar steps in",
+        "B": "Ines does it her way"
+      },
+      "rules": [
+        { "after": "A", "text": "There’s a right way to do it.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Let people fuss if it makes them feel better.", "pointsTo": "A", "lean": "heart" },
+        { "after": "B", "text": "Whoever’s doing the job does it their way.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "no" },
+        { "after": "B", "text": "Say thank you and leave it alone.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except when there are eleven screws left over",
+        "B": "except when she’s almost done"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Meatloaf",
+        "text": "Nine years ago, Tess told Al she loved his meatloaf. She didn’t. Tonight he has made a double.",
+        "A": "Tess tells him",
+        "B": "Tess has seconds"
+      },
+      "later": {
+        "name": "The Wrong Name",
+        "text": "Dan’s mother-in-law has been calling him Don for a year and a half. He has never corrected her. For his birthday, she has knitted him a sweater that says DON.",
+        "A": "Dan tells her",
+        "B": "He’s Don now"
+      },
+      "rules": [
+        { "after": "A", "text": "The longer you wait, the worse it gets.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "yes" },
+        { "after": "A", "text": "They’d rather know.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
+        { "after": "B", "text": "There’s a time limit on complaining.", "pointsTo": "B", "lean": "book", "belief": "truth", "says": "no" },
+        { "after": "B", "text": "If they made it with love, say thank you.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no" }
+      ],
+      "exceptions": {
+        "A": "except when it’s your name",
+        "B": "except when there’s a sweater"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The No-Gift Pact",
+        "text": "Bea and Theo agreed on no anniversary presents. Bea kept the deal. Theo got her something small and sparkly.",
+        "A": "Theo did something nice",
+        "B": "Theo broke the deal"
+      },
+      "later": {
+        "name": "The Finish Line",
+        "text": "Nate and Gwen agreed to run the marathon together. With a kilometre to go, Nate feels amazing. Gwen does not.",
+        "A": "Nate may run ahead",
+        "B": "Nate stays with Gwen"
+      },
+      "rules": [
+        { "after": "A", "text": "You can always give more than you promised.", "pointsTo": "A", "lean": "book", "because": "Nate has more to give." },
+        { "after": "A", "text": "It’s never wrong to be generous.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "A deal is for both of you.", "pointsTo": "B", "lean": "book", "belief": "word", "says": "yes" },
+        { "after": "B", "text": "Don’t make the other person look bad.", "pointsTo": "B", "lean": "heart" }
+      ],
+      "exceptions": {
+        "A": "except in the last kilometre",
+        "B": "except when you promised to finish together"
+      }
+    }
+  ],
+  "law": [
+    {
+      "case": "The Suzanne",
+      "name": "Vessel names, Canada Shipping Act, 2001",
+      "where": "Canada",
+      "text": "To rename a registered boat you have to apply, and you can’t have a name another boat already has. The Act doesn’t mention luck, or Linda.",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/page-5.html"
+    },
+    {
+      "case": "The Crib",
+      "name": "Crib safety, Health Canada",
+      "where": "Canada",
+      "text": "The advice is to follow the manufacturer’s instructions and check that every screw is tight. Eleven of them would be easier to check if they were in the crib.",
+      "url": "https://www.canada.ca/en/health-canada/services/safe-sleep/cribs-cradles-bassinets.html"
+    },
+    {
+      "case": "The No-Gift Pact",
+      "name": "Balfour v Balfour",
+      "where": "English Court of Appeal, 1919",
+      "text": "A husband promised his wife £30 a month, then stopped paying. She lost. The judges said couples make deals like that all the time without meaning them as contracts.",
+      "url": "https://en.wikipedia.org/wiki/Balfour_v_Balfour"
+    },
+    {
+      "case": "The Finish Line",
+      "name": "The Hahner twins",
+      "where": "Rio de Janeiro, 2016",
+      "text": "Two sisters finished the Olympic marathon holding hands, in 81st and 82nd place. The German athletics federation accused them of doing it for the cameras.",
+      "url": "https://sports.yahoo.com/news/german-olympic-officials-denounce-twins-for-finishing-marathon-hand-in-hand-145712458.html"
+    }
+  ]
+}

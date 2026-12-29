@@ -28,7 +28,7 @@ export function problems(pack, id) {
   const pairs = Array.isArray(pack?.pairs) ? pack.pairs : [];
 
   need(pack?.id === id, `the pack’s id must be "${id}", like its file name`);
-  need(filled(pack?.title), 'title is missing');
+  for (const key of ['title', 'about']) need(filled(pack?.[key]), `${key} is missing`);
   need(pairs.length === PAIRS, `needs ${PAIRS} pairs, has ${pairs.length}`);
   need(new Set(pairs.map(p => p?.id)).size === pairs.length, 'two pairs have the same id');
 

@@ -1,6 +1,7 @@
 {
   "id": "e",
-  "title": "Geese, ghosts and fries",
+  "title": "Creature Discomforts",
+  "about": "Geese, ghosts and a tortoise",
   "pairs": [
     {
       "id": "1",
@@ -62,7 +63,7 @@
       },
       "later": {
         "name": "The Four-Year-Old",
-        "text": "“Daddy hides when you ring the bell,” Dale’s daughter, four, tells the neighbour. The neighbour turns to Dale and asks if that’s true.",
+        "text": "“Daddy hides when you ring the bell,” Dale’s daughter, four and dressed as a dinosaur, tells the neighbour. The neighbour turns to Dale and asks if that’s true.",
         "A": "Dale comes clean",
         "B": "Dale changes the subject"
       },
@@ -81,13 +82,13 @@
       "id": "4",
       "first": {
         "name": "The Candy Tax",
-        "text": "Gwen, six, comes home on Halloween with 94 candies. Her dad, who carried the bag, eats eleven and calls it a tax. Gwen’s lip is wobbling.",
+        "text": "Gwen, six, is a bumblebee for Halloween. She comes home with 94 candies. Her dad, who carried the bag, eats eleven and calls it a tax. Gwen’s antennae are wobbling.",
         "A": "The tax stands",
         "B": "Dad pays her back"
       },
       "later": {
         "name": "The Fries",
-        "text": "On date night, Ed, who drove, says he isn’t hungry and doesn’t want fries. Then he eats half of Nora’s. Nora is about to say something.",
+        "text": "On date night at the pier, Ed, who drove, says he isn’t hungry and doesn’t want fries. Then he eats half of Nora’s. Nora is staring at him. So is a seagull.",
         "A": "Ed keeps eating",
         "B": "Ed buys more fries"
       },
@@ -131,7 +132,7 @@
       "id": "6",
       "first": {
         "name": "The Kids’ Menu",
-        "text": "Bram was born on February 29. He is 40, has had ten birthdays, and would like the kids’ menu. It says “12 and under.”",
+        "text": "Bram was born on February 29. He is 40, has had ten birthdays, and would like the kids’ menu, which comes with a balloon giraffe. The menu says “12 and under.”",
         "A": "Bram gets the kids’ menu",
         "B": "Bram orders like an adult"
       },
