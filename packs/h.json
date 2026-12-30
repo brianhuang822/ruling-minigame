@@ -107,7 +107,7 @@
       "id": "5",
       "first": {
         "name": "The Trophies",
-        "text": "The Moles are a team of eight-year-olds, and they lost all eleven games. The coach orders everybody a trophy.",
+        "text": "The Moles are a team of eight-year-olds, and they lost all nine games. The coach orders everybody a trophy.",
         "A": "Everyone gets a trophy",
         "B": "No trophies this year"
       },
@@ -119,7 +119,7 @@
       },
       "rules": [
         { "after": "A", "text": "Showing up counts.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "no" },
-        { "after": "A", "text": "Everybody should go home with something.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no" },
+        { "after": "A", "text": "Prizes are for trying, not for winning.", "pointsTo": "B", "lean": "heart", "because": "All Ivan did was carry it in from the car.", "exception": "and wearing a tie counts as trying" },
         { "after": "B", "text": "The prize goes to the best one.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes", "because": "It is the best volcano." },
         { "after": "B", "text": "Kids can tell when they didn’t earn it.", "pointsTo": "B", "lean": "heart", "belief": "earn", "says": "yes" }
       ],

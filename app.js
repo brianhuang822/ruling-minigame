@@ -1,4 +1,4 @@
-import { PAIRS, ROWS, COLUMNS, findPacks, docket, reasons, quote, decide, constitution, crossExamine, total, together, precedents, cleanName, toLink, fromLink } from './core.js';
+import { PAIRS, ROWS, COLUMNS, findPacks, docket, reasons, quote, decide, constitution, crossExamine, total, together, compare, precedents, cleanName, toLink, fromLink } from './core.js';
 import { slug, sprite, meaning } from './judges.js';
 import { load, myName, setName, hearings, latest, onRecord, file, clearRecord, been } from './records.js';
 
@@ -29,7 +29,7 @@ document.addEventListener('input', e => {
 /* ── where we are ── */
 
 // The game in progress lives in the browser's history entry, so a reload or the Back button picks it up again.
-// { id, name, order, step, letters, moves }: letters and moves are arrays in pair order.
+// { id, name, order, step, letters, moves, versus }: letters and moves are arrays in pair order, and versus is the friend's link that started it, if one did.
 let game, pack;
 
 function show(id) {
@@ -39,7 +39,7 @@ function show(id) {
 async function route() {
   const link = fromLink(location.hash), state = history.state ?? {};
   try {
-    if (link) return renderConstitution(await load(link.id), link, state.mine || onRecord(link));
+    if (link) return renderConstitution(await load(link.id), link, state.mine || onRecord(link), fromLink(state.versus ?? ''));
     if (state.game) {
       [pack, game] = [await load(state.game.id), state.game];
       return renderCase();
@@ -51,12 +51,12 @@ async function route() {
   renderHome(location.hash ? 'That link is incomplete, so there’s no constitution to show.' : '');
 }
 
-async function start(id) {
+async function start(id, versus) {
   try { pack = await load(id); } catch (e) {
     console.error(e);
     return renderHome('The cases didn’t load. Check your connection and try again.');
   }
-  game = { id, name: myName(), order: docket(), step: 0, letters: [], moves: [] };
+  game = { id, name: myName(), order: docket(), step: 0, letters: [], moves: [], versus };
   history.pushState({ game }, '', BASE);
   allPacks(); // so the next docket is ready to offer at the end
   renderCase();
@@ -202,9 +202,9 @@ $('bench').addEventListener('click', e => {
   else if (move) game.moves[i] = move;
   else if (++game.step === 2 * PAIRS) {
     const link = { id: game.id, name: game.name, letters: game.letters.join(''), moves: game.moves.join('') };
-    history.replaceState({ mine: true }, '', toLink(link));
+    history.replaceState({ mine: true, versus: game.versus }, '', toLink(link));
     file(link, true);
-    return renderConstitution(pack, link, true);
+    return renderConstitution(pack, link, true, fromLink(game.versus ?? ''));
   }
   history.replaceState({ game }, '');
   if (!letter && !move) turnPage();
@@ -276,6 +276,21 @@ const soFar = (heard, { length }) => (heard < length ? `You’ve heard ${heard} 
 
 const plate = (judge, who, tag = 'h2') => `<section class="plate"><div class="canvas c${judge.column}">${sprite(judge.name, true)}</div><p>${esc(who)}</p><${tag} tabindex="-1">${esc(judge.name)}</${tag}><p>${esc(judge.line)}</p></section>`;
 
+// You and a friend who heard the same docket. It names the afternoon rulings, so it's only for someone who has been through them.
+function versus(from, mine, theirs) {
+  const name = cleanName(theirs.name), they = name ? `Judge ${name}` : 'the other judge', label = name ? they : 'Other judge';
+  const { cases, agreed, reasons: n } = compare(from, mine, theirs), split = cases.filter(x => !x.same);
+  const verdict = !split.length ? `You ruled the same way in all ${cases.length} cases. One of you can go home.`
+    : !agreed ? `You didn’t rule the same way in any of the ${cases.length} cases. Somebody should separate the desks.`
+    : `You ruled the same way in ${agreed} of ${cases.length} cases${n ? `, and gave the same reason in ${n} of the ${PAIRS} morning ones` : ', but never gave the same reason'}.`;
+  const side = (who, link) => { const { judge } = constitution(from, link.letters, link.moves); return `<div>${sprite(judge.name)}<dt>${esc(who)}</dt><dd>${esc(judge.name)}</dd></div>`; };
+  return `<section class="paper versus" id="versus"><h2>You and ${esc(they)}</h2>
+    <dl class="pair">${side('You', mine)}${side(label, theirs)}</dl>
+    <p>${verdict}</p>
+    ${split.length ? `<h3>Where you split</h3><ul>${split.map(x => `<li><b>${esc(x.name)}</b><span><i>You:</i> ${esc(x.mine)}</span><span><i>${esc(label)}:</i> ${esc(x.theirs)}</span></li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+
 // What a friend sees when they open a shared link. They may never have heard of the game, so it says who, then what, then shows one case from start to finish.
 function sharedResult(from, link) {
   const { judge, tally } = constitution(from, link.letters, link.moves), name = cleanName(link.name), who = name ? `Judge ${name}` : 'This judge', they = name ? who : 'this judge';
@@ -288,16 +303,19 @@ function sharedResult(from, link) {
       <p class="held">“${move === 'o' ? `<del>${rule}</del>` : rule}${clause ? `<ins>, ${esc(clause)}.</ins>` : ''}”</p><p class="from">${esc(did[move])}</p>`;
   };
   const shown = ['e', 'f'].map(m => link.moves.indexOf(m)).find(i => i >= 0) ?? 0; // an amended rule shows the most
+  const heard = latest(myName()).get(link.id); // they've been through this docket too, so there's nothing to give away
   $('constitution').innerHTML = `${plate(judge, `${who} is`, 'h1')}
+    ${heard ? versus(from, heard, link) : ''}
     <form class="paper notice" id="challenge">
-      <p><b>In the Matter of Knees</b> is a game about petty disputes. You take a side in six of them and say why. Then six more come along, and you find out if you meant it.</p>
-      <p>How would you rule?</p>
+      ${heard ? '<p>You’ve heard this docket. Would you rule the same way twice?</p>'
+        : `<p><b>In the Matter of Knees</b> is a game about petty disputes. You take a side in six of them and say why. Then six more come along, and you find out if you meant it.</p>
+      <p>How would you rule?</p>`}
       <button class="go">Take the bench</button></form>
     <section class="paper about"><h2>What that means</h2><div class="meaning">${meaning(judge.name)}</div>
       <p><a href="archetypes.html">Meet all fifteen judges</a></p></section>
     <section class="paper sample"><h2>How ${esc(they)} got there</h2>
       ${ruling(shown, DID)}
-      <details><summary>See the other five cases. (They’re the first half of this docket, so play first if you want them fresh.)</summary>
+      <details><summary>See the other five cases.${heard ? '' : ' (They’re the first half of this docket, so play first if you want them fresh.)'}</summary>
         ${[...Array(PAIRS).keys()].filter(i => i !== shown).map(i => ruling(i, BRIEFLY)).join('')}</details></section>
     ${map(judge, tally, name ? `Where Judge ${name} landed` : 'Where this judge landed')}
     <div class="after">
@@ -307,16 +325,18 @@ function sharedResult(from, link) {
   const field = $('start').querySelector('.field').cloneNode(true);
   field.querySelector('input').value = myName();
   $('challenge').querySelector('.go').before(field);
-  $('challenge').onsubmit = e => { e.preventDefault(); start(link.id); };
+  $('challenge').onsubmit = e => { e.preventDefault(); start(link.id, toLink(link)); };
 }
 
-async function ownResult(from, link) {
+async function ownResult(from, link, rival) {
   const { articles, struck, judge, tally } = constitution(from, link.letters, link.moves), name = cleanName(link.name);
   const title = name ? `The constitution of Judge ${name}` : 'Your constitution';
   const source = a => `<p class="from">${esc(a.first)}. ${a.struck ? 'Overturned' : a.clause ? 'Amended' : 'Followed'} in ${esc(a.later)}.</p>`;
   const packs = await allPacks();
   file(link);
   const met = (await been(link.name)).size, following = upNext(link, packs), heard = latest(link.name).size;
+  const onward = packs.length < 2 ? 'Take the bench again' : heard < packs.length ? `Next docket: ${esc(following.title)}` : `Hear ${esc(following.title)} again`;
+  const friend = rival?.id === link.id && rival;
 
   $('constitution').innerHTML = `
     <article class="paper constitution">
@@ -328,7 +348,10 @@ async function ownResult(from, link) {
     </article>
     ${plate(judge, name ? `Judge ${name} is` : 'You are')}
     <div class="sharing"><div class="buttons">${navigator.share ? '<button class="go" id="share">Share</button>' : ''}<button class="${navigator.share ? 'plain' : 'go'}" id="copy">Copy link</button></div>
-      <p role="status" id="said"></p></div>
+      <p role="status" id="said"></p>
+      <p>${friend ? `Send yours back to ${friend.name ? `Judge ${esc(cleanName(friend.name))}` : 'the other judge'}, and they’ll see how you compare too.` : 'Send it to a friend. If they play from your link, they’ll see where the two of you split.'}</p></div>
+    ${friend ? versus(from, link, friend) : ''}
+    <div class="onward"><button class="plain" data-next>${onward}</button></div>
     <section class="paper about"><h2>What that means</h2><div class="meaning">${meaning(judge.name)}</div>
       <p>You’ve been ${met} of the fifteen judges. <a href="archetypes.html">Meet them all</a></p></section>
     ${realLaw(link, from)}
@@ -336,7 +359,7 @@ async function ownResult(from, link) {
     ${packs.length > 1 ? `<section class="paper exam" id="exam" tabindex="-1">${examination(link, packs)}</section>` : ''}
     <div class="after">
       ${packs.length > 1 ? `<p class="heard" id="so-far">${soFar(heard, packs)}</p>` : ''}
-      <div class="buttons"><button class="go" id="next-docket">${packs.length < 2 ? 'Take the bench again' : heard < packs.length ? `Next docket: ${esc(following.title)}` : `Hear ${esc(following.title)} again`}</button></div>
+      <div class="buttons"><button class="go" id="next-docket" data-next>${onward}</button></div>
       <p><a href="rulings.html">All your rulings</a> <a href="./">Back to the lobby</a></p>
     </div>`;
 
@@ -349,7 +372,7 @@ async function ownResult(from, link) {
   };
   if (navigator.share) $('share').onclick = () => navigator.share({ title: document.title, text: `I’m ${judge.name}. ${judge.line} It’s a game about petty disputes. How would you rule?`, url })
     .catch(e => { if (e.name !== 'AbortError') $('copy').click(); });
-  $('next-docket').onclick = () => start(following?.id ?? link.id);
+  for (const b of $('constitution').querySelectorAll('[data-next]')) b.onclick = () => start(following?.id ?? link.id);
   $('exam')?.addEventListener('click', e => {
     if (e.target.id !== 'clear') return;
     clearRecord(link);
@@ -359,8 +382,8 @@ async function ownResult(from, link) {
   });
 }
 
-async function renderConstitution(from, link, mine) {
-  await (mine ? ownResult : sharedResult)(from, link);
+async function renderConstitution(from, link, mine, rival) {
+  await (mine ? ownResult : sharedResult)(from, link, rival);
   show('constitution');
   scrollTo(0, 0);
   $('constitution').querySelector('h1').focus({ preventScroll: true });

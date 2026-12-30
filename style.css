@@ -185,6 +185,21 @@ form .go { margin-top: 22px; }
 .law .cite span { color: var(--faded); }
 .law .also { margin-top: 14px; padding-top: 0; border: 0; }
 
+/* Two judges who heard the same docket. */
+.versus { margin-top: 34px; }
+.versus h2 { font-size: 1.35rem; line-height: 1.2; }
+.versus .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; text-align: center; font: 500 .95rem/1.3 var(--print); }
+.versus .sprite { --px: 2px; margin: 0 auto 6px; }
+.versus dt { color: var(--faded); overflow-wrap: anywhere; }
+.versus dd { font-weight: 700; }
+.versus h3 { margin-top: 22px; font: 700 1.05rem/1.3 var(--print); color: var(--form); }
+.versus ul { list-style: none; }
+.versus li { padding: 12px 0; border-bottom: 1px solid #1f5f5b59; }
+.versus li:last-child { padding-bottom: 0; border: 0; }
+.versus li :is(b, span) { display: block; }
+.versus li b { font: 700 1rem/1.3 var(--print); }
+.versus li i { font-style: normal; color: var(--faded); }
+
 /* ── the judges ── */
 
 /* Two 32 × 32 frames side by side: eyes open, then shut. --px is how big each pixel of the drawing is. */
@@ -281,14 +296,18 @@ a.go:hover { background: #174845; }
 .how dt { font-weight: 700; }
 .how dd + dt { margin-top: 8px; }
 
-.heard { margin-top: 30px; text-align: center; color: #fff; font: 600 1rem/1.4 var(--print); }
+.heard { margin-top: 26px; text-align: center; color: #fff; font: 600 1rem/1.4 var(--print); }
 .after .buttons, .sharing .buttons { justify-content: center; }
-.sharing + .paper { margin-top: 10px; }
+.sharing p, .heard { width: fit-content; margin-inline: auto; padding: 4px 12px; background: var(--carpet); } /* plain carpet behind the words */
+.sharing p { margin-top: 12px; text-align: center; text-wrap: balance; color: #fff; font: 500 .95rem/1.5 var(--print); }
+.sharing [role='status']:empty { display: none; }
+.onward { display: grid; justify-items: center; margin-top: 24px; }
+.onward .plain, .after .go { text-align: center; }
 #challenge { margin: 40px auto 34px; }
 .after > p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 14px; }
 .after > p a { padding: 10px; color: #fff; font: 600 .95rem/1.3 var(--print); text-underline-offset: 4px; }
-.sharing [role='status'] { min-height: 1.5em; margin-top: 12px; text-align: center; color: #fff; font: 600 .95rem/1.5 var(--print); }
-.after .buttons :focus-visible, .sharing :focus-visible, .after a:focus-visible { outline-color: #fff; }
+.sharing [role='status'] { font-weight: 700; }
+.after .buttons :focus-visible, .sharing :focus-visible, .onward :focus-visible, .after a:focus-visible { outline-color: #fff; }
 
 @media (prefers-reduced-motion: no-preference) {
   .turned { position: fixed; z-index: 5; margin: 0; padding: 0; pointer-events: none; transform-origin: 85% 0; animation: torn .5s ease-in forwards; }

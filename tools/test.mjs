@@ -250,6 +250,21 @@ test('several dockets together land on the map by the same shares as one', () =>
   assert.deepEqual([4, 5, 7, 8].map(hearts => c.archetype(12, 0, 0, hearts).column), [0, 1, 1, 2]);
 });
 
+test('two judges on one docket are compared case by case', () => {
+  const mine = { letters: 'acbdca', moves: 'ffeofe' }, same = c.compare(pack, mine, mine);
+  assert.deepEqual([same.agreed, same.reasons, same.cases.length], [12, 6, 12]);
+  // Same rulings in the morning for a different reason in the first case, the other side of the second, and an exception in the sixth pair turned back.
+  const theirs = { letters: 'babdca', moves: 'ffeoff' }, { cases, agreed, reasons } = c.compare(pack, mine, theirs);
+  assert.deepEqual(cases.map(x => x.name), [...pack.pairs.map(p => p.first.name), ...pack.pairs.map(p => p.later.name)]);
+  assert.deepEqual(cases.filter(x => !x.same), [
+    { name: 'The Last Slice', mine: 'Sam was wrong', theirs: 'Sam keeps it', same: false },
+    { name: 'Drums v. Sleep', mine: 'The drums continue', theirs: 'The drums stop', same: false },
+    { name: 'The Flat Tire', mine: 'Kim owes nothing', theirs: 'Kim pays', same: false },
+  ]);
+  assert.deepEqual([agreed, reasons], [9, 4]);
+  assert.equal(c.compare(pack, theirs, mine).agreed, 9);
+});
+
 test('real law belongs to a real case and shows the ruling this judge gave', () => {
   const law = c.precedents(pack, 'acbdca', 'ffeofe');
   assert.deepEqual(law.map(l => [l.case, l.ruled]), [

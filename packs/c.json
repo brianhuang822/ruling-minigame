@@ -19,7 +19,7 @@
       },
       "rules": [
         { "after": "A", "text": "Splitting it evenly is friendlier.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
-        { "after": "A", "text": "If you didn’t object at the start, you agreed.", "pointsTo": "A", "lean": "book", "belief": "ask", "says": "no" },
+        { "after": "A", "text": "Everyone pays the same, but only if everyone had the same choice.", "pointsTo": "B", "lean": "book", "because": "Finn got what was left.", "exception": "or said it was fine all week" },
         { "after": "B", "text": "Pay for what you got.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "no" },
         { "after": "B", "text": "Nobody should pay extra to have less fun.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
       ],

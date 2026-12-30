@@ -119,7 +119,7 @@
       },
       "rules": [
         { "after": "A", "text": "Whoever you go home to makes the rules.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "If you’re asked to stop, stop.", "pointsTo": "A", "lean": "heart", "belief": "say", "says": "yes" },
+        { "after": "A", "text": "You can spoil your own family, and nobody else’s.", "pointsTo": "B", "lean": "heart", "because": "They’re her grandchildren.", "exception": "and never before dinner" },
         { "after": "B", "text": "Your house, your rules.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "no" },
         { "after": "B", "text": "Listen to whoever’s actually eating.", "pointsTo": "B", "lean": "heart" }
       ],

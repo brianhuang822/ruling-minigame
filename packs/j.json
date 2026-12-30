@@ -32,7 +32,7 @@
       "id": "2",
       "first": {
         "name": "The Early Midnight",
-        "text": "On New Year’s Eve, the parents set every clock ahead three hours. The kids cheer at “midnight” and are asleep by 9:15. The oldest is eleven, and has told her whole class she stayed up.",
+        "text": "On New Year’s Eve, the parents set every clock ahead three hours. The kids cheer at “midnight” and are asleep by 9:15. The oldest is ten, and has told her whole class she stayed up.",
         "A": "The parents did fine",
         "B": "The kids were owed a real midnight"
       },
@@ -57,7 +57,7 @@
       "id": "3",
       "first": {
         "name": "The Egg Hunt",
-        "text": "There are forty eggs. Leo, eleven, finds thirty-one of them in four minutes. His cousins are three, four and five.",
+        "text": "There are forty eggs. Leo, twelve, finds thirty-one of them in four minutes. His cousins are three, four and five.",
         "A": "Leo keeps his eggs",
         "B": "Leo shares his eggs"
       },
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Tree",
-        "text": "It’s February, and the Christmas tree is still up. It has eleven needles left. The rest are in the carpet, the beds and the soup. But the cat, who is nineteen and has never liked anything, lives in it now, and everybody comes in to watch her purr.",
+        "text": "It’s February, and the Christmas tree is still up. It has six needles left. The rest are in the carpet, the beds and the soup. But the cat, who is nineteen and has never liked anything, lives in it now, and everybody comes in to watch her purr.",
         "A": "The tree stays",
         "B": "The tree goes"
       },

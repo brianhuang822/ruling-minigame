@@ -232,6 +232,20 @@ export function together(dockets) {
   return archetype(f, e, o, hearts);
 }
 
+/* ── two judges, one docket ── */
+
+// How two hearings of the same docket compare: every ruling from both, morning cases first, and how often they gave the same reason.
+export function compare(pack, mine, theirs) {
+  const rulings = pack.pairs.map((pair, i) => [mine, theirs].map(({ letters, moves }) => ({
+    morning: pair.first[ruleOf(pair, letters[i]).after], afternoon: pair.later[decide(pair, letters[i], moves[i]).ruling],
+  })));
+  const cases = ['morning', 'afternoon'].flatMap(part => pack.pairs.map((pair, i) => {
+    const [mine, theirs] = rulings[i].map(r => r[part]);
+    return { name: pair[part === 'morning' ? 'first' : 'later'].name, mine, theirs, same: mine === theirs };
+  }));
+  return { cases, agreed: cases.filter(x => x.same).length, reasons: [...mine.letters].filter((l, i) => l === theirs.letters[i]).length };
+}
+
 /* ── real law ── */
 
 // The real cases and laws behind a docket, each with what this judge ruled.
