@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Proposal",
-        "text": "At his sister’s wedding, Luke proposes to his girlfriend. She says yes. The whole room cheers, apart from the bride.",
+        "text": "At his sister’s wedding, without warning his sister, Luke proposes to his girlfriend. She says yes. The whole room cheers, apart from the bride.",
         "A": "Luke did nothing wrong",
         "B": "Luke owes the bride an apology"
       },
@@ -82,7 +82,7 @@
       "id": "4",
       "first": {
         "name": "The Candle",
-        "text": "Cora hates the candle Wes gave her, so she gives it to Jin. Jin lives with Wes, who recognizes it.",
+        "text": "Cora hates the candle Wes gave her, so she gives it to Jin. She forgets that Jin lives with Wes, who recognizes it.",
         "A": "Cora did nothing wrong",
         "B": "Cora owes Wes an apology"
       },

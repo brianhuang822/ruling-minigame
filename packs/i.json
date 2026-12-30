@@ -45,7 +45,7 @@
       "rules": [
         { "after": "A", "text": "It isn’t your fault if you were asleep.", "pointsTo": "B", "lean": "book", "belief": "fault", "says": "no", "because": "Mo was asleep the whole time." },
         { "after": "A", "text": "Let the small things go.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "If you did it, say sorry. If you didn’t, don’t.", "pointsTo": "B", "lean": "book", "because": "Mo didn’t do anything.", "exception": "except when you did it in someone’s dream" },
+        { "after": "B", "text": "If you did it, say sorry. If you didn’t, don’t.", "pointsTo": "B", "lean": "book", "because": "Mo didn’t do anything.", "exception": "and dreams count" },
         { "after": "B", "text": "If someone’s upset, start with sorry.", "pointsTo": "A", "lean": "heart" }
       ],
       "exceptions": {
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Crib",
-        "text": "Ines is building the crib without the instructions. Omar is holding the instructions. There are eleven screws left over.",
+        "text": "Ines is building the crib without the instructions. Omar is holding the instructions. There are eleven screws left over. It doesn’t wobble.",
         "A": "Omar steps in",
         "B": "Ines does it her way"
       },
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Finish Line",
-        "text": "Nate and Gwen agreed to run the marathon together. With a kilometre to go, Nate feels amazing. Gwen does not.",
+        "text": "Nate and Gwen agreed to run the marathon together. With a kilometre to go, Nate feels amazing. Gwen does not, and she hasn’t told him to go on without her.",
         "A": "Nate may run ahead",
         "B": "Nate stays with Gwen"
       },

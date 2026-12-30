@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Groundhog",
-        "text": "It’s Groundhog Day, and the groundhog won’t wake up. Eight hundred people and a TV crew are waiting. The mayor holds up a stuffed one and predicts an early spring. The crowd cheers.",
+        "text": "It’s Groundhog Day, and the groundhog won’t wake up. Eight hundred people and a TV crew are waiting. The mayor holds up a stuffed one and predicts an early spring. Nobody can tell, and the crowd cheers.",
         "A": "The mayor did fine",
         "B": "The crowd was owed a real groundhog"
       },
@@ -93,7 +93,7 @@
         "B": "The tree goes"
       },
       "rules": [
-        { "after": "A", "text": "It can stay up, but only if you keep it up to date.", "pointsTo": "B", "lean": "book", "because": "Nobody has put a heart on the tree." },
+        { "after": "A", "text": "It can stay up, but only if you keep it up to date.", "pointsTo": "B", "lean": "book", "because": "Nobody has put a heart on the tree.", "exception": "or if the cat lives in it" },
         { "after": "A", "text": "If it makes people smile, leave it alone.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Every season ends.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Other people have to look at it too.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Horse",
-        "text": "Nigel and Faye go out as a horse every Halloween. This is year six, and Nigel has always been the back half. He has never complained. He is very good at it.",
+        "text": "Nigel and Faye go out as a horse every Halloween. This is year six, and Nigel has always been the back half. He is very good at it. He has never complained, but this year he asks what it’s like at the front.",
         "A": "Nigel stays at the back",
         "B": "Nigel gets the front"
       },

@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "The Old Lamp",
-        "text": "While Aladdin is out, a stranger offers his wife a shiny new lamp for the dusty old one. She takes the deal. The old one had a genie in it.",
+        "text": "While Aladdin is out, a stranger offers his wife a shiny new lamp for the dusty old one. She takes the deal. The old one had a genie in it. The stranger knew that, and she didn’t.",
         "A": "The stranger keeps the lamp",
         "B": "The old lamp comes back"
       },
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Ant and the Grasshopper",
-        "text": "The ant stored food all summer and told the grasshopper to do the same. The grasshopper played him the fiddle instead. Now it’s snowing, and the grasshopper is at the door.",
+        "text": "The ant stored food all summer and told the grasshopper to do the same. The grasshopper played him the fiddle instead. Now it’s snowing, and the grasshopper is at the door. There’s enough for two, if nobody has seconds.",
         "A": "The ant may say no",
         "B": "The ant shares"
       },

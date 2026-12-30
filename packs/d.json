@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Snake",
-        "text": "Jas messages the roommates: “Getting a snake unless anyone objects.” Two send hearts. Moe reads it and says nothing. Kevin is here now, and he is two metres long.",
+        "text": "Jas messages the roommates: “Getting a snake unless anyone objects.” Two send hearts. Moe reads it and says nothing. A week later, Kevin arrives. He is two metres long, and now Moe objects.",
         "A": "Kevin stays",
         "B": "Kevin goes"
       },
@@ -107,7 +107,7 @@
       "id": "5",
       "first": {
         "name": "The Group Photo",
-        "text": "Kit posts the best group photo of the year. Seven people look incredible. Al is mid-sneeze, and wants it gone.",
+        "text": "Kit posts the best group photo of the year. Seven people look incredible. Al is right in the middle, mid-sneeze, and wants it gone.",
         "A": "The photo stays up",
         "B": "The photo comes down"
       },

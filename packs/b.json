@@ -13,7 +13,7 @@
       },
       "later": {
         "name": "The Pool Towels",
-        "text": "At 7 am, Hank puts towels on four chairs at the condo pool and goes back to bed. At 10, Rosa from 4B moves one and lies down.",
+        "text": "At 7 am, Hank puts towels on four chairs at the condo pool and goes back to bed. At 10, with every other chair taken, Rosa from 4B moves a towel and lies down.",
         "A": "Hank keeps the chairs",
         "B": "Rosa may stay"
       },
@@ -107,7 +107,7 @@
       "id": "5",
       "first": {
         "name": "The Second Breakfast",
-        "text": "Miso the cat lives with Arlo. Every morning, Miso also has breakfast at Dot’s. Arlo asks her to stop.",
+        "text": "Miso the cat lives with Arlo. Every morning, Miso also has breakfast at Dot’s. The vet says it’s doing no harm. Arlo asks Dot to stop anyway.",
         "A": "Dot has to stop",
         "B": "Breakfast continues"
       },
@@ -132,7 +132,7 @@
       "id": "6",
       "first": {
         "name": "The Fern",
-        "text": "Vic, next door, waters Noor’s plants for two weeks as a favour. The fern dies. It was the only one she mentioned by name.",
+        "text": "Vic, next door, waters Noor’s plants for two weeks as a favour, and gives them all the same amount. The fern dies. It was the only one she mentioned by name.",
         "A": "Vic buys a new fern",
         "B": "Vic owes nothing"
       },

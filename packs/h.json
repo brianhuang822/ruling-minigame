@@ -63,12 +63,12 @@
       },
       "later": {
         "name": "Show and Tell",
-        "text": "Ruby brings her hamster. Her friend Finn is up next, and Finn has brought his aunt, who is an astronaut.",
+        "text": "Ruby brings her hamster. Her friend Finn is up next, and he has brought his aunt, who is an astronaut. Ruby asks if they could come back next week. They could.",
         "A": "Finn goes ahead",
         "B": "Finn waits a week"
       },
       "rules": [
-        { "after": "A", "text": "Everybody gets a turn.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "Everybody gets a turn.", "pointsTo": "A", "lean": "book", "because": "This turn is Finn’s." },
         { "after": "A", "text": "A little competition is fun.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "It’s fine as long as it’s your own idea.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "no", "because": "An astronaut isn’t a copy of a hamster." },
         { "after": "B", "text": "Don’t show up a friend.", "pointsTo": "B", "lean": "heart" }
@@ -107,7 +107,7 @@
       "id": "5",
       "first": {
         "name": "The Trophies",
-        "text": "The Moles lost all eleven games. The coach orders everybody a trophy.",
+        "text": "The Moles are a team of eight-year-olds, and they lost all eleven games. The coach orders everybody a trophy.",
         "A": "Everyone gets a trophy",
         "B": "No trophies this year"
       },
