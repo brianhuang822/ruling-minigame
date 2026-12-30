@@ -1,6 +1,6 @@
-import { PAIRS, LETTERS, ROWS, COLUMNS, WORDS_LENGTH, findPacks, docket, reasons, quote, decide, isOwn, ownLetter, asRule, asException, constitution, crossExamine, total, together, compare, precedents, cleanName, toLink, fromLink } from './core.js';
+import { PAIRS, LETTERS, ROWS, COLUMNS, WORDS_LENGTH, findPacks, docket, reasons, quote, decide, isOwn, ownLetter, asRule, asException, constitution, crossExamine, total, together, compare, precedents, cleanName, toLink, fromLink, toCase, fromCase, oneCase } from './core.js';
 import { slug, sprite, meaning } from './judges.js';
-import { load, myName, setName, hearings, latest, onRecord, newHere, file, clearRecord, been } from './records.js';
+import { load, myName, setName, hearings, latest, onRecord, newHere, file, clearRecord, keepGame, unfinished, been } from './records.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -35,26 +35,57 @@ document.addEventListener('input', e => {
 let game, pack;
 
 function show(id) {
-  for (const s of ['home', 'bench', 'constitution']) $(s).hidden = s !== id;
+  for (const s of ['home', 'bench', 'constitution', 'single']) $(s).hidden = s !== id;
+  $('top').hidden = id === 'home';
 }
 
 async function route() {
-  const link = fromLink(location.hash), state = history.state ?? {};
+  const link = fromLink(location.hash), single = fromCase(location.hash), state = history.state ?? {};
   try {
+    if (single) return renderSingle(await load(single.id), single, state.mine);
     if (link) {
       const filed = onRecord(link);
       return renderConstitution(await load(link.id), filed ?? link, Boolean(state.mine || filed), fromLink(state.versus ?? ''));
     }
     if (state.game) {
-      [pack, game] = [await load(state.game.id), state.game];
+      // Going home and carrying on leaves an older copy of the same game further back. Pick up whichever got further.
+      const saved = unfinished(), same = saved && saved.id === state.game.id && `${saved.order}` === `${state.game.order}`;
+      [pack, game] = [await load(state.game.id), same && saved.step >= state.game.step ? saved : state.game];
       return renderCase();
     }
   } catch (e) {
     console.error(e);
     return renderHome('Those records didn’t load. Check your connection and reload the page.');
   }
-  renderHome(location.hash ? 'That link is incomplete, so there’s no constitution to show.' : '');
+  renderHome(location.hash ? 'That link is incomplete. Ask for it again, or start here.' : '');
 }
+
+// The place in the game, for a reload, for the Back button, and for coming back another day.
+function keepPlace() {
+  history.replaceState({ game }, '');
+  keepGame(game);
+}
+
+// Home is one tap away from everywhere, and leaves an unfinished docket where it is.
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[href="./"]') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  $('docket').value = 'a'; // the lobby then picks the first one they haven't heard
+  history.pushState(null, '', BASE);
+  renderHome();
+  $('home').querySelector('h1').focus({ preventScroll: true });
+});
+$('resume').addEventListener('click', async () => {
+  const saved = unfinished();
+  try { pack = await load(saved.id); } catch (e) {
+    console.error(e);
+    return renderHome('The cases didn’t load. Check your connection and try again.');
+  }
+  game = { ...saved, name: myName() }; // the lobby shows the name, so go by what it says
+  history.pushState({ game }, '', BASE);
+  allPacks();
+  renderCase();
+});
 
 async function start(id, versus) {
   try { pack = await load(id); } catch (e) {
@@ -73,7 +104,9 @@ function renderHome(problem = '') {
   $('problem').textContent = problem;
   $('start').elements.judge.value = myName();
   $('start').querySelector('button').disabled = false;
-  $('intro').hidden = !newHere(); // someone coming back knows how it goes
+  const left = unfinished();
+  $('intro').hidden = Boolean(left) || !newHere(); // someone coming back knows how it goes
+  $('carry-on').hidden = true;
   showName();
   show('home');
   scrollTo(0, 0);
@@ -84,6 +117,10 @@ function renderHome(problem = '') {
     const heard = latest(myName()), fresh = packs.find(p => !heard.has(p.id))?.id;
     $('docket').value = [picked !== 'a' && picked, fresh, 'a'].find(id => packs.some(p => p.id === id)) ?? '';
     showHeard(packs);
+    const middle = left && packs.find(p => p.id === left.id);
+    if (!middle) return;
+    $('where').textContent = `${middle.title}, ${left.step < PAIRS ? 'morning' : 'afternoon'}, case ${left.step % PAIRS + 1} of ${PAIRS}`;
+    $('carry-on').hidden = false;
   });
 }
 // Ticks the dockets this judge has heard, and says how the picked one went.
@@ -131,7 +168,7 @@ function renderCase({ settled = false, still = settled } = {}) {
     ${game.step === PAIRS ? '<p class="aside">Lunch is over. From here on, your own reasons get used against you.</p>' : ''}
     <h1 tabindex="-1">${esc(side.name)}</h1>
     <p class="facts">${esc(side.text)}</p>`;
-  $('bench').innerHTML = (morning ? firstCase(pair, i, sheet) : laterCase(pair, i, sheet, still)) + report();
+  $('bench').innerHTML = (morning ? firstCase(pair, i, sheet) : laterCase(pair, i, sheet, still)) + sendCase() + report();
   show('bench');
   if (settled) return $('next').focus();
   if (still) return $('bench').querySelector('[data-move]').focus({ preventScroll: true });
@@ -186,7 +223,7 @@ $('bench').addEventListener('submit', e => {
   game.words[i] = { ...game.words[i], [kind]: text };
   if (kind === 'rule') game.letters[i] = $('bench').querySelector('[aria-pressed="true"]').dataset.ruling; // where it points gets settled in the afternoon
   else game.moves[i] = 'x';
-  history.replaceState({ game }, '');
+  keepPlace();
   renderCase({ settled: true });
 });
 
@@ -219,6 +256,30 @@ function next() {
   const label = { [PAIRS - 1]: 'Break for lunch', [2 * PAIRS - 1]: 'See which judge you are' }[game.step] ?? 'Next case';
   return `<div class="buttons"><button class="go" id="next" aria-describedby="outcome">${label}</button></div>`;
 }
+
+// Any case can be sent to a friend: the whole thing as a message, with a link that lets them rule on it.
+const sendCase = (label = 'Copy this case for a friend') => `<div class="tools"><button data-send="copy">${label}</button>${navigator.share ? '<button data-send="share">Share it</button>' : ''}<p role="status"></p></div>`;
+let sent; // the case on the single page. On the bench it's worked out from the game.
+function thisCase() {
+  if ($('bench').hidden) return { ...sent, from: pack };
+  const pair = game.order[game.step], later = game.step >= PAIRS, letter = game.letters[pair], move = game.moves[pair], q = pack.pairs[pair];
+  const ruling = later ? move && decide(q, letter, move).ruling : letter && isOwn(letter) ? (quote(q, letter).ruled === q.first.A ? 'A' : 'B') : letter;
+  return { id: game.id, pair, later, ruling, name: game.name, from: pack };
+}
+document.addEventListener('click', async e => {
+  const button = e.target.closest('[data-send]');
+  if (!button) return;
+  const { from, ...link } = thisCase(), { side } = oneCase(from, link), url = BASE + toCase(link);
+  const text = `${side.name}\n\n${side.text}\n\nA: ${side.A}\nB: ${side.B}\n\n${link.ruling ? 'I’ve made my ruling. What’s yours?' : 'How would you rule?'}`;
+  if (button.dataset.send === 'share') {
+    try { return await navigator.share({ text, url }); } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  const say = button.parentElement.querySelector('[role=status]');
+  try {
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    say.textContent = 'Copied. Paste it into a message.';
+  } catch { say.textContent = 'Copying is blocked here. Try a screenshot.'; }
+});
 
 // Any case can be reported. There's no server, so a report is a message the player sends themselves, or an issue on GitHub.
 const report = () => `<details class="report"><summary>Something wrong with this case?</summary>
@@ -265,12 +326,12 @@ $('bench').addEventListener('click', e => {
   if (!button) return;
   if (button.matches('.recall')) return recall(button.getAttribute('aria-expanded') === 'false');
   const { ruling, letter, move, says, write } = button.dataset, i = game.order[game.step];
-  if (button.closest('.write, .report')) return;
+  if (button.closest('.write, .report, .tools')) return;
   if (ruling) return renderReasons(ruling);
   if (write) return writeOwn(button);
   if (says) {
     game.letters[i] = ownLetter(game.letters[i], says);
-    history.replaceState({ game }, '');
+    keepPlace();
     return renderCase({ still: true });
   }
   if (letter) game.letters[i] = letter;
@@ -280,11 +341,43 @@ $('bench').addEventListener('click', e => {
     history.replaceState({ mine: true, versus: game.versus }, '', toLink(link));
     link.words = game.words;
     file(link, true);
+    keepGame(null);
     return renderConstitution(pack, link, true, fromLink(game.versus ?? ''));
   }
-  history.replaceState({ game }, '');
+  keepPlace();
   if (!letter && !move) turnPage();
   renderCase({ settled: Boolean(letter || move) });
+});
+
+/* ── one case from a friend ── */
+
+// They rule before they see what the friend said. mine is their ruling, kept in the history entry for a reload.
+function renderSingle(from, link, mine) {
+  const { side, theirs, reason } = oneCase(from, link), name = cleanName(link.name), who = name ? `Judge ${name}` : 'Your friend';
+  pack = from;
+  sent = { ...link, ruling: mine, name: myName() };
+  const verdict = !theirs ? '' : `<p>${esc(who)} ruled ${theirs === mine ? 'the same way' : `the other way: <b>${esc(side[theirs])}</b>`}.${reason ? ' The reason:' : ''}</p>${reason ? `<p class="held">“${esc(reason)}”</p>` : ''}`;
+  $('single').innerHTML = `<article class="paper docket"><div class="line"><span>${esc(from.title)}</span><span>One case</span></div>
+      ${theirs && !mine ? `<p class="aside">${esc(who)} has ruled on this one. You go first.</p>` : ''}
+      <h1 tabindex="-1">${esc(side.name)}</h1>
+      <p class="facts">${esc(side.text)}</p>
+      ${mine ? `<div class="slip" id="verdict" tabindex="-1"><div class="landing">${stamp(soOrdered(myName()), side[mine])}</div>${verdict}</div>`
+        : `<p class="ask">Your ruling</p><div class="sides">${['A', 'B'].map(r => `<button class="box" data-rule="${r}"><b>${esc(side[r])}</b></button>`).join('')}</div>`}
+    </article>
+    ${mine ? `${sendCase('Copy it with your ruling')}
+    <section class="paper more"><p><b>In the Matter of Knees</b> is a game about petty disputes. You’re the judge. This is one of twelve cases in the “${esc(from.title)}” docket. Rule on them all, and you find out what kind of judge you are.</p>
+      <button class="go" id="play-on">Start judging</button></section>` : ''}`;
+  show('single');
+  if (mine) return $('verdict').focus({ preventScroll: true });
+  scrollTo(0, 0);
+  $('single').querySelector('h1').focus({ preventScroll: true });
+}
+$('single').addEventListener('click', e => {
+  const mine = e.target.closest('[data-rule]')?.dataset.rule, link = fromCase(location.hash);
+  if (e.target.closest('#play-on')) return start(link.id);
+  if (!mine) return;
+  history.replaceState({ mine }, '');
+  renderSingle(pack, link, mine);
 });
 
 /* ── constitution ── */
@@ -397,7 +490,7 @@ function sharedResult(from, link) {
     ${map(judge, tally, name ? `Where Judge ${name} landed` : 'Where this judge landed')}
     <div class="after">
       <div class="buttons"><button class="go" form="challenge">Start judging</button></div>
-      <p><a href="./">Back to the lobby</a></p>
+      <p><a href="./">Home</a></p>
     </div>`;
   const field = $('start').querySelector('.field').cloneNode(true);
   field.querySelector('input').value = myName();
@@ -438,7 +531,7 @@ async function ownResult(from, link, rival) {
     <div class="after">
       ${packs.length > 1 ? `<p class="heard" id="so-far">${soFar(heard, packs)}</p>` : ''}
       <div class="buttons"><button class="go" id="next-docket" data-next>${onward}</button></div>
-      <p><a href="rulings.html">All your rulings</a> <a href="./">Back to the lobby</a></p>
+      <p><a href="rulings.html">All your rulings</a> <a href="./">Home</a></p>
     </div>`;
 
   const url = BASE + toLink(link);

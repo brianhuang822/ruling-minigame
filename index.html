@@ -24,9 +24,11 @@
 <body>
 <noscript><p class="paper note">Court is in session only with JavaScript turned on.</p></noscript>
 
+<nav class="top" id="top" hidden><a href="./">← Home</a></nav>
+
 <main id="home">
   <div class="board">
-    <h1 aria-label="In the Matter of Knees">In the<br>matter of<br>kn<i>e</i>es</h1>
+    <h1 tabindex="-1" aria-label="In the Matter of Knees">In the<br>matter of<br>kn<i>e</i>es</h1>
     <dl>
       <dt>Courtroom 2</dt><dd id="hon">Hon. You</dd>
       <dt>Elevator</dt><dd>Use stairs</dd>
@@ -34,6 +36,7 @@
   </div>
   <div class="paper notice">
     <p class="pitch">This is a game about petty disputes. You’re the judge.</p>
+    <p class="carry-on" id="carry-on" hidden><button class="go" id="resume" type="button">Carry on</button> <span id="where"></span></p>
     <div class="intro" id="intro">
       <div class="example" id="example">
         <p><b>In the morning,</b> Pete finds five dollars on the sidewalk. You say he can keep it. Your reason: “Finders keepers.”</p>
@@ -61,6 +64,7 @@
 
 <main id="bench" hidden></main>
 <main id="constitution" hidden></main>
+<main id="single" hidden></main>
 
 <!-- Uneven ink for the rubber stamps. -->
 <svg width="0" height="0" aria-hidden="true">

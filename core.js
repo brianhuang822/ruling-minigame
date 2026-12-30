@@ -292,14 +292,28 @@ export function cleanName(name) {
 }
 
 // The name is an optional last part. Every character a chat app might cut off the end of a link is escaped.
-export function toLink({ id, letters, moves, name }) {
+function nameTo(name) {
   const safe = encodeURIComponent(cleanName(name)).replace(/[!'()*.~_-]/g, c => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-  return `#v1.${id}.${letters}.${moves}${safe && `.${safe}`}`;
+  return safe && `.${safe}`;
 }
+function nameFrom(part) {
+  try { return cleanName(decodeURIComponent(part ?? '')); } catch { return ''; } // a cut-off name: show the rest without it
+}
+export const toLink = ({ id, letters, moves, name }) => `#v1.${id}.${letters}.${moves}${nameTo(name)}`;
 export function fromLink(hash) {
   const m = /^#v1\.([a-z])\.([a-h]{6})\.([fexo]{6})(?:\.([^.]*))?$/.exec(hash);
-  if (!m) return null;
-  let name = '';
-  try { name = cleanName(decodeURIComponent(m[4] ?? '')); } catch { /* a cut-off name: show the result without it */ }
-  return { id: m[1], letters: m[2], moves: m[3], name };
+  return m && { id: m[1], letters: m[2], moves: m[3], name: nameFrom(m[4]) };
+}
+
+// One case, to send to a friend: #c1.<pack>.<pair, 1 to 6><m for morning, a for afternoon>.<the sender's ruling>[.<name>].
+// The ruling is A or B, or a rule's letter if a morning ruling came with a reason from the pack, or 0 if they haven't ruled yet.
+export const toCase = ({ id, pair, later, ruling, name }) => `#c1.${id}.${pair + 1}${later ? 'a' : 'm'}.${ruling || 0}${nameTo(name)}`;
+export function fromCase(hash) {
+  const m = /^#c1\.([a-z])\.([1-6])(?:(m)\.([a-dAB0])|(a)\.([AB0]))(?:\.([^.]*))?$/.exec(hash), ruling = m?.[4] ?? m?.[6];
+  return m && { id: m[1], pair: m[2] - 1, later: Boolean(m[5]), ruling: ruling === '0' ? '' : ruling, name: nameFrom(m[7]) };
+}
+// The case behind such a link, what the sender ruled, A or B, and the reason, if the link has one.
+export function oneCase(pack, { pair: i, later, ruling }) {
+  const pair = pack.pairs[i], rule = LETTERS.includes(ruling) && ruling ? ruleOf(pair, ruling) : null;
+  return { side: later ? pair.later : pair.first, theirs: rule ? rule.after : ruling, reason: rule?.text ?? '' };
 }

@@ -323,6 +323,22 @@ test('shared links survive a round trip, and damaged ones are refused', () => {
   for (const bad of ['', '#', '#v2.a.acbdca.ffeofe', '#v1.a.acbdc.ffeofe', '#v1.a.acbdci.ffeofe', '#v1.a.acbdca.ffeofz', '#v1.../x.acbdca.ffeofe', '#v1.a.acbdca.ffeofe.Brian.x']) assert.equal(c.fromLink(bad), null, bad);
 });
 
+test('one case fits in a link, with the ruling and the reason if there is one', () => {
+  for (const [link, hash, theirs, reason] of [
+    [{ id: 'a', pair: 0, later: false, ruling: 'c', name: 'Mary-Ann' }, '#c1.a.1m.c.Mary%2DAnn', 'B', pack.pairs[0].rules[2].text],
+    [{ id: 'a', pair: 5, later: false, ruling: 'A', name: '' }, '#c1.a.6m.A', 'A', ''], // their own reason stays with them
+    [{ id: 'a', pair: 2, later: true, ruling: 'B', name: '' }, '#c1.a.3a.B', 'B', ''],
+    [{ id: 'a', pair: 2, later: true, ruling: '', name: '' }, '#c1.a.3a.0', '', ''],
+  ]) {
+    assert.equal(c.toCase(link), hash);
+    assert.deepEqual(c.fromCase(hash), link);
+    assert.deepEqual(c.oneCase(pack, link), { side: pack.pairs[link.pair][link.later ? 'later' : 'first'], theirs, reason });
+  }
+  assert.equal(c.toCase({ id: 'a', pair: 0, later: true, ruling: undefined }), '#c1.a.1a.0');
+  for (const bad of ['', '#c1.a.7m.0', '#c1.a.0m.0', '#c1.a.1a.c', '#c1.a.1m.e', '#c1.a.1m', '#c1.a.1x.A', '#v1.a.acbdca.ffeofe', '#c1.a.1m.A.x.y']) assert.equal(c.fromCase(bad), null, bad);
+  assert.equal(c.fromLink('#c1.a.1m.0'), null);
+});
+
 test('a name is optional, survives the link, and can’t break it', () => {
   const link = name => c.toLink({ id: 'a', letters: 'acbdca', moves: 'ffeofe', name });
   assert.equal(link(''), '#v1.a.acbdca.ffeofe');

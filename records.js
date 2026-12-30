@@ -73,6 +73,20 @@ export function clearRecord(link) {
   save([...read().filter(r => !same(r.name, link.name)), link]);
 }
 
+/* ── an unfinished docket ── */
+
+// The last docket somebody was in the middle of, so they can leave it and come back. Same shape as the game in app.js.
+const GAME = 'matter-of-knees-game';
+let game = null;
+export function keepGame(now) {
+  game = now;
+  try { if (now) localStorage.setItem(GAME, JSON.stringify(now)); else localStorage.removeItem(GAME); } catch { /* as above */ }
+}
+export function unfinished() {
+  try { game = JSON.parse(localStorage.getItem(GAME)); } catch { /* as above */ }
+  return game?.order?.length === 12 && game.step < 12 && Array.isArray(game.letters) && Array.isArray(game.moves) ? game : null;
+}
+
 // The names of the archetypes this judge has been.
 export async function been(judge) {
   const names = await Promise.all(hearings(judge).map(r => load(r.id).then(pack => constitution(pack, r.letters, r.moves).judge.name, () => null)));

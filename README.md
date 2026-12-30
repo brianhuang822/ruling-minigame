@@ -10,7 +10,7 @@ It is a static site with no build step. GitHub Pages serves the repo as is.
 
 - `core.js` has the game logic: hearing order, quotes, exceptions, archetypes, cross-examination, shared links and comparing two of them.
 - `app.js` has the page itself, and `style.css` the look.
-- `records.js` loads the packs and keeps the player's name and past dockets in their browser. `rulings.html` lists every answer they've given, read from there.
+- `records.js` loads the packs and keeps the player's name, past dockets and one unfinished docket in their browser. `rulings.html` lists every answer they've given, read from there.
 - `packs/` has the cases. Each file is a docket: a theme and six pairs of cases.
 
 Players who don't like any reason on offer can write their own, and their own exception too. There's no way to know where a rule like that points, so the afternoon case asks them.
@@ -20,6 +20,10 @@ A shared link is `#v1.<pack>.<six rule letters>.<six moves>`, both in pair order
 The link holds everything else about the result, so there is no server. Opened in anyone else's browser, it shows a page written for someone new to the game: the archetype, what the game is, and one morning case from start to finish. The other five are folded away, and the afternoon cases are never shown. The name is also kept in the player's own browser for next time.
 
 A friend who plays from a shared link gets a card at the end that sets the two of them side by side and lists the cases where they split. The same card tops a shared link for anyone who has already heard that docket. It works from the two links alone.
+
+Any case can be copied for a friend, as a message with the case, both rulings and a link. That link is `#c1.<pack>.<pair, 1 to 6><m or a>.<ruling>`, `m` for the morning case and `a` for the afternoon one, with `.<name>` at the end as above. The ruling is `0` if the sender hasn't ruled yet, `A` or `B`, or the letter of the rule they picked for a morning case. The friend rules first, then sees what the sender said. A reason or exception the sender wrote never goes in.
+
+“Home” is at the top of every page. Leaving in the middle of a docket keeps it, and the start page offers to carry on. Only the latest one is kept.
 
 Every case has a “Something wrong with this case?” link under it. It puts the case and the player's answers into a message they can send or copy, or into a new GitHub issue. The player's name isn't in it.
 
