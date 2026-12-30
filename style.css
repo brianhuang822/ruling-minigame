@@ -213,6 +213,10 @@ form .go { margin-top: 22px; }
 }
 .exam dl div:last-child { border-bottom: 0; border-top: 2px solid var(--form); }
 .exam .plain { margin-top: 14px; }
+#verdict:not(:empty) { margin-block: 30px 34px; }
+.beliefs dl { margin-top: 16px; }
+.beliefs dl div:last-child { border-top: 0; }
+.beliefs dt { text-wrap: balance; }
 .law .cite { margin: 10px 0 4px; }
 .law .cite a { color: var(--violet); font-weight: 700; text-underline-offset: 3px; }
 .law .cite span { color: var(--faded); }

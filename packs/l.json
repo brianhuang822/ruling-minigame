@@ -1,0 +1,183 @@
+{
+  "id": "l",
+  "title": "Terms and Conditions",
+  "about": "Robots, pickles and twelve ducks",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "The Step Contest",
+        "text": "The office is having a step contest. Carol wins by 40,000. Then someone notices that Carol’s step counter is on her dog.",
+        "A": "Carol wins",
+        "B": "Carol is out"
+      },
+      "later": {
+        "name": "The Streak",
+        "text": "Grandpa has done a Spanish lesson 899 days in a row. Miss one, and it’s back to zero. On day 900 he’s getting a new hip, so his granddaughter does it. The app says 900. He tells all the nurses. His friend Percy bet him a steak he’d never make it.",
+        "A": "Grandpa is at 900",
+        "B": "Grandpa starts over"
+      },
+      "rules": [
+        { "after": "A", "text": "The numbers are the numbers.", "pointsTo": "A", "lean": "book", "because": "The app says 900." },
+        { "after": "A", "text": "Don’t be the one who spoils it.", "pointsTo": "A", "lean": "heart", "because": "Grandpa has told all the nurses." },
+        { "after": "B", "text": "It only counts if you did it yourself.", "pointsTo": "B", "lean": "book", "belief": "earn", "says": "yes", "because": "His granddaughter did day 900." },
+        { "after": "B", "text": "Honest work should count for something.", "pointsTo": "A", "lean": "heart", "because": "Grandpa did 899 of them himself." }
+      ],
+      "exceptions": { "A": "except when you’re getting a new hip", "B": "except when there’s steak on the line" }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "The Helpful Robot",
+        "text": "The robot on a shoe store’s website tells Imran he can return his boots any time. In spring, he does. The store says the limit is thirty days, and the robot is new.",
+        "A": "The store takes them back",
+        "B": "Imran keeps the boots"
+      },
+      "later": {
+        "name": "The Dinosaurs",
+        "text": "Felix, who is six, tells the kitchen speaker he needs 200 dinosaurs. “Okay,” says the speaker. A woman named Joyce makes them all by hand, which takes her a month. They arrive with a bill for $900. Felix has named every one.",
+        "A": "Felix’s parents pay",
+        "B": "The dinosaurs go back"
+      },
+      "rules": [
+        { "after": "A", "text": "If it talks for you, you’re stuck with what it says.", "pointsTo": "A", "lean": "book", "because": "It’s their speaker, and it said okay." },
+        { "after": "A", "text": "Don’t make people pay for believing you.", "pointsTo": "A", "lean": "heart", "belief": "word", "says": "yes", "because": "Joyce believed it for a month." },
+        { "after": "B", "text": "If it sounds too good to be true, check.", "pointsTo": "B", "lean": "book", "because": "Somebody wanted 200 dinosaurs." },
+        { "after": "B", "text": "Go easy on whoever’s new.", "pointsTo": "B", "lean": "heart", "because": "Felix has only been here for six years." }
+      ],
+      "exceptions": { "A": "except when the dinosaurs have names", "B": "except when you’re six" }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Twelve Ducks",
+        "text": "Fran texts that she’ll bring twelve ducks to the barbecue. She meant drinks. The kids have been told, and the wading pool is full.",
+        "A": "Fran brings ducks",
+        "B": "Fran brings drinks"
+      },
+      "later": {
+        "name": "The Cake",
+        "text": "Marta orders a birthday cake by talking to her phone, and sends it without looking. The bakery writes exactly what it gets: HAPPY BIRTHDAY DAN NO SORRY STAN. It cost $90. Stan has laughed so hard that he needs to sit down.",
+        "A": "Marta pays for the cake",
+        "B": "The bakery pays her back"
+      },
+      "rules": [
+        { "after": "A", "text": "Read it before you send it.", "pointsTo": "A", "lean": "book", "because": "Marta didn’t look.", "exception": "and read it before you ice it" },
+        { "after": "A", "text": "If someone’s gone to a lot of trouble, come through.", "pointsTo": "A", "lean": "heart", "because": "That’s a lot of icing." },
+        { "after": "B", "text": "Go by what they meant.", "pointsTo": "B", "lean": "book", "because": "Nobody is called Dan No Sorry Stan." },
+        { "after": "B", "text": "If you can laugh about it, let it go.", "pointsTo": "A", "lean": "heart", "because": "Stan is still laughing." }
+      ],
+      "exceptions": { "A": "except when it’s already in icing", "B": "except when it cost $90" }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The One-Star Review",
+        "text": "Norm gives a noodle shop one star. “Best noodles of my life,” he writes. “Nowhere to park.”",
+        "A": "The review stays up",
+        "B": "Norm takes it down"
+      },
+      "later": {
+        "name": "The Wet Mitten",
+        "text": "Pearl’s nephew opens a soup restaurant. His soup tastes like a wet mitten. “Five stars,” writes Pearl. “Best soup in Canada.” It’s his only review, and he has framed it. Tonight there’s a lineup around the block.",
+        "A": "The review stays up",
+        "B": "Pearl takes it down"
+      },
+      "rules": [
+        { "after": "A", "text": "It’s your review, so write what you like.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
+        { "after": "A", "text": "People should know what they’re in for.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes", "because": "They’re in for wet mitten." },
+        { "after": "B", "text": "Rate the food, and only the food.", "pointsTo": "B", "lean": "book", "because": "Pearl rated her nephew." },
+        { "after": "B", "text": "Don’t mess with somebody’s living.", "pointsTo": "A", "lean": "heart", "because": "It’s his only review." }
+      ],
+      "exceptions": { "A": "except when the cook is your nephew", "B": "except when it tastes like a wet mitten" }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Last Outlet",
+        "text": "There’s one outlet at the airport gate. Ron got there first, and his phone is at 91%. Deb’s is at 3%, and her boarding pass is on it. She has sighed twice.",
+        "A": "Ron unplugs",
+        "B": "Ron stays plugged in"
+      },
+      "later": {
+        "name": "The Username",
+        "text": "Since 2009, Doris has been @pickles, after her cat. She hasn’t posted in years. Now a pickle company wants the name. It’s already painted on the truck. They’ve written six times about their 200 workers, and offered her pickles for life.",
+        "A": "Doris keeps the name",
+        "B": "The company gets the name"
+      },
+      "rules": [
+        { "after": "A", "text": "Take what you need, then move over.", "pointsTo": "B", "lean": "book", "because": "Doris hasn’t posted in years." },
+        { "after": "A", "text": "It goes to whoever needs it most.", "pointsTo": "B", "lean": "heart", "belief": "first", "says": "no", "because": "It’s already on the truck." },
+        { "after": "B", "text": "First come, first served.", "pointsTo": "A", "lean": "book", "belief": "first", "says": "yes" },
+        { "after": "B", "text": "Don’t guilt people into things.", "pointsTo": "A", "lean": "heart", "because": "They’ve brought up the 200 workers six times." }
+      ],
+      "exceptions": { "A": "except when it’s the cat’s name", "B": "except when there are pickles in it" }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Pocket Dial",
+        "text": "Petra’s phone rings. It’s her sister’s pocket. For nine minutes, Petra listens to her sister tell the hairdresser all about Petra.",
+        "A": "Petra did nothing wrong",
+        "B": "Petra should have hung up"
+      },
+      "later": {
+        "name": "The Wrong Number",
+        "text": "Howard gets a text meant for someone else: surprise party for Lorna, 14 Elm Street, Saturday at seven, bring chips. He brings chips. By nine, everyone thinks he came with somebody else. He’s the only one who brought a card.",
+        "A": "Howard stays",
+        "B": "Howard goes home"
+      },
+      "rules": [
+        { "after": "A", "text": "If it comes to you, it’s yours.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes", "because": "The text came to Howard." },
+        { "after": "A", "text": "If there’s no harm in it, enjoy it.", "pointsTo": "A", "lean": "heart", "because": "Howard brought chips and a card." },
+        { "after": "B", "text": "If it wasn’t meant for you, leave it alone.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
+        { "after": "B", "text": "Don’t take advantage of an honest mistake.", "pointsTo": "B", "lean": "heart", "because": "Somebody typed one wrong number." }
+      ],
+      "exceptions": { "A": "except when you brought chips", "B": "except when it’s a stranger’s party" }
+    }
+  ],
+  "law": [
+    {
+      "case": "The Helpful Robot",
+      "name": "Moffatt v. Air Canada",
+      "where": "British Columbia, 2024",
+      "text": "The airline’s chatbot told a passenger to book a flight to a funeral now and ask for the discount later. That was wrong. The airline said the chatbot was responsible for itself. The tribunal said it wasn’t, and the airline had to pay about $650, plus interest and fees.",
+      "url": "https://businesslawtoday.org/2024/02/bc-tribunal-confirms-companies-remain-liable-for-information-provided-by-ai-chatbot/"
+    },
+    {
+      "case": "The Dinosaurs",
+      "name": "FTC v. Amazon",
+      "where": "United States, 2016",
+      "text": "Children ran up charges inside apps, and their parents had never agreed to them. The court said Amazon should have asked the parents first. More than $70 million in charges could be refunded.",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2017/04/ftc-amazon-withdraw-appeals-paving-way-consumer-refunds-related-childrens-unauthorized-app-charges"
+    },
+    {
+      "case": "The Cake",
+      "name": "The comma case",
+      "where": "Canada, 2006 and 2007",
+      "text": "Rogers had a five-year deal to use some power poles in New Brunswick. The regulator said one comma let the other side end it early. A year later it read the French version, which could only mean five years. Then it said it wasn’t in charge of power poles anyway.",
+      "url": "https://www.legal500.com/intelligence/canada/litigation-mediation-arbitration/the-comma-case-redux"
+    },
+    {
+      "case": "The Wet Mitten",
+      "name": "Bell’s app reviews",
+      "where": "Competition Bureau, 2015",
+      "text": "Some Bell employees gave the company’s own apps good reviews, and didn’t say where they worked. Bell agreed to pay a penalty of $1.25 million.",
+      "url": "https://competition-bureau.canada.ca/how-we-foster-competition/education-and-outreach/news-releases/bell-canada-reaches-agreement-competition-bureau-over-online-reviews"
+    },
+    {
+      "case": "The Username",
+      "name": "Microsoft v. MikeRoweSoft",
+      "where": "Canada, 2004",
+      "text": "A 17-year-old named Mike Rowe had a website called MikeRoweSoft. Microsoft offered him $10 for the name. He asked for $10,000. They settled on some training, a trip and an Xbox.",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_v._MikeRoweSoft"
+    },
+    {
+      "case": "The Pocket Dial",
+      "name": "Huff v. Spaw",
+      "where": "United States, 2015",
+      "text": "An airport chairman’s pocket phoned an assistant. The call went on for 91 minutes, and she took notes. The court compared him to someone who leaves the drapes open. His wife was talking to him for some of it, and her claim was allowed to go on.",
+      "url": "https://www.abajournal.com/news/article/cellphone_user_had_no_expectation_of_privacy_in_pocket_dialed_call_6th_circ"
+    }
+  ]
+}

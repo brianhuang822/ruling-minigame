@@ -20,10 +20,13 @@ export const isOwn = letter => !LETTERS.includes(letter);
 /* ── packs ── */
 
 // Packs are packs/a.json, packs/b.json and so on with no gaps. A static site can't list a folder,
-// so this asks for the next letter until one is missing.
+// so this asks for the next letter until one is missing. Asking one at a time is slow on a phone, so the first
+// dozen are asked for together. That number is only for speed: any beyond it are still found, one by one.
+const TOGETHER = 12;
 export async function findPacks(load) {
-  const packs = [];
-  for (const id of 'abcdefghijklmnopqrstuvwxyz') {
+  const packs = [], ids = 'abcdefghijklmnopqrstuvwxyz';
+  for (const id of ids.slice(0, TOGETHER)) load(id).catch(() => {}); // load keeps what it fetches, so the loop below picks these up
+  for (const id of ids) {
     try { packs.push(await load(id)); } catch { break; }
   }
   return packs;
@@ -223,6 +226,15 @@ export function crossExamine(current, others) {
     if (!pairings.length) return [];
     const agree = ([a, b]) => a.says === b.says, same = pairings.filter(agree).length * 2 > pairings.length;
     return [{ asks: BELIEFS[id], same, quotes: pairings.find(p => agree(p) === same) }];
+  });
+}
+
+// Every question these dockets asked, with the rules that said yes and the rules that said no, in docket order.
+export function convictions(dockets) {
+  const all = dockets.flatMap(beliefs);
+  return Object.keys(BELIEFS).flatMap(id => {
+    const [yes, no] = ['yes', 'no'].map(says => all.filter(r => r.belief === id && r.says === says));
+    return yes.length + no.length ? [{ asks: BELIEFS[id], yes, no }] : [];
   });
 }
 

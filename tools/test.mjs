@@ -154,6 +154,10 @@ test('a second pack is found as soon as its file exists', async () => {
   const load = have => async id => { if (!have.includes(id)) throw new Error('404'); return files[id]; };
   assert.deepEqual((await c.findPacks(load('a'))).map(p => p.id), ['a']);
   assert.deepEqual((await c.findPacks(load('ab'))).map(p => p.id), ['a', 'b']);
+  // The first dozen are asked for at once. Later ones are still found, in order, and a gap still ends the list.
+  const any = have => async id => { if (!have.includes(id)) throw new Error('404'); return { id }; };
+  assert.equal((await c.findPacks(any('abcdefghijklmno'))).map(p => p.id).join(''), 'abcdefghijklmno');
+  assert.equal((await c.findPacks(any('abdefghijklm'))).map(p => p.id).join(''), 'ab');
 });
 
 test('every pack passes the validator, and the validator catches broken ones', () => {
@@ -321,6 +325,18 @@ test('shared links survive a round trip, and damaged ones are refused', () => {
   assert.deepEqual(tally, { f: 3, e: 2, o: 1, hearts: 2, own: 0 });
   assert.equal(judge.name, 'The Referee');
   for (const bad of ['', '#', '#v2.a.acbdca.ffeofe', '#v1.a.acbdc.ffeofe', '#v1.a.acbdci.ffeofe', '#v1.a.acbdca.ffeofz', '#v1.../x.acbdca.ffeofe', '#v1.a.acbdca.ffeofe.Brian.x']) assert.equal(c.fromLink(bad), null, bad);
+});
+
+test('the final verdict counts every answer to every question, and skips rules that were thrown out', () => {
+  const all = packs().map(pack => ({ pack, letters: 'acacac', moves: 'ffffff' })), asked = c.convictions(all);
+  const tagged = all.flatMap(({ pack: p }) => p.pairs.map((pair, i) => pair.rules['abcd'.indexOf('acacac'[i])])).filter(r => r.belief);
+  assert.equal(asked.reduce((n, q) => n + q.yes.length + q.no.length, 0), tagged.length);
+  for (const { asks, yes, no } of asked) {
+    assert.ok(Object.values(c.BELIEFS).includes(asks));
+    assert.ok(yes.every(r => r.says === 'yes') && no.every(r => r.says === 'no'));
+  }
+  assert.deepEqual(c.convictions(all.map(d => ({ ...d, moves: 'oooooo' }))), []);
+  assert.deepEqual(c.convictions(all.map(d => ({ ...d, letters: 'eeeeee' }))), []); // reasons they wrote don't answer anything
 });
 
 test('one case fits in a link, with the ruling and the reason if there is one', () => {

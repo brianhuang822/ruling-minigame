@@ -19,7 +19,7 @@ export const JUDGES = {
   },
   'true-believer': {
     looks: 'A golden dog holding out a plate of cookies',
-    means: 'True Believers pick a rule because of how it makes people feel, and then they follow it all the way down. If somebody’s feelings are at stake the case is already decided, and counsel can save the clever argument for someone else. They also send a card.',
+    means: 'True Believers pick a rule because of how it makes people feel, and then they follow it all the way down. If somebody’s feelings are at stake the case is already decided, so save the clever argument for someone else. They also send a card.',
     good: 'Nice to people who have done nothing to earn it.',
     bad: 'Can make a hug feel compulsory.',
   },

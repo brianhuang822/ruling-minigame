@@ -506,7 +506,8 @@ async function ownResult(from, link, rival) {
   file(link);
   const met = (await been(link.name)).size, following = upNext(link, packs), heard = latest(link.name).size;
   const onward = packs.length < 2 ? 'Play again' : heard < packs.length ? `Next docket: ${esc(following.title)}` : `Hear ${esc(following.title)} again`;
-  const friend = rival?.id === link.id && rival;
+  const friend = rival?.id === link.id && rival, done = packs.length > 1 && heard >= packs.length;
+  const finale = '<a class="go finale" href="rulings.html">See your final verdict</a>';
 
   $('constitution').innerHTML = `
     <article class="paper constitution">
@@ -522,7 +523,7 @@ async function ownResult(from, link, rival) {
       <p role="status" id="said"></p>
       <p>${friend ? `Send yours back to ${friend.name ? `Judge ${esc(cleanName(friend.name))}` : 'the other judge'}, and they’ll see how you compare too.` : 'Send it to a friend. If they play from your link, they’ll see where the two of you split.'}</p></div>
     ${friend ? versus(from, link, friend) : ''}
-    <div class="onward"><button class="plain" data-next>${onward}</button></div>
+    <div class="onward">${done ? finale : `<button class="plain" data-next>${onward}</button>`}</div>
     <section class="paper about"><h2>What that means</h2><div class="meaning">${meaning(judge.name)}</div>
       <p>You’ve been ${met} of the fifteen judges. <a href="archetypes.html">Meet them all</a></p></section>
     ${realLaw(link, from)}
@@ -530,7 +531,7 @@ async function ownResult(from, link, rival) {
     ${packs.length > 1 ? `<section class="paper exam" id="exam" tabindex="-1">${examination(link, packs)}</section>` : ''}
     <div class="after">
       ${packs.length > 1 ? `<p class="heard" id="so-far">${soFar(heard, packs)}</p>` : ''}
-      <div class="buttons"><button class="go" id="next-docket" data-next>${onward}</button></div>
+      <div class="buttons">${done ? finale : ''}<button class="${done ? 'plain' : 'go'}" id="next-docket" data-next>${onward}</button></div>
       <p><a href="rulings.html">All your rulings</a> <a href="./">Home</a></p>
     </div>`;
 
@@ -549,6 +550,7 @@ async function ownResult(from, link, rival) {
     clearRecord(link);
     $('exam').innerHTML = examination(link, packs);
     $('so-far').textContent = soFar(1, packs);
+    for (const a of $('constitution').querySelectorAll('.finale')) a.remove();
     $('exam').focus();
   });
 }

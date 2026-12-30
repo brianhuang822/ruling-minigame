@@ -48,6 +48,10 @@ Most rules answer one of thirteen questions, listed as `BELIEFS` in `core.js`, s
 
 In a simulation, a player with firm beliefs matched on about 98% of questions between two dockets, and one tapping at random matched on half. The simulation takes the tags as given, so it can't show whether a tag is fair: read them. Real players haven't been measured.
 
+## The final verdict
+
+Once every docket has been heard, `rulings.html` opens with one judge for the lot, how often each question got a yes and a no, and the judge's worst contradiction. A new docket takes it away until that one has been heard too.
+
 ## Real law
 
 Each pack can list real cases and laws that resemble its own. They appear on the player's own result, after the archetype, and not on shared links, where they would give the cases away. They were checked in December 2026.
@@ -56,7 +60,7 @@ Each pack can list real cases and laws that resemble its own. They appear on the
 
     python3 -m http.server 8000      # then open http://localhost:8000
     node --test tools/test.mjs       # Node 22 or later
-    node tools/validate.mjs          # checks every pack
+    node tools/validate.mjs          # checks every pack, and points out long ones
 
 ## Add a pack
 
@@ -74,6 +78,6 @@ Each pack can list real cases and laws that resemble its own. They appear on the
 3. Add real law if there is any, as an optional `law` list. Each entry has the `case` it goes with, and the `name`, `where`, `text` and `url` of the real one. Read the source before you write the text.
 4. Run the validator.
 
-The site finds the file by itself and adds it to the docket list. It asks for each letter in turn until one is missing, so don't skip letters, and expect one harmless 404 in the browser console.
+The site finds the file by itself and adds it to the docket list. It asks for each letter in turn until one is missing, so don't skip letters, and expect one harmless 404 in the browser console. The first dozen are asked for together, to save time on slow phones. If there are ever many more, raise `TOGETHER` in `core.js`.
 
 Once people have shared links, don't reorder a pack's pairs or rules, or change a rule's lean: old links would show a different result.
