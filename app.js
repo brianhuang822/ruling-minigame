@@ -1,4 +1,4 @@
-import { PAIRS, ROWS, COLUMNS, findPacks, docket, reasons, quote, decide, constitution, crossExamine, together, precedents, cleanName, toLink, fromLink } from './core.js';
+import { PAIRS, ROWS, COLUMNS, findPacks, docket, reasons, quote, decide, constitution, crossExamine, total, together, precedents, cleanName, toLink, fromLink } from './core.js';
 import { slug, sprite, meaning } from './judges.js';
 import { load, myName, setName, hearings, latest, onRecord, file, clearRecord, been } from './records.js';
 
@@ -246,6 +246,7 @@ function examination(link, packs) {
     : matched === n ? `${n} questions came up again, and you gave the same answers. Nothing further.`
     : `${n} questions came up again. Your answers matched on ${matched || 'none'} of them.`;
   const all = [here, ...others].sort((x, y) => (x.id < y.id ? -1 : 1));
+  const sum = total(all), rulings = sum.f + sum.e + sum.o;
   const row = (label, { name }) => `<div><dt>${label}</dt><dd>${esc(name)}${sprite(name)}</dd></div>`;
   return `<h2>Cross-examination</h2>
     <p>Counsel compared <cite>${esc(here.pack.title)}</cite> with the rest of your record. ${verdict}</p>
@@ -254,6 +255,7 @@ function examination(link, packs) {
       <p class="stamp ${same ? '' : 'o'}">${same ? 'Consistent' : 'Contradiction'}</p></li>`).join('')}</ul>` : ''}
     <h3>Your record</h3>
     <dl>${all.map(d => row(esc(d.pack.title), constitution(d.pack, d.letters, d.moves).judge)).join('')}${row(all.length === 2 ? 'Both together' : `All ${all.length} together`, together(all))}</dl>
+    <p class="from">${all.length === 2 ? 'Both' : `All ${all.length}`} together counts every ruling, so it may not be the judge you got most often. Of ${rulings} rules, you followed ${sum.f}, amended ${sum.e} and overturned ${sum.o}. Of ${rulings} reasons, ${rulings - sum.hearts} went by the book and ${sum.hearts} came from the heart.</p>
     <p class="from">Your record stays in this browser.</p>
     <button class="plain" id="clear">Clear my record</button>`;
 }

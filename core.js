@@ -215,14 +215,21 @@ export function crossExamine(current, others) {
   });
 }
 
-// One archetype for every ruling on the record.
-export function together(dockets) {
+// Every ruling on the record, counted up.
+export function total(dockets) {
   const sum = { f: 0, e: 0, o: 0, hearts: 0 };
   for (const { pack, letters, moves } of dockets) {
     const { tally } = constitution(pack, letters, moves);
     for (const key in sum) sum[key] += tally[key];
   }
-  return archetype(sum.f, sum.e, sum.o, sum.hearts);
+  return sum;
+}
+
+// One archetype for the lot. It goes by the rulings, not by a vote of the dockets, so it needn't be the one the judge got most often:
+// four dockets can each be by the book with two reasons from the heart, and those reasons still count here.
+export function together(dockets) {
+  const { f, e, o, hearts } = total(dockets);
+  return archetype(f, e, o, hearts);
 }
 
 /* ── real law ── */

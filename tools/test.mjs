@@ -239,6 +239,12 @@ test('several dockets together land on the map by the same shares as one', () =>
     assert.deepEqual(c.together([one]), c.constitution(pack, letters, moves).judge);
     assert.deepEqual(c.together([one, one, one]), c.together([one]));
   }
+  // Four dockets by the book, two all heart: most often a Bookkeeper, but 16 reasons of 36 from the heart make an Institutionalist.
+  const books = [...'acbd'].map(id => { const p = read(id), at = (after, lean) => i => p.pairs[i].rules.findIndex(r => r.after === after && r.lean === lean); return { pack: p, letters: [0, 1, 2, 3, 4, 5].map(i => 'abcd'[at('A', i < 1 ? 'heart' : 'book')(i)]).join(''), moves: 'fffffe' }; });
+  const hearts = [...'ef'].map(id => { const p = read(id); return { pack: p, letters: p.pairs.map(q => 'abcd'[q.rules.findIndex(r => r.lean === 'heart')]).join(''), moves: 'fffffe' }; });
+  assert.deepEqual(books.map(b => c.together([b]).name), Array(4).fill('The Bookkeeper'));
+  assert.deepEqual(c.total([...books, ...hearts]), { f: 30, e: 6, o: 0, hearts: 16 });
+  assert.equal(c.together([...books, ...hearts]).name, 'The Institutionalist');
   assert.deepEqual([[12, 0, 0], [11, 1, 0], [8, 4, 0], [7, 5, 0], [4, 8, 0], [3, 3, 6]].map(x => c.rowFor(...x)),
     ['textualist', 'institutionalist', 'institutionalist', 'reasonable', 'architect', 'weathervane']);
   assert.deepEqual([4, 5, 7, 8].map(hearts => c.archetype(12, 0, 0, hearts).column), [0, 1, 1, 2]);
