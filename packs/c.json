@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Proposal",
-        "text": "At his sister’s wedding, Luke proposes to his girlfriend, who leaves in the morning for a year in Antarctica. He had asked the groom, who forgot to tell the bride. The answer is yes. The whole room cheers, apart from the bride.",
+        "text": "At his sister’s wedding, Luke proposes to his girlfriend. She leaves in the morning for a year in Antarctica. He had asked the groom, who forgot to tell the bride. The answer is yes. The whole room cheers, apart from the bride.",
         "A": "Luke did nothing wrong",
         "B": "Luke was wrong to do it"
       },
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Zipper Merge",
-        "text": "A lane is closing. The sign says to use both lanes to the end, but everyone has moved over early. Bo does what the sign says, drives past all of them, and merges in front of a school bus. It has forty kids on it, and it’s late. Someone honks the whole way.",
+        "text": "A lane is closing. The sign says to use both lanes to the end, but everyone has already moved over. Bo follows the sign, passes them all, and merges ahead of a school bus. It’s late, and has forty kids on it. Someone honks the whole way.",
         "A": "Bo did it right",
         "B": "Bo should have lined up"
       },

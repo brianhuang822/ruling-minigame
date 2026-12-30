@@ -70,7 +70,7 @@
       "rules": [
         { "after": "A", "text": "Whoever got there first gets it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "A", "text": "There’s room for two.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Seniority counts.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
+        { "after": "B", "text": "Whoever’s had it longest keeps it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "B", "text": "Don’t take the thing someone is known for.", "pointsTo": "B", "lean": "heart", "belief": "copy", "says": "no" }
       ],
       "exceptions": {
@@ -93,7 +93,7 @@
         "B": "Hal goes back with the news"
       },
       "rules": [
-        { "after": "A", "text": "It’s not your job to protect the other side.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no" },
+        { "after": "A", "text": "It’s not your job to point out someone else’s mistake.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no" },
         { "after": "A", "text": "Luck is part of the fun.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no", "because": "Nobody plans to find that lamp." },
         { "after": "B", "text": "The win goes to whoever did the homework.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes" },
         { "after": "B", "text": "If you’d hide how you did it, don’t do it.", "pointsTo": "B", "lean": "heart" }

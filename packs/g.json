@@ -32,13 +32,13 @@
       "id": "2",
       "first": {
         "name": "The Frog at the Door",
-        "text": "The princess said a frog could eat from her plate if he fetched her golden ball out of the well. He fetched it. He is at the door, and it’s dinnertime.",
+        "text": "The princess’s golden ball fell down a well. She told a frog he could eat from her plate if he got it out. He got it out. Now he’s at the door, and it’s dinnertime.",
         "A": "The frog comes in",
         "B": "The frog goes home"
       },
       "later": {
         "name": "Rumpelstiltskin",
-        "text": "The queen had to turn a room full of straw into gold by morning, or lose her head. She promised a little man her firstborn if he’d do it, and he did. Now there’s a baby, and the little man says he’d settle for Sundays. He has knitted a very small hat.",
+        "text": "The queen had to turn a roomful of straw into gold by morning, or lose her head. She promised a little man her firstborn if he’d do it, and he did. Now there’s a baby, and he says he’d settle for Sundays. He has knitted a very small hat.",
         "A": "He gets the baby on Sundays",
         "B": "The baby stays home"
       },

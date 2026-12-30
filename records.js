@@ -37,14 +37,22 @@ export function setName(text) {
 // Phones get passed around, so only dockets under one name are ever put together.
 const RECORD = 'matter-of-knees-record';
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+// Reasons and exceptions the player wrote are kept beside it, by link. A link never carries them, so they go nowhere.
+const WORDS = 'matter-of-knees-words';
 let record = [];
 function read() {
-  try { record = JSON.parse(localStorage.getItem(RECORD) ?? '[]').map(fromLink).filter(Boolean); } catch { /* blocked or damaged: use what this page knows */ }
+  try {
+    const words = JSON.parse(localStorage.getItem(WORDS) ?? '{}');
+    record = JSON.parse(localStorage.getItem(RECORD) ?? '[]').map(fromLink).filter(Boolean).map(r => ({ ...r, words: words[toLink(r)] }));
+  } catch { /* blocked or damaged: use what this page knows */ }
   return record;
 }
 function save(links) {
   record = links.slice(-200);
-  try { localStorage.setItem(RECORD, JSON.stringify(record.map(toLink))); } catch { /* as above */ }
+  try {
+    localStorage.setItem(WORDS, JSON.stringify(Object.fromEntries(record.filter(r => r.words && Object.keys(r.words).length).map(r => [toLink(r), r.words]))));
+    localStorage.setItem(RECORD, JSON.stringify(record.map(toLink)));
+  } catch { /* as above */ }
 }
 
 export const hearings = judge => read().filter(r => same(r.name, judge));
@@ -52,7 +60,10 @@ export const hearings = judge => read().filter(r => same(r.name, judge));
 // The last hearing of each docket, by the docket's letter.
 export const latest = judge => new Map(hearings(judge).map(r => [r.id, r]));
 
-export const onRecord = link => read().some(r => toLink(r) === toLink(link));
+// This link as it was filed, with anything the player wrote.
+export const onRecord = link => read().find(r => toLink(r) === toLink(link));
+
+export const newHere = () => !read().length;
 
 // Looking at an old result again files it only if that docket isn't on the record at all.
 export function file(link, heard) {

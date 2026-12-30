@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Groundhog",
-        "text": "It’s Groundhog Day, and the groundhog died last night, at a very good age. Eight hundred people have paid $20 each, and there’s a TV crew. The mayor holds up a stuffed one. A girl at the front asks why he isn’t blinking. “He’s shy,” says the mayor, and the crowd cheers.",
+        "text": "It’s Groundhog Day, and last night the groundhog died. Eight hundred people have paid $20 each, and there’s a TV crew. The mayor holds up a stuffed one. A girl at the front asks why he isn’t blinking. “He’s shy,” says the mayor, and the crowd cheers.",
         "A": "The mayor did fine",
         "B": "The crowd was owed the truth"
       },
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "The Candy Bowl",
-        "text": "It’s 8:55 on Halloween, and the street is empty. Tariq, sixteen, has just walked his little sisters home, and has no candy of his own. The sign on a bowl says “please take one.” There are thirty left, and he pours them all into his bag. The woman inside was hoping for leftovers.",
+        "text": "It’s 8:55 on Halloween, and the street is empty. The sign on a bowl says “please take one.” There are thirty candies left. Tariq, sixteen, has just walked his little sisters home, and has none of his own. He pours them all into his bag. The woman inside was hoping for leftovers.",
         "A": "Tariq keeps them all",
         "B": "Tariq keeps one"
       },
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Tree",
-        "text": "It’s February, and the Christmas tree is still up. It has six needles left. The rest are in the carpet, the beds and the soup. But the cat, who is nineteen and has never liked anything, lives in it now, and everybody comes in to watch her purr.",
+        "text": "It’s February, and the Christmas tree is still up. It has six needles left. The rest are in the carpet, the beds and the soup. But the cat lives in it now. She’s nineteen and has never liked anything, and everybody comes in to watch her purr.",
         "A": "The tree stays",
         "B": "The tree goes"
       },
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Horse",
-        "text": "Nigel and Faye have won the costume contest five times, as a horse. Nigel is always the back half, and the judges always mention the legs. The year he was sick, his brother filled in, and they lost to a toaster. He has never complained. This year, he asks what it’s like at the front.",
+        "text": "Nigel and Faye have won the costume contest five times, as a horse. Nigel is always the back half, and the judges love the legs. The year his brother filled in, they lost to a toaster. Nigel has never complained. This year, he asks what it’s like at the front.",
         "A": "Nigel stays at the back",
         "B": "Nigel gets the front"
       },

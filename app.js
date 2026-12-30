@@ -1,10 +1,11 @@
-import { PAIRS, ROWS, COLUMNS, findPacks, docket, reasons, quote, decide, constitution, crossExamine, total, together, compare, precedents, cleanName, toLink, fromLink } from './core.js';
+import { PAIRS, LETTERS, ROWS, COLUMNS, WORDS_LENGTH, findPacks, docket, reasons, quote, decide, isOwn, ownLetter, asRule, asException, constitution, crossExamine, total, together, compare, precedents, cleanName, toLink, fromLink } from './core.js';
 import { slug, sprite, meaning } from './judges.js';
-import { load, myName, setName, hearings, latest, onRecord, file, clearRecord, been } from './records.js';
+import { load, myName, setName, hearings, latest, onRecord, newHere, file, clearRecord, been } from './records.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const BASE = location.origin + location.pathname;
+const REPO = 'https://github.com/brianhuang822/ruling-minigame';
 
 /* ── packs ── */
 
@@ -29,7 +30,8 @@ document.addEventListener('input', e => {
 /* ── where we are ── */
 
 // The game in progress lives in the browser's history entry, so a reload or the Back button picks it up again.
-// { id, name, order, step, letters, moves, versus }: letters and moves are arrays in pair order, and versus is the friend's link that started it, if one did.
+// { id, name, order, step, letters, moves, words, versus }: letters and moves are arrays in pair order, words is what the player wrote, by pair,
+// and versus is the friend's link that started it, if one did.
 let game, pack;
 
 function show(id) {
@@ -39,7 +41,10 @@ function show(id) {
 async function route() {
   const link = fromLink(location.hash), state = history.state ?? {};
   try {
-    if (link) return renderConstitution(await load(link.id), link, state.mine || onRecord(link), fromLink(state.versus ?? ''));
+    if (link) {
+      const filed = onRecord(link);
+      return renderConstitution(await load(link.id), filed ?? link, Boolean(state.mine || filed), fromLink(state.versus ?? ''));
+    }
     if (state.game) {
       [pack, game] = [await load(state.game.id), state.game];
       return renderCase();
@@ -56,7 +61,7 @@ async function start(id, versus) {
     console.error(e);
     return renderHome('The cases didn’t load. Check your connection and try again.');
   }
-  game = { id, name: myName(), order: docket(), step: 0, letters: [], moves: [], versus };
+  game = { id, name: myName(), order: docket(), step: 0, letters: [], moves: [], words: {}, versus };
   history.pushState({ game }, '', BASE);
   allPacks(); // so the next docket is ready to offer at the end
   renderCase();
@@ -68,6 +73,7 @@ function renderHome(problem = '') {
   $('problem').textContent = problem;
   $('start').elements.judge.value = myName();
   $('start').querySelector('button').disabled = false;
+  $('intro').hidden = !newHere(); // someone coming back knows how it goes
   showName();
   show('home');
   scrollTo(0, 0);
@@ -99,9 +105,10 @@ $('start').addEventListener('submit', e => {
 const soOrdered = name => (name ? `So ordered by Judge ${name}` : 'So ordered');
 const stamp = (top, ruling, kind = '') => `<p class="stamp ${kind}"><small>${esc(top)}</small>${esc(ruling)}</p>`;
 const MOVES = {
-  f: { name: 'Follow it', effect: 'Your rule stands.', stamp: 'Rule followed' },
-  e: { name: 'Make an exception', stamp: 'Exception made' },
-  o: { name: 'Overturn it', effect: 'Your rule is struck out.', stamp: 'Rule overturned' },
+  f: { name: 'Stick to your rule', stamp: 'Rule kept', done: 'Your rule stands.' },
+  e: { name: 'Make an exception', stamp: 'Exception made', done: 'Your rule now has an exception.' },
+  x: { name: 'Write an exception', stamp: 'Exception made', done: 'Your rule now has an exception.' },
+  o: { name: 'Throw your rule out', stamp: 'Rule thrown out', done: 'Your rule is gone.' },
 };
 
 // The last case is pulled off the pile, so it's plain that a new one is up.
@@ -116,21 +123,24 @@ function turnPage() {
   document.body.append(old);
 }
 
-function renderCase({ settled = false } = {}) {
+function renderCase({ settled = false, still = settled } = {}) {
   const i = game.order[game.step], pair = pack.pairs[i], morning = game.step < PAIRS;
   const side = morning ? pair.first : pair.later;
   const sheet = `<div class="line"><span>${esc(pack.title)}</span><span>${morning ? 'Morning' : 'Afternoon'}, case ${game.step % PAIRS + 1} of ${PAIRS}</span></div>
     <div class="progress" aria-hidden="true">${Array.from({ length: 2 * PAIRS }, (_, n) => `<i class="${n < game.step ? 'done' : n === game.step ? 'now' : ''}"></i>`).join('')}</div>
+    ${game.step === PAIRS ? '<p class="aside">Lunch is over. From here on, your own reasons get used against you.</p>' : ''}
     <h1 tabindex="-1">${esc(side.name)}</h1>
     <p class="facts">${esc(side.text)}</p>`;
-  $('bench').innerHTML = morning ? firstCase(pair, game.letters[i], sheet) : laterCase(pair, game.letters[i], game.moves[i], sheet, settled);
+  $('bench').innerHTML = (morning ? firstCase(pair, i, sheet) : laterCase(pair, i, sheet, still)) + report();
   show('bench');
   if (settled) return $('next').focus();
+  if (still) return $('bench').querySelector('[data-move]').focus({ preventScroll: true });
   scrollTo(0, 0);
   $('bench').querySelector('h1').focus({ preventScroll: true });
 }
 
-function firstCase(pair, letter, sheet) {
+function firstCase(pair, i, sheet) {
+  const letter = game.letters[i];
   if (!letter) {
     return `<article class="paper docket fresh">${sheet}
       <p class="ask">Your ruling</p>
@@ -138,11 +148,11 @@ function firstCase(pair, letter, sheet) {
       <div id="reasons" aria-live="polite"></div>
     </article>`;
   }
-  const { held, ruled } = quote(pair, letter);
+  const { held, ruled } = quote(pair, letter, game.words[i]);
   return `<article class="paper docket">${sheet}
     <div class="slip" id="outcome">
+      <p class="ask">Your rule</p>
       <p class="held">“${esc(held)}”</p>
-      <p class="by">${esc(game.name || 'You')}, J.</p>
       <div class="landing">${stamp(soOrdered(game.name), ruled)}</div>
     </div>
     ${next()}
@@ -154,38 +164,96 @@ function renderReasons(ruling) {
   for (const b of $('bench').querySelectorAll('[data-ruling]')) b.setAttribute('aria-pressed', b.dataset.ruling === ruling);
   const swap = game.order[game.step + PAIRS] % 2; // three in every six, shuffled, and the same after a reload
   $('reasons').innerHTML = `<p class="ask">Your reason</p>${reasons(pair, ruling, swap)
-    .map(r => `<button class="box" data-letter="${r.letter}"><b>${esc(r.text)}</b></button>`).join('')}`;
+    .map(r => `<button class="box" data-letter="${r.letter}"><b>${esc(r.text)}</b></button>`).join('')}
+    <button class="box" data-write="rule"><b>Something else</b><span>Write your own reason.</span></button>`;
 }
 
-function laterCase(pair, letter, move, sheet, settled) {
-  const { name, ruled, held, because, must } = quote(pair, letter), done = move && decide(pair, letter, move);
+// The box that was tapped turns into a line to write on.
+function writeOwn(button) {
+  const rule = button.dataset.write === 'rule', i = game.order[game.step];
+  const label = rule ? 'Your reason, in your own words' : `“${esc(quote(pack.pairs[i], game.letters[i], game.words[i]).held.slice(0, -1))}, except…”`;
+  button.outerHTML = `<form class="write" data-own="${button.dataset.write}"><label class="field"><span>${label}</span>
+    <input name="own" maxlength="${WORDS_LENGTH}" autocomplete="off" required></label>
+    <button class="go">${rule ? 'That’s my reason' : 'That’s my exception'}</button></form>`;
+  $('bench').querySelector('.write input').focus();
+}
+$('bench').addEventListener('submit', e => {
+  const form = e.target.closest('.write');
+  if (!form) return;
+  e.preventDefault();
+  const i = game.order[game.step], kind = form.dataset.own, input = form.elements.own, text = (kind === 'rule' ? asRule : asException)(input.value);
+  if (!text) { input.value = ''; return input.focus(); }
+  game.words[i] = { ...game.words[i], [kind]: text };
+  if (kind === 'rule') game.letters[i] = $('bench').querySelector('[aria-pressed="true"]').dataset.ruling; // where it points gets settled in the afternoon
+  else game.moves[i] = 'x';
+  history.replaceState({ game }, '');
+  renderCase({ settled: true });
+});
+
+function laterCase(pair, i, sheet, still) {
+  const letter = game.letters[i], move = game.moves[i], own = game.words[i], unsaid = letter in pair.later; // “A” or “B”: a rule of their own that hasn't been asked about this case
+  const { name, ruled, held, because, must } = quote(pair, letter, own), done = move && decide(pair, letter, move, own);
   const rule = !done ? esc(held)
     : done.struck ? `<del>${esc(held)}</del>`
     : done.clause ? `${esc(held.slice(0, -1))}<ins>, ${esc(done.clause)}</ins>.` : esc(held);
   const choice = m => {
     const { ruling, clause } = decide(pair, letter, m);
-    return `<button class="box" data-move="${m}"><b>${MOVES[m].name}</b><span>${esc(pair.later[ruling])}. ${clause ? `Your rule gains “${esc(clause)}.”` : MOVES[m].effect}</span></button>`;
+    return `<button class="box" ${m === 'x' ? 'data-write="exception"' : `data-move="${m}"`}><b>${MOVES[m].name}</b><span>${esc(pair.later[ruling])}.${m === 'e' ? ` You add “${esc(clause)}.”` : ''}</span></button>`;
   };
-  return `<article class="paper docket ${settled ? '' : 'fresh'}">${sheet}</article>
-    <section class="exhibit ${settled ? '' : 'arriving'}" aria-label="Counsel’s exhibit">
-      <div class="head"><p>Counsel: In <button class="recall" aria-expanded="false" aria-controls="earlier"><cite>${esc(name).replace(/\S+$/, '<span>$&</span>')}</cite></button> you held:</p><p class="sticker">Exhibit <b>${'ABCDEF'[game.step - PAIRS]}</b></p>
+  return `<article class="paper docket ${still ? '' : 'fresh'}">${sheet}</article>
+    <section class="exhibit ${still ? '' : 'arriving'}" aria-label="Your own rule">
+      <div class="head"><p>This morning, in <button class="recall" aria-expanded="false" aria-controls="earlier"><cite>${esc(name).replace(/\S+$/, '<span>$&</span>')}</cite></button> you said:</p><p class="sticker">Exhibit <b>${'ABCDEF'[game.step - PAIRS]}</b></p>
         <div class="earlier" id="earlier"><p>${esc(pair.first.text)}</p><p class="from">You ruled: ${esc(ruled)}</p></div></div>
       <blockquote class="held">“${rule}”</blockquote>
-      <p>${because && `${esc(because)} `}So you must rule <strong>${esc(must)}.</strong></p>
+      <p>${unsaid ? 'You wrote that one, so you tell us what it says here.' : `${because && `${esc(because)} `}By your own rule: <strong>${esc(must)}.</strong>`}</p>
       ${stamp(soOrdered(game.name), ruled)}
     </section>
     <div class="paper">${done
       ? `<div id="outcome"><div class="landing">${stamp(MOVES[move].stamp, pair.later[done.ruling], move)}</div>
-          <p>${{ f: 'Your rule stands.', e: 'Your rule now has an exception.', o: 'Your rule is struck out.' }[move]}</p></div>${next()}`
-      : `<p class="ask">Your answer to counsel</p>${[...'feo'].map(choice).join('')}`}</div>`;
+          <p>${MOVES[move].done}</p></div>${next()}`
+      : unsaid ? `<p class="ask">Your rule says</p>${['A', 'B'].map(r => `<button class="box" data-says="${r}"><b>${esc(pair.later[r])}</b></button>`).join('')}`
+      : `<p class="ask">Do you mean it?</p>${[...'fexo'].map(choice).join('')}`}</div>`;
 }
 
 function next() {
-  const label = { [PAIRS - 1]: 'Break for lunch', [2 * PAIRS - 1]: 'Read your constitution' }[game.step] ?? 'Next case';
+  const label = { [PAIRS - 1]: 'Break for lunch', [2 * PAIRS - 1]: 'See which judge you are' }[game.step] ?? 'Next case';
   return `<div class="buttons"><button class="go" id="next" aria-describedby="outcome">${label}</button></div>`;
 }
 
-// Counsel's exhibit names the earlier case. Hovering over the name brings that case back up, and so does tapping it.
+// Any case can be reported. There's no server, so a report is a message the player sends themselves, or an issue on GitHub.
+const report = () => `<details class="report"><summary>Something wrong with this case?</summary>
+  <form class="paper"><label class="field"><span>What’s wrong with it?</span>
+    <textarea name="problem" rows="3" maxlength="600" placeholder="It’s hard to follow, it doesn’t add up, the exception makes no sense…"></textarea></label>
+    <div class="buttons"><button class="go">${navigator.share ? 'Send it' : 'Copy it'}</button><a class="plain" href="${REPO}/issues/new" target="_blank" rel="noopener">Post it on GitHub</a></div>
+    <p role="status"></p>
+    <p class="from">Send it to whoever showed you this game. The case and your answers go with it. GitHub is public, and you need an account.</p></form></details>`;
+function reported(form) {
+  const i = game.order[game.step], pair = pack.pairs[i], letter = game.letters[i], move = game.moves[i], side = game.step < PAIRS ? pair.first : pair.later;
+  const said = letter && quote(pair, letter), where = `${side.name} (${pack.title}, ${pack.id}${pair.id})`;
+  return { title: `Problem with ${where}`, text: [form.elements.problem.value.trim(), where,
+    said && `I ruled: ${said.ruled}. ${isOwn(letter) ? 'I wrote my own reason.' : `My reason: “${said.held}”`}`, move && `Then: ${MOVES[move].name.toLowerCase()}.`].filter(Boolean).join('\n\n') };
+}
+$('bench').addEventListener('submit', async e => {
+  const form = e.target.closest('.report form');
+  if (!form) return;
+  e.preventDefault();
+  const { text } = reported(form), say = s => { form.querySelector('[role=status]').textContent = s; };
+  if (navigator.share) {
+    try { return await navigator.share({ text }); } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    say('Copied. Paste it into a message to whoever showed you this game.');
+  } catch { say('Copying is blocked here. Try GitHub, or send a screenshot.'); }
+});
+$('bench').addEventListener('click', e => {
+  const link = e.target.closest('.report a');
+  if (!link) return;
+  const { title, text } = reported(link.closest('form'));
+  link.href = `${REPO}/issues/new?${new URLSearchParams({ title, body: text })}`;
+});
+
+// The exhibit names the earlier case. Hovering over the name brings that case back up, and so does tapping it.
 function recall(open) {
   $('bench').querySelector('.recall')?.setAttribute('aria-expanded', open);
 }
@@ -196,13 +264,21 @@ $('bench').addEventListener('click', e => {
   const button = e.target.closest('button');
   if (!button) return;
   if (button.matches('.recall')) return recall(button.getAttribute('aria-expanded') === 'false');
-  const { ruling, letter, move } = button.dataset, i = game.order[game.step];
+  const { ruling, letter, move, says, write } = button.dataset, i = game.order[game.step];
+  if (button.closest('.write, .report')) return;
   if (ruling) return renderReasons(ruling);
+  if (write) return writeOwn(button);
+  if (says) {
+    game.letters[i] = ownLetter(game.letters[i], says);
+    history.replaceState({ game }, '');
+    return renderCase({ still: true });
+  }
   if (letter) game.letters[i] = letter;
   else if (move) game.moves[i] = move;
   else if (++game.step === 2 * PAIRS) {
     const link = { id: game.id, name: game.name, letters: game.letters.join(''), moves: game.moves.join('') };
     history.replaceState({ mine: true, versus: game.versus }, '', toLink(link));
+    link.words = game.words;
     file(link, true);
     return renderConstitution(pack, link, true, fromLink(game.versus ?? ''));
   }
@@ -214,12 +290,12 @@ $('bench').addEventListener('click', e => {
 /* ── constitution ── */
 
 // All fifteen archetypes, with this judge's stamped.
-function map({ row, column }, { f, e, o, hearts }, title) {
+function map({ row, column }, { f, e, o, hearts, own }, title) {
   const short = name => esc(name.replace('The ', '')).replace(/(Institution|Revolution)/, '$1&shy;'); // where to break on a narrow phone
   const cell = (name, here) => `<td ${here ? 'aria-current="true"' : ''}><a href="archetypes.html#${slug(name)}">${sprite(name)}<span class="${here ? 'stamp' : ''}">${short(name)}</span></a></td>`;
   return `<section class="paper map">
     <h2>${esc(title)}</h2>
-    <p>Six rules: ${f} followed, ${e} amended, ${o} overturned.<br>Six reasons: ${PAIRS - hearts} by the book, ${hearts} from the heart.</p>
+    <p>Six rules: ${f} kept, ${e} given an exception, ${o} thrown out.<br>Six reasons: ${PAIRS - hearts - own} by the book, ${hearts} from the heart${own ? `, ${own} not on the list` : ''}.</p>
     <table>
       <thead><tr>${COLUMNS.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
       ${ROWS.map((r, y) => `<tbody><tr><th colspan="3" scope="rowgroup">${r.label}</th></tr>
@@ -238,7 +314,7 @@ function upNext({ id, name }, packs) {
 function examination(link, packs) {
   const withPack = r => ({ ...r, pack: packs.find(p => p.id === r.id) }), seen = new Set([link.id]);
   const here = withPack(link), others = hearings(link.name).reverse().filter(r => !seen.has(r.id) && seen.add(r.id)).map(withPack).filter(d => d.pack); // the last hearing of each, newest first
-  if (!others.length) return '<h2>Cross-examination</h2><p>This is the only docket on your record. Hear another, and counsel will check whether you still believe the same things.</p>';
+  if (!others.length) return '<h2>Cross-examination</h2><p>This is the only docket on your record. Hear another, and we’ll check whether you still believe the same things.</p>';
 
   const found = crossExamine(here, others).sort((x, y) => x.same - y.same), n = found.length, matched = found.filter(f => f.same).length;
   const verdict = !n ? 'None of the same questions came up, so there’s nothing to argue about yet.'
@@ -249,13 +325,13 @@ function examination(link, packs) {
   const sum = total(all), rulings = sum.f + sum.e + sum.o;
   const row = (label, { name }) => `<div><dt>${label}</dt><dd>${esc(name)}${sprite(name)}</dd></div>`;
   return `<h2>Cross-examination</h2>
-    <p>Counsel compared <cite>${esc(here.pack.title)}</cite> with the rest of your record. ${verdict}</p>
+    <p>This compares <cite>${esc(here.pack.title)}</cite> with the rest of your record. ${verdict}</p>
     ${n ? `<ul>${found.map(({ asks, same, quotes: [now, before] }) => `<li><h3>${esc(asks)}</h3>
       ${[before, now].map(q => `<p class="from">${esc(packs.find(p => p.id === q.id).title)}: ${q.says}</p><p class="held">“${esc(q.text)}”</p>`).join('')}
       <p class="stamp ${same ? '' : 'o'}">${same ? 'Consistent' : 'Contradiction'}</p></li>`).join('')}</ul>` : ''}
     <h3>Your record</h3>
     <dl>${all.map(d => row(esc(d.pack.title), constitution(d.pack, d.letters, d.moves).judge)).join('')}${row(all.length === 2 ? 'Both together' : `All ${all.length} together`, together(all))}</dl>
-    <p class="from">${all.length === 2 ? 'Both' : `All ${all.length}`} together counts every ruling, so it may not be the judge you got most often. Of ${rulings} rules, you followed ${sum.f}, amended ${sum.e} and overturned ${sum.o}. Of ${rulings} reasons, ${rulings - sum.hearts} went by the book and ${sum.hearts} came from the heart.</p>
+    <p class="from">${all.length === 2 ? 'Both' : `All ${all.length}`} together counts every ruling, so it may not be the judge you got most often. Of ${rulings} rules, you kept ${sum.f}, made exceptions to ${sum.e} and threw out ${sum.o}. Of ${rulings} reasons, ${rulings - sum.hearts - sum.own} went by the book${sum.own ? `, ${sum.hearts} came from the heart and ${sum.own} ${sum.own === 1 ? 'wasn’t' : 'weren’t'} on the list` : ` and ${sum.hearts} came from the heart`}.</p>
     <p class="from">Your record stays in this browser.</p>
     <button class="plain" id="clear">Clear my record</button>`;
 }
@@ -294,23 +370,24 @@ function versus(from, mine, theirs) {
 // What a friend sees when they open a shared link. They may never have heard of the game, so it says who, then what, then shows one case from start to finish.
 function sharedResult(from, link) {
   const { judge, tally } = constitution(from, link.letters, link.moves), name = cleanName(link.name), who = name ? `Judge ${name}` : 'This judge', they = name ? who : 'this judge';
-  const DID = { f: `Then a second case put that rule to the test, and ${they} stuck to it.`, e: `Then a second case put that rule to the test, and ${they} added the last part.`, o: `Then a second case put that rule to the test, and ${they} threw it out.` };
-  const BRIEFLY = { f: 'Tested later, and kept.', e: 'Tested later, and the last part was added.', o: 'Tested later, and thrown out.' };
+  const DID = { f: `Then a second case put that rule to the test, and ${they} stuck to it.`, e: `Then a second case put that rule to the test, and ${they} added the last part.`, x: `Then a second case put that rule to the test, and ${they} made an exception of their own.`, o: `Then a second case put that rule to the test, and ${they} threw it out.` };
+  const BRIEFLY = { f: 'Tested later, and kept.', e: 'Tested later, and the last part was added.', x: 'Tested later, and given an exception of their own.', o: 'Tested later, and thrown out.' };
   const ruling = (i, did) => {
-    const { name: called, ruled, held } = quote(from.pairs[i], link.letters[i]), move = link.moves[i], { clause } = decide(from.pairs[i], link.letters[i], move), rule = esc(clause ? held.slice(0, -1) : held);
+    const letter = link.letters[i], move = link.moves[i], { name: called, ruled, held } = quote(from.pairs[i], letter);
+    const clause = move === 'e' && decide(from.pairs[i], letter, move).clause, rule = esc(clause ? held.slice(0, -1) : held); // the link doesn't have anything they wrote themselves
     return `<h3>${esc(called)}</h3><p>${esc(from.pairs[i].first.text)}</p>
-      <p class="sided">${esc(who)} ruled: <b>${esc(ruled)}.</b> The reason:</p>
-      <p class="held">“${move === 'o' ? `<del>${rule}</del>` : rule}${clause ? `<ins>, ${esc(clause)}.</ins>` : ''}”</p><p class="from">${esc(did[move])}</p>`;
+      <p class="sided">${esc(who)} ruled: <b>${esc(ruled)}.</b> ${isOwn(letter) ? 'The reason was their own.' : 'The reason:'}</p>
+      ${isOwn(letter) ? '' : `<p class="held">“${move === 'o' ? `<del>${rule}</del>` : rule}${clause ? `<ins>, ${esc(clause)}.</ins>` : ''}”</p>`}<p class="from">${esc(did[move])}</p>`;
   };
-  const shown = ['e', 'f'].map(m => link.moves.indexOf(m)).find(i => i >= 0) ?? 0; // an amended rule shows the most
+  const shown = ['e', 'f', 'o'].map(m => [...link.moves].findIndex((move, i) => move === m && !isOwn(link.letters[i]))).find(i => i >= 0) ?? 0; // a rule with an exception shows the most
   const heard = latest(myName()).get(link.id); // they've been through this docket too, so there's nothing to give away
   $('constitution').innerHTML = `${plate(judge, `${who} is`, 'h1')}
     ${heard ? versus(from, heard, link) : ''}
     <form class="paper notice" id="challenge">
       ${heard ? '<p>You’ve heard this docket. Would you rule the same way twice?</p>'
-        : `<p><b>In the Matter of Knees</b> is a game about petty disputes. You take a side in six of them and say why. Then six more come along, and you find out if you meant it.</p>
+        : `<p><b>In the Matter of Knees</b> is a game about petty disputes. You’re the judge.</p>${$('example').outerHTML.replace(' id="example"', '')}
       <p>How would you rule?</p>`}
-      <button class="go">Take the bench</button></form>
+      <button class="go">Start judging</button></form>
     <section class="paper about"><h2>What that means</h2><div class="meaning">${meaning(judge.name)}</div>
       <p><a href="archetypes.html">Meet all fifteen judges</a></p></section>
     <section class="paper sample"><h2>How ${esc(they)} got there</h2>
@@ -319,7 +396,7 @@ function sharedResult(from, link) {
         ${[...Array(PAIRS).keys()].filter(i => i !== shown).map(i => ruling(i, BRIEFLY)).join('')}</details></section>
     ${map(judge, tally, name ? `Where Judge ${name} landed` : 'Where this judge landed')}
     <div class="after">
-      <div class="buttons"><button class="go" form="challenge">Take the bench</button></div>
+      <div class="buttons"><button class="go" form="challenge">Start judging</button></div>
       <p><a href="./">Back to the lobby</a></p>
     </div>`;
   const field = $('start').querySelector('.field').cloneNode(true);
@@ -329,22 +406,23 @@ function sharedResult(from, link) {
 }
 
 async function ownResult(from, link, rival) {
-  const { articles, struck, judge, tally } = constitution(from, link.letters, link.moves), name = cleanName(link.name);
+  const { articles, struck, judge, tally } = constitution(from, link.letters, link.moves, link.words), name = cleanName(link.name);
   const title = name ? `The constitution of Judge ${name}` : 'Your constitution';
-  const source = a => `<p class="from">${esc(a.first)}. ${a.struck ? 'Overturned' : a.clause ? 'Amended' : 'Followed'} in ${esc(a.later)}.</p>`;
+  const source = a => `<p class="from">${esc(a.first)}. ${a.struck ? 'Thrown out' : a.clause ? 'Given an exception' : 'Kept'} in ${esc(a.later)}.</p>`;
   const packs = await allPacks();
   file(link);
   const met = (await been(link.name)).size, following = upNext(link, packs), heard = latest(link.name).size;
-  const onward = packs.length < 2 ? 'Take the bench again' : heard < packs.length ? `Next docket: ${esc(following.title)}` : `Hear ${esc(following.title)} again`;
+  const onward = packs.length < 2 ? 'Play again' : heard < packs.length ? `Next docket: ${esc(following.title)}` : `Hear ${esc(following.title)} again`;
   const friend = rival?.id === link.id && rival;
 
   $('constitution').innerHTML = `
     <article class="paper constitution">
       <h1 tabindex="-1">${esc(title)}</h1>
+      ${articles.length ? '<p class="lead">These are the rules you still believed at five o’clock.</p>' : ''}
       ${articles.length
         ? `<ol>${articles.map((a, n) => `<li><p class="article">Article ${n + 1}</p><p class="held">${esc(a.text)}</p>${source(a)}</li>`).join('')}</ol>`
         : '<p class="none">No rule survived the afternoon.</p>'}
-      ${struck.length ? `<h2>Struck out</h2><ol class="gone">${struck.map(a => `<li><p class="held"><del>${esc(a.text)}</del></p>${source(a)}</li>`).join('')}</ol>` : ''}
+      ${struck.length ? `<h2>Thrown out</h2><ol class="gone">${struck.map(a => `<li><p class="held"><del>${esc(a.text)}</del></p>${source(a)}</li>`).join('')}</ol>` : ''}
     </article>
     ${plate(judge, name ? `Judge ${name} is` : 'You are')}
     <div class="sharing"><div class="buttons">${navigator.share ? '<button class="go" id="share">Share</button>' : ''}<button class="${navigator.share ? 'plain' : 'go'}" id="copy">Copy link</button></div>

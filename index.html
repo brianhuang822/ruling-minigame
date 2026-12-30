@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>In the Matter of Knees</title>
-<meta name="description" content="A short game about petty disputes. Pick a side, say why, then find out if you meant it.">
+<meta name="description" content="A game about petty disputes. You’re the judge. You say “finders keepers.” Then somebody finds your dog.">
 <meta property="og:title" content="In the Matter of Knees">
-<meta property="og:description" content="A short game about petty disputes. Pick a side, say why, then find out if you meant it.">
+<meta property="og:description" content="A game about petty disputes. You’re the judge. You say “finders keepers.” Then somebody finds your dog.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brianhuang822.github.io/ruling-minigame/">
 <meta property="og:image" content="https://brianhuang822.github.io/ruling-minigame/og.png">
@@ -33,16 +33,22 @@
     </dl>
   </div>
   <div class="paper notice">
-    <p>Six tiny disputes need a ruling. Pick a side, then pick your reason.</p>
-    <p>The reason becomes a rule with your name on it.</p>
+    <p class="pitch">This is a game about petty disputes. You’re the judge.</p>
+    <div class="intro" id="intro">
+      <div class="example" id="example">
+        <p><b>In the morning,</b> Pete finds five dollars on the sidewalk. You say he can keep it. Your reason: “Finders keepers.”</p>
+        <p><b>In the afternoon,</b> Pete finds your dog.</p>
+      </div>
+      <p>Stick to your rule, make an exception, or throw it out. At the end, you find out what kind of judge you are.</p>
+    </div>
     <p class="problem" id="problem" role="status"></p>
     <form id="start">
       <label class="field"><span>Your name <small>Optional. It shows in links you share.</small></span>
         <input name="judge" maxlength="24" autocomplete="nickname" autocapitalize="words" spellcheck="false"></label>
-      <label class="field"><span>Docket</span>
+      <label class="field"><span>Docket <small>A set of twelve cases.</small></span>
         <select id="docket" aria-describedby="about"><option value="a">Small Claims</option></select></label>
       <p class="about-docket" id="about">Planes, cake and kittens</p>
-      <button class="go" disabled>Take the bench</button>
+      <button class="go" disabled>Start judging</button>
     </form>
     <p class="mine-link" id="mine" hidden><a href="rulings.html">Your rulings</a> <span id="count"></span></p>
   </div>

@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Nap",
-        "text": "Ingrid has lunch at noon. Every day at one, her calendar says she is meeting with P. Illow. She is asleep in her car for twenty minutes, and stays twenty minutes late to make up for it. Amir, at the next desk, answers her phone. He hasn’t had a hot lunch since May.",
+        "text": "Ingrid has lunch at noon. Every day at one, her calendar says she is meeting with P. Illow. She’s asleep in her car. She stays late to make up the time. Amir, at the next desk, has to answer her phone, and hasn’t had a hot lunch since May.",
         "A": "The naps stop",
         "B": "The naps continue"
       },
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Office Dog",
-        "text": "Hana’s dog, Muffin, cries when he’s alone, so she brings him to work. Everybody adores Muffin, even Karl. But Karl sits at the next desk, he has been sneezing since Muffin arrived, and there are no spare desks.",
+        "text": "Hana’s dog, Muffin, cries when he’s alone, so she brings him to work. Everybody adores Muffin, even Karl. But Karl sits at the next desk, and has been sneezing since Muffin arrived. There are no spare desks.",
         "A": "Muffin stays",
         "B": "Muffin works from home"
       },

@@ -21,7 +21,7 @@ const CLAUSES = [
 ];
 // Rules the shared clause would read wrongly after, and the exception each one carries instead.
 const OWN = {
-  '2d': 'or the eight before it', '5d': 'and you have to mention the trophy', '6d': 'except when the borrower was the one driving',
+  '2d': 'or the eight before it', '4a': 'or when it’s for a surprise', '5d': 'and you have to mention the trophy', '6d': 'except when the borrower was the one driving',
 };
 const flip = { A: 'B', B: 'A' };
 
@@ -243,7 +243,7 @@ test('several dockets together land on the map by the same shares as one', () =>
   const books = [...'acbd'].map(id => { const p = read(id), at = (after, lean) => i => p.pairs[i].rules.findIndex(r => r.after === after && r.lean === lean); return { pack: p, letters: [0, 1, 2, 3, 4, 5].map(i => 'abcd'[at('A', i < 1 ? 'heart' : 'book')(i)]).join(''), moves: 'fffffe' }; });
   const hearts = [...'ef'].map(id => { const p = read(id); return { pack: p, letters: p.pairs.map(q => 'abcd'[q.rules.findIndex(r => r.lean === 'heart')]).join(''), moves: 'fffffe' }; });
   assert.deepEqual(books.map(b => c.together([b]).name), Array(4).fill('The Bookkeeper'));
-  assert.deepEqual(c.total([...books, ...hearts]), { f: 30, e: 6, o: 0, hearts: 16 });
+  assert.deepEqual(c.total([...books, ...hearts]), { f: 30, e: 6, o: 0, hearts: 16, own: 0 });
   assert.equal(c.together([...books, ...hearts]).name, 'The Institutionalist');
   assert.deepEqual([[12, 0, 0], [11, 1, 0], [8, 4, 0], [7, 5, 0], [4, 8, 0], [3, 3, 6]].map(x => c.rowFor(...x)),
     ['textualist', 'institutionalist', 'institutionalist', 'reasonable', 'architect', 'weathervane']);
@@ -263,6 +263,32 @@ test('two judges on one docket are compared case by case', () => {
   ]);
   assert.deepEqual([agreed, reasons], [9, 4]);
   assert.equal(c.compare(pack, theirs, mine).agreed, 9);
+});
+
+test('a reason or an exception the player wrote works like any other, and never gets into the link', () => {
+  // Pair 1 ruled B and their own rule now says A; pair 2 a rule from the pack with their own exception; pair 3 both.
+  const letters = 'gahbbb', moves = 'fxxfff', words = { 0: { rule: c.asRule(' “sleep is sacred” ') }, 1: { exception: c.asException('Except when it’s cake!') }, 2: { rule: c.asRule('Buy the cat?'), exception: c.asException('when it’s named Gravy') } };
+  const [one, two, three] = pack.pairs;
+  assert.deepEqual([c.ownLetter('A', 'A'), c.ownLetter('A', 'B'), c.ownLetter('B', 'A'), c.ownLetter('B', 'B')], [...'efgh']);
+  assert.deepEqual(c.quote(one, 'g', words[0]), { name: one.first.name, ruled: one.first.B, held: 'Sleep is sacred.', because: '', must: one.later.A });
+  assert.equal(c.quote(one, 'B', words[0]).ruled, one.first.B); // before the afternoon has asked where it points
+  assert.equal(c.decide(one, 'g', 'e', words[0]).text, 'Sleep is sacred, except when someone is trying to sleep.'); // the exception on offer still fits: it goes with the other ruling
+  assert.deepEqual(c.decide(two, 'a', 'x', words[1]), { ruling: 'B', clause: 'except when it’s cake', struck: false, text: `${two.rules[0].text.slice(0, -1)}, except when it’s cake.` });
+  const { articles, tally, judge } = c.constitution(pack, letters, moves, words);
+  assert.equal(articles[2].text, 'Buy the cat, except when it’s named Gravy.');
+  assert.equal(c.decide(three, 'h', 'x', words[2]).ruling, 'A');
+  // Their own exceptions count as exceptions. Their own reasons lean neither way, so the column goes by the other four: two book, two heart.
+  assert.deepEqual(tally, { f: 4, e: 2, o: 0, hearts: 2, own: 2 });
+  assert.deepEqual([judge.row, judge.column], [1, 1]);
+  assert.equal(c.archetype(6, 0, 0, 0, 6).column, 1);
+  assert.deepEqual([0, 1, 2, 3].map(h => c.archetype(6, 0, 0, h, 3).column), [0, 0, 2, 2]);
+  const hash = c.toLink({ id: 'a', letters, moves, name: '', words });
+  assert.equal(hash, '#v1.a.gahbbb.fxxfff');
+  assert.deepEqual(c.fromLink(hash), { id: 'a', letters, moves, name: '' });
+  assert.ok(c.constitution(pack, letters, moves).articles.every(a => !/undefined/.test(a.text))); // a friend's browser has only the link
+  assert.equal(c.compare(pack, { letters, moves }, { letters, moves }).reasons, 4); // two reasons nobody has seen aren't the same reason
+  assert.deepEqual([c.asRule('  '), c.asRule('“”'), c.asException('except'), c.asException('...')], ['', '', '', '']);
+  assert.deepEqual([c.asRule('no way!'), c.asRule('x'.repeat(200)).length, c.asException('Except, if it rains.')], ['No way!', c.WORDS_LENGTH + 1, 'except if it rains']);
 });
 
 test('real law belongs to a real case and shows the ruling this judge gave', () => {
@@ -292,9 +318,9 @@ test('shared links survive a round trip, and damaged ones are refused', () => {
   ]);
   assert.deepEqual(struck.map(a => a.text), ['Speak up if silence will embarrass them later.']);
   // Rules 1a, 2c, 5c and 6a go by the book, 3b and 4d by the heart, so this lands in the first column.
-  assert.deepEqual(tally, { f: 3, e: 2, o: 1, hearts: 2 });
+  assert.deepEqual(tally, { f: 3, e: 2, o: 1, hearts: 2, own: 0 });
   assert.equal(judge.name, 'The Referee');
-  for (const bad of ['', '#', '#v2.a.acbdca.ffeofe', '#v1.a.acbdc.ffeofe', '#v1.a.acbdce.ffeofe', '#v1.a.acbdca.ffeofx', '#v1.../x.acbdca.ffeofe', '#v1.a.acbdca.ffeofe.Brian.x']) assert.equal(c.fromLink(bad), null, bad);
+  for (const bad of ['', '#', '#v2.a.acbdca.ffeofe', '#v1.a.acbdc.ffeofe', '#v1.a.acbdci.ffeofe', '#v1.a.acbdca.ffeofz', '#v1.../x.acbdca.ffeofe', '#v1.a.acbdca.ffeofe.Brian.x']) assert.equal(c.fromLink(bad), null, bad);
 });
 
 test('a name is optional, survives the link, and can’t break it', () => {

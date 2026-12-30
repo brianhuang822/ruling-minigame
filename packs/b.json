@@ -13,7 +13,7 @@
       },
       "later": {
         "name": "The Pool Towels",
-        "text": "At 7 am, Hank puts towels on two chairs at the condo pool, then goes back up for his grandparents, who are both 91. They get down at 10. By then every other chair is taken, and Rosa, just off a night shift, has moved a towel and fallen asleep.",
+        "text": "At 7 am, Hank saves two chairs at the condo pool with towels. They’re for his grandparents, who are both 91. By the time he gets them downstairs, it’s 10. Every other chair is taken, and Rosa, just off a night shift, has moved a towel and fallen asleep.",
         "A": "Hank keeps the chairs",
         "B": "Rosa may stay"
       },
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Hoodie",
-        "text": "Kai, from across the hall, left his favourite hoodie at Bea’s two years ago, and has looked for it ever since. Bea never knew whose it was. She got engaged in it. Now he has seen the photos, and wants it back.",
+        "text": "Two years ago, Kai, from across the hall, left his favourite hoodie at Bea’s. He has looked for it ever since. Bea never knew whose it was. She got engaged in it. Now he has seen the photos, and wants it back.",
         "A": "Bea gives it back",
         "B": "It’s Bea’s hoodie now"
       },
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Four O’Clock Cookie",
-        "text": "Every day at four, Grandma, two doors down, gives the kids a cookie, just as she did with their dad. The rule at home is no sugar before dinner, and the parents have asked her twice to stop. Nobody has finished their broccoli since March.",
+        "text": "Every day at four, Grandma, two doors down, gives the kids a cookie. She did the same with their dad. The rule at home is no sugar before dinner, and the parents have asked her twice to stop. Nobody has finished their broccoli since March.",
         "A": "No more cookies",
         "B": "The cookies continue"
       },
@@ -132,7 +132,7 @@
       "id": "6",
       "first": {
         "name": "The Fern",
-        "text": "Vic, next door, waters Noor’s plants for two weeks as a favour, and gives them all the same amount. The fern dies. It was the only one she mentioned by name.",
+        "text": "Vic, next door, waters Noor’s plants for two weeks as a favour, and they all get the same amount. The fern dies. It was the only one she mentioned by name.",
         "A": "Vic buys a new fern",
         "B": "Vic owes nothing"
       },
@@ -146,7 +146,7 @@
         { "after": "A", "text": "You break it, you buy it.", "pointsTo": "A", "lean": "book", "belief": "fault", "says": "yes" },
         { "after": "A", "text": "If you say yes, do it right.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "yes" },
         { "after": "B", "text": "Favours don’t come with a warranty.", "pointsTo": "B", "lean": "heart", "belief": "fault", "says": "no" },
-        { "after": "B", "text": "If you got paid, you pay, and if you didn’t, you don’t.", "pointsTo": "A", "lean": "book", "because": "Dev was paid in pizza.", "exception": "and pizza doesn’t count" }
+        { "after": "B", "text": "You only have to pay if you were getting paid.", "pointsTo": "A", "lean": "book", "because": "Dev was paid in pizza.", "exception": "and pizza doesn’t count" }
       ],
       "exceptions": {
         "A": "except when there’s pizza",

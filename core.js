@@ -2,11 +2,20 @@
 
 export const PAIRS = 6;
 export const LETTERS = 'abcd';
+export const OWN = 'efgh'; // a reason the player wrote: ruled A and it now says A, A then B, B then A, B then B
 export const LEANS = ['book', 'heart']; // what a rule cares about: rules, deals and ownership, or how people feel
 export const GAP = 3; // the fewest cases heard between a first case and its later one
 
 const other = ruling => (ruling === 'A' ? 'B' : 'A');
-const ruleOf = (pair, letter) => pair.rules[LETTERS.indexOf(letter)];
+// The rule behind a letter. For a reason the player wrote, said is their wording, which stays in their own browser: a link only knows there was one.
+// A plain “A” or “B” is one of those that hasn't met its afternoon case yet, so nobody has said where it points.
+function ruleOf(pair, letter, said) {
+  if (LETTERS.includes(letter)) return pair.rules[LETTERS.indexOf(letter)];
+  const k = OWN.indexOf(letter);
+  return { after: k < 0 ? letter : 'AABB'[k], pointsTo: 'ABAB'[k], text: said || 'My own reason.' };
+}
+export const ownLetter = (after, pointsTo) => OWN['AB'.indexOf(after) * 2 + 'AB'.indexOf(pointsTo)];
+export const isOwn = letter => !LETTERS.includes(letter);
 
 /* ── packs ── */
 
@@ -100,20 +109,21 @@ export function reasons(pair, ruling, swap) {
   return swap ? two.reverse() : two;
 }
 
-// What counsel reads out: the earlier case, the rule as given, and where it points now. When a rule only
+// What gets quoted back in the afternoon: the earlier case, the rule as given, and where it points now. When a rule only
 // gets there because this case falls outside it, because says so: “He hasn’t found out.”
-export function quote(pair, letter) {
-  const rule = ruleOf(pair, letter);
+export function quote(pair, letter, own) {
+  const rule = ruleOf(pair, letter, own?.rule);
   return { name: pair.first.name, ruled: pair.first[rule.after], held: rule.text, because: rule.because ?? '', must: pair.later[rule.pointsTo] };
 }
 
-// move: f follows the rule, e makes an exception, o overturns it.
+// move: f keeps the rule, e makes the exception on offer, x makes one the player wrote, o throws the rule out.
+// own is what the player wrote for this pair, if anything: { rule, exception }.
 // A rule can carry its own exception, for when the shared one would read backwards after it:
 // “You only have to answer if they ask” makes Dale answer, so “except when nobody can prove it” would make him answer more.
-export function decide(pair, letter, move) {
-  const { text, pointsTo, exception } = ruleOf(pair, letter);
+export function decide(pair, letter, move, own) {
+  const { text, pointsTo, exception } = ruleOf(pair, letter, own?.rule);
   const ruling = move === 'f' ? pointsTo : other(pointsTo);
-  const clause = move === 'e' ? exception ?? pair.exceptions[ruling] : '';
+  const clause = move === 'e' ? exception ?? pair.exceptions[ruling] : move === 'x' ? own?.exception || 'with one exception' : '';
   return { ruling, clause, struck: move === 'o', text: clause ? `${text.slice(0, -1)}, ${clause}.` : text };
 }
 
@@ -161,19 +171,20 @@ export function rowFor(f, e, o) {
   return 'reasonable';
 }
 // hearts: how many of the chosen rules lean to the heart. In one docket, up to two is by the book and four or more is from the heart.
-export function archetype(f, e, o, hearts) {
-  const id = rowFor(f, e, o), row = ROWS.findIndex(r => r.id === id), all = f + e + o;
-  const column = hearts * 3 <= all ? 0 : hearts * 3 < all * 2 ? 1 : 2;
+// own: how many reasons the player wrote. Nobody can say which way those lean, so the column goes by the rest.
+export function archetype(f, e, o, hearts, own = 0) {
+  const id = rowFor(f, e, o), row = ROWS.findIndex(r => r.id === id), all = f + e + o - own;
+  const column = !all ? 1 : hearts * 3 <= all ? 0 : hearts * 3 < all * 2 ? 1 : 2;
   const [name, line] = ROWS[row].types[column];
   return { name, line, row, column };
 }
 
-// letters and moves are strings in pair order, as in a shared link.
-export function constitution(pack, letters, moves) {
-  const all = pack.pairs.map((pair, i) => ({ ...decide(pair, letters[i], moves[i]), first: pair.first.name, later: pair.later.name }));
-  const [f, e, o] = [...'feo'].map(move => [...moves].filter(m => m === move).length);
-  const hearts = pack.pairs.filter((pair, i) => ruleOf(pair, letters[i]).lean === 'heart').length;
-  return { articles: all.filter(a => !a.struck), struck: all.filter(a => a.struck), judge: archetype(f, e, o, hearts), tally: { f, e, o, hearts } };
+// letters and moves are strings in pair order, as in a shared link. words is what the player wrote, by pair: { 2: { rule }, 5: { exception } }.
+export function constitution(pack, letters, moves, words) {
+  const all = pack.pairs.map((pair, i) => ({ ...decide(pair, letters[i], moves[i], words?.[i]), first: pair.first.name, later: pair.later.name }));
+  const [f, e, o] = ['f', 'ex', 'o'].map(kind => [...moves].filter(m => kind.includes(m)).length);
+  const hearts = pack.pairs.filter((pair, i) => ruleOf(pair, letters[i]).lean === 'heart').length, own = [...letters].filter(isOwn).length;
+  return { articles: all.filter(a => !a.struck), struck: all.filter(a => a.struck), judge: archetype(f, e, o, hearts, own), tally: { f, e, o, hearts, own } };
 }
 
 /* ── cross-examination ── */
@@ -197,9 +208,9 @@ export const BELIEFS = {
   copy: 'Once it’s out there, can anyone use it?',
 };
 
-// A docket on the record is { pack, letters, moves }. Its beliefs are the rules that survived the afternoon.
-const beliefs = ({ pack, letters, moves }) => pack.pairs.flatMap((pair, i) => {
-  const { belief, says } = ruleOf(pair, letters[i]), { struck, text } = decide(pair, letters[i], moves[i]);
+// A docket on the record is { pack, letters, moves, words }. Its beliefs are the rules that survived the afternoon.
+const beliefs = ({ pack, letters, moves, words }) => pack.pairs.flatMap((pair, i) => {
+  const { belief, says } = ruleOf(pair, letters[i]), { struck, text } = decide(pair, letters[i], moves[i], words?.[i]);
   return belief && !struck ? [{ belief, says, text, id: pack.id }] : [];
 });
 
@@ -217,7 +228,7 @@ export function crossExamine(current, others) {
 
 // Every ruling on the record, counted up.
 export function total(dockets) {
-  const sum = { f: 0, e: 0, o: 0, hearts: 0 };
+  const sum = { f: 0, e: 0, o: 0, hearts: 0, own: 0 };
   for (const { pack, letters, moves } of dockets) {
     const { tally } = constitution(pack, letters, moves);
     for (const key in sum) sum[key] += tally[key];
@@ -228,8 +239,8 @@ export function total(dockets) {
 // One archetype for the lot. It goes by the rulings, not by a vote of the dockets, so it needn't be the one the judge got most often:
 // four dockets can each be by the book with two reasons from the heart, and those reasons still count here.
 export function together(dockets) {
-  const { f, e, o, hearts } = total(dockets);
-  return archetype(f, e, o, hearts);
+  const { f, e, o, hearts, own } = total(dockets);
+  return archetype(f, e, o, hearts, own);
 }
 
 /* ── two judges, one docket ── */
@@ -243,7 +254,7 @@ export function compare(pack, mine, theirs) {
     const [mine, theirs] = rulings[i].map(r => r[part]);
     return { name: pair[part === 'morning' ? 'first' : 'later'].name, mine, theirs, same: mine === theirs };
   }));
-  return { cases, agreed: cases.filter(x => x.same).length, reasons: [...mine.letters].filter((l, i) => l === theirs.letters[i]).length };
+  return { cases, agreed: cases.filter(x => x.same).length, reasons: [...mine.letters].filter((l, i) => l === theirs.letters[i] && !isOwn(l)).length };
 }
 
 /* ── real law ── */
@@ -257,13 +268,27 @@ export function precedents(pack, letters, moves) {
   });
 }
 
+/* ── the player's own words ── */
+
+export const WORDS_LENGTH = 90;
+// Drops invisible characters, apart from the two joiners that some scripts and emoji need, and the quotation marks people put around things.
+const plain = text => String(text ?? '').replace(/(?![\u200C\u200D])\p{C}/gu, '').replace(/\s+/g, ' ').trim();
+const phrase = text => [...plain(text).replace(/^[“"]|[”"]$/g, '')].slice(0, WORDS_LENGTH).join('').trim();
+// Shaped like the reasons in the packs, a sentence with a full stop, so an exception can be added to it.
+export function asRule(text) {
+  const s = phrase(text);
+  return s && (/[.!?…]$/.test(s) ? s : `${s}.`).replace(/^\p{Ll}/u, c => c.toUpperCase());
+}
+export function asException(text) {
+  const s = phrase(text).replace(/^except\b[\s,]*/i, '').replace(/[.!?…]+$/, '');
+  return s && `except ${s}`;
+}
+
 /* ── names and links ── */
 
 export const NAME_LENGTH = 24;
 export function cleanName(name) {
-  // Drops invisible characters, apart from the two joiners that some scripts and emoji need.
-  const plain = String(name ?? '').replace(/(?![\u200C\u200D])\p{C}/gu, '').replace(/\s+/g, ' ').trim().replace(/^(judge|hon\.?) +/i, '');
-  return [...plain].slice(0, NAME_LENGTH).join('').trim();
+  return [...plain(name).replace(/^(judge|hon\.?) +/i, '')].slice(0, NAME_LENGTH).join('').trim();
 }
 
 // The name is an optional last part. Every character a chat app might cut off the end of a link is escaped.
@@ -272,7 +297,7 @@ export function toLink({ id, letters, moves, name }) {
   return `#v1.${id}.${letters}.${moves}${safe && `.${safe}`}`;
 }
 export function fromLink(hash) {
-  const m = /^#v1\.([a-z])\.([a-d]{6})\.([feo]{6})(?:\.([^.]*))?$/.exec(hash);
+  const m = /^#v1\.([a-z])\.([a-h]{6})\.([fexo]{6})(?:\.([^.]*))?$/.exec(hash);
   if (!m) return null;
   let name = '';
   try { name = cleanName(decodeURIComponent(m[4] ?? '')); } catch { /* a cut-off name: show the result without it */ }

@@ -43,7 +43,7 @@
         "B": "Meera does the dishes"
       },
       "rules": [
-        { "after": "A", "text": "Squatters have rights.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes" },
+        { "after": "A", "text": "If you’re already sitting there, you get to stay.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Never move someone who’s comfortable.", "pointsTo": "A", "lean": "heart", "belief": "comfort", "says": "yes" },
         { "after": "B", "text": "Work comes first.", "pointsTo": "B", "lean": "book", "belief": "comfort", "says": "no" },
         { "after": "B", "text": "Don’t make everyone else work around you.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "yes" }

@@ -93,7 +93,7 @@
         "B": "She should have told him"
       },
       "rules": [
-        { "after": "A", "text": "Be kind when it can’t be fixed and honest when it can.", "pointsTo": "B", "lean": "heart", "because": "Eli could still have changed his pants." },
+        { "after": "A", "text": "A white lie is fine, but only when it’s too late to fix.", "pointsTo": "B", "lean": "heart", "because": "Eli could still have changed his pants.", "exception": "or when it’s for a surprise" },
         { "after": "A", "text": "You’re allowed to fib about hair, and nothing else.", "pointsTo": "B", "lean": "book", "because": "This was about a party." },
         { "after": "B", "text": "A direct question gets an honest answer.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Speak up if silence will embarrass them later.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }

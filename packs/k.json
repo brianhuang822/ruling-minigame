@@ -1,0 +1,166 @@
+{
+  "id": "k",
+  "title": "New Moon, Old Grudges",
+  "about": "Lunar New Year, Diwali and Eid",
+  "pairs": [
+    {
+      "id": "1",
+      "first": {
+        "name": "The Red Envelope",
+        "text": "In this family, at Lunar New Year, whoever’s married gives a red envelope of money to whoever isn’t. Derek is 36, single, and owns a boat. His cousin Amy is 24. She got married in June, so this year she owes him one.",
+        "A": "Derek gets an envelope",
+        "B": "Derek gets nothing"
+      },
+      "later": {
+        "name": "Six Cousins",
+        "text": "At Eid, kids get money from their relatives. Hamza gives $20 to each of his sister’s six, and she gives $20 to his only daughter. He has never said a word. Money is tight at her house, and a seventh is on the way.",
+        "A": "They’re even",
+        "B": "His daughter gets more"
+      },
+      "rules": [
+        { "after": "A", "text": "Follow the tradition, even when it costs you.", "pointsTo": "A", "lean": "book", "because": "It’s always been twenty each." },
+        { "after": "A", "text": "With family, don’t do the math.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
+        { "after": "B", "text": "You should get back about what you put in.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "no", "because": "Hamza puts in $120 and gets back $20." },
+        { "after": "B", "text": "It’s for kids, and every kid gets the same.", "pointsTo": "A", "lean": "heart", "because": "Every kid gets twenty." }
+      ],
+      "exceptions": {
+        "A": "except when money is tight",
+        "B": "except when it’s six against one"
+      }
+    },
+    {
+      "id": "2",
+      "first": {
+        "name": "Safekeeping",
+        "text": "Every Lunar New Year, Emily’s mom took her red envelopes, “to keep them safe.” Emily is eighteen now, and she kept a list. It comes to $4,300. Her mom says it went to braces.",
+        "A": "Her mom pays it back",
+        "B": "The braces count"
+      },
+      "later": {
+        "name": "Grandma’s Cards",
+        "text": "On Diwali night, the whole family plays cards for money. Rohan, nine, begged to play, and was told that if he lost, he lost. He bet all $60 of his Diwali money on a pair of fours. Grandma hasn’t lost since 1987. She says it’ll teach him.",
+        "A": "Grandma keeps the $60",
+        "B": "Rohan gets his $60 back"
+      },
+      "rules": [
+        { "after": "A", "text": "Grown-ups don’t get to keep a kid’s money.", "pointsTo": "B", "lean": "book" },
+        { "after": "A", "text": "If you tell a kid something, stick to it.", "pointsTo": "A", "lean": "heart", "belief": "word", "says": "yes", "because": "They told Rohan that if he lost, he lost." },
+        { "after": "B", "text": "In a family, it’s all one pot.", "pointsTo": "A", "lean": "book", "because": "The $60 is still in the family." },
+        { "after": "B", "text": "It’s fine if it’s for the kid’s own good.", "pointsTo": "A", "lean": "heart", "because": "Grandma says it’ll teach him." }
+      ],
+      "exceptions": {
+        "A": "except when the kid bets it",
+        "B": "except when the kid is nine"
+      }
+    },
+    {
+      "id": "3",
+      "first": {
+        "name": "The Samosas",
+        "text": "Eid comes when the new moon does. Yusuf’s mosque has seen it, so his month of fasting is over. His brother Idris goes to another mosque, which hasn’t. At noon, Yusuf sits down across from Idris with a plate of samosas.",
+        "A": "Yusuf eats at the table",
+        "B": "Yusuf eats on the balcony"
+      },
+      "later": {
+        "name": "The Rice",
+        "text": "Nobody cleans the floors at Grandma Lan’s on the first day of Lunar New Year. The luck would go out with the dust. At ten, the baby empties a big bag of rice across the kitchen. Twenty people are coming at noon. Her son-in-law, Keith, has found the broom.",
+        "A": "The rice stays until tomorrow",
+        "B": "Keith sweeps"
+      },
+      "rules": [
+        { "after": "A", "text": "Nobody has to follow somebody else’s rules.", "pointsTo": "B", "lean": "book", "because": "The broom rule is Grandma Lan’s." },
+        { "after": "A", "text": "Let people enjoy their holiday.", "pointsTo": "A", "lean": "heart", "because": "It’s Grandma Lan’s holiday." },
+        { "after": "B", "text": "Go by whoever has the strictest rules.", "pointsTo": "A", "lean": "book", "because": "That would be Grandma Lan." },
+        { "after": "B", "text": "Don’t make people sit there and suffer.", "pointsTo": "B", "lean": "heart", "belief": "comfort", "says": "yes", "because": "Twenty people are coming." }
+      ],
+      "exceptions": {
+        "A": "except when Grandma is watching",
+        "B": "except when there’s rice everywhere"
+      }
+    },
+    {
+      "id": "4",
+      "first": {
+        "name": "The Ladoos",
+        "text": "Dad promised to stay off sweets. On Diwali night, Kavya finds him behind the garage with a ladoo in each hand. “You saw nothing,” he says. Then Mom asks Kavya if she’s seen him.",
+        "A": "Kavya tells her",
+        "B": "Kavya saw nothing"
+      },
+      "later": {
+        "name": "Wet Henna",
+        "text": "It’s the night before Eid, and Amal’s hands are covered in wet henna. Auntie Rukhsana texts: will she host lunch for forty? “Tell her maybe,” says Amal, who always says she’ll host one year. Her sister types “YES!!” Auntie is so happy she’s crying, and has told all forty.",
+        "A": "Amal hosts forty",
+        "B": "Her sister takes it back"
+      },
+      "rules": [
+        { "after": "A", "text": "Tell it exactly the way it happened.", "pointsTo": "B", "lean": "book", "because": "What Amal said was maybe." },
+        { "after": "A", "text": "Help people do what they said they would.", "pointsTo": "A", "lean": "heart", "because": "Amal always says she’ll host one year." },
+        { "after": "B", "text": "If someone tells you what to say, say that.", "pointsTo": "B", "lean": "book", "because": "Amal said to say maybe." },
+        { "after": "B", "text": "No bad news on a holiday.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "no", "because": "Auntie Rukhsana has told all forty." }
+      ],
+      "exceptions": {
+        "A": "except when forty people already know",
+        "B": "except when it’s lunch for forty"
+      }
+    },
+    {
+      "id": "5",
+      "first": {
+        "name": "The Rangoli",
+        "text": "For Diwali, Asha spends five hours on the front step, making a peacock out of coloured powder. Then her brother orders four pizzas. The driver can’t see over the boxes, and walks through the tail.",
+        "A": "The driver owes her an apology",
+        "B": "The driver did nothing wrong"
+      },
+      "later": {
+        "name": "The Late Moon",
+        "text": "Huda booked Thursday off for Eid. On Wednesday night, nobody sees the new moon, so Eid is Friday. She knew that could happen, and never asked about Friday. Glen has already switched shifts for her once, and he has Leafs tickets for Friday.",
+        "A": "Huda gets Friday off",
+        "B": "Huda works Friday"
+      },
+      "rules": [
+        { "after": "A", "text": "It’s on you to check first.", "pointsTo": "B", "lean": "book", "because": "Huda never asked about Friday." },
+        { "after": "A", "text": "If it matters that much to someone, work around it.", "pointsTo": "A", "lean": "heart", "belief": "say", "says": "yes" },
+        { "after": "B", "text": "If you could see it coming, you can’t complain.", "pointsTo": "B", "lean": "book", "because": "Huda knew the moon could be late." },
+        { "after": "B", "text": "Don’t blame people for what they can’t help.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "no", "because": "Nobody can hurry the moon." }
+      ],
+      "exceptions": {
+        "A": "except when it’s up to the moon",
+        "B": "except when Glen has tickets"
+      }
+    },
+    {
+      "id": "6",
+      "first": {
+        "name": "The Bill",
+        "text": "After Lunar New Year dinner, Uncle Fai and Uncle Wing always fight over who gets to pay. Uncle Fai has lost nine years in a row. This year Uncle Wing says he’s going to the washroom, and pays the whole bill.",
+        "A": "Uncle Wing wins again",
+        "B": "Uncle Fai gets to pay"
+      },
+      "later": {
+        "name": "The Box of Sweets",
+        "text": "For Diwali, Meena gets a box of sweets called soan papdi, and quietly passes it on. A week later it comes back, from her dentist, with the same dent and a very kind card. Nobody in her house likes them. It’s best before Friday.",
+        "A": "The box goes round again",
+        "B": "Meena opens the box"
+      },
+      "rules": [
+        { "after": "A", "text": "It’s only cheating if there’s a rule.", "pointsTo": "A", "lean": "book", "because": "There’s no rule about sweets." },
+        { "after": "A", "text": "If someone wants to treat you, let them.", "pointsTo": "B", "lean": "heart", "because": "The card was very kind.", "exception": "except when it’s the same box" },
+        { "after": "B", "text": "Sneaking doesn’t count.", "pointsTo": "B", "lean": "book", "because": "She’d have to pass it on quietly." },
+        { "after": "B", "text": "Everybody should get a turn at being generous.", "pointsTo": "A", "lean": "heart", "because": "The next person can pass it on too." }
+      ],
+      "exceptions": {
+        "A": "except when nobody likes soan papdi",
+        "B": "except when it’s best before Friday"
+      }
+    }
+  ],
+  "law": [
+    { "case": "The Red Envelope", "name": "Amounts that are not taxed", "where": "Canada Revenue Agency", "text": "You don’t have to report most gifts as income in Canada. Derek can leave the envelope off his tax return.", "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/amounts-that-taxed.html" },
+    { "case": "Safekeeping", "name": "The red envelope case", "where": "Xuzhou, China, 2023", "text": "A father took 16,800 yuan of red envelope money from his two teenagers. The court said the gifts were theirs, and ordered him to pay it back.", "url": "https://www.sixthtone.com/news/1012151" },
+    { "case": "Safekeeping", "name": "The wedding fund", "where": "China, 2026", "text": "A man spent his son’s gift money, 82,750 yuan, on his own wedding. The court ordered him to repay it. It said a parent may spend that money on things the child needs, such as school or medical care.", "url": "https://www.aol.com/articles/boy-10-sues-father-taking-091836845.html" },
+    { "case": "Grandma’s Cards", "name": "Criminal Code, section 204", "where": "Canada", "text": "Running a betting house is a crime, but the law leaves out “a private bet between individuals” who aren’t in the betting business. It doesn’t mention grandmothers.", "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-204.html" },
+    { "case": "Wet Henna", "name": "South West Terminal v. Achter Land & Cattle", "where": "Saskatchewan, 2023", "text": "A buyer texted a farmer a contract. He sent back a thumbs up, and said later that it only meant he’d got the message. The judge said it meant yes. It cost him $82,200.", "url": "https://ablawg.ca/2023/07/17/thumbs-up-bruh-informality-and-the-new-art-of-contract-formation/" },
+    { "case": "The Late Moon", "name": "Policy on creed, section 10", "where": "Ontario Human Rights Commission", "text": "Employers have a duty to give people time off for religious holidays, up to the point of undue hardship. The time off isn’t always paid. The policy doesn’t say what to do about the moon.", "url": "https://www.ohrc.on.ca/en/policy-preventing-discrimination-based-creed/10-specific-cases" },
+    { "case": "The Box of Sweets", "name": "Best before dates", "where": "Canadian Food Inspection Agency", "text": "A best before date is about freshness, not safety, so Meena has longer than Friday.", "url": "https://inspection.canada.ca/en/inspect-and-protect/food-safety/best-dates" }
+  ]
+}
