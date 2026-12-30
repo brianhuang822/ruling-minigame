@@ -13,19 +13,19 @@
       },
       "later": {
         "name": "The Top Bunk",
-        "text": "Sam and Max are twins with a new bunk bed. Sam has been calling the top since it was ordered in March. On delivery day, Max is already up there with a flashlight and snacks.",
+        "text": "Sam and Max are twins with a new bunk bed. Sam has been calling the top since March, and has already bought glow-in-the-dark stars for the ceiling. When it arrives, Sam is at the dentist. Max climbs up, and falls asleep with the light off for the first time ever.",
         "A": "Sam gets the top bunk",
         "B": "Max stays up there"
       },
       "rules": [
         { "after": "A", "text": "Dibs is dibs.", "pointsTo": "A", "lean": "book", "belief": "first", "says": "yes" },
-        { "after": "A", "text": "Let whoever wants it most have it.", "pointsTo": "A", "lean": "heart" },
+        { "after": "A", "text": "Let whoever wants it most have it.", "pointsTo": "A", "lean": "heart", "because": "Sam has already bought the stars." },
         { "after": "B", "text": "You have to be there to claim it.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Yelling shouldn’t get you things.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when you’ve been asking since March",
-        "B": "except when someone’s up there with snacks"
+        "B": "except when someone’s finally asleep up there"
       }
     },
     {
@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Homework",
-        "text": "Tess’s dog really did eat her fractions homework. She has brought the X-ray.",
+        "text": "Tess spent all weekend on her fractions. Then the dog ate them. She has brought the X-ray. Last week, Ravi’s homework blew into a lake, and he had to do it again.",
         "A": "Tess gets her marks",
         "B": "Tess does it again"
       },
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "Show and Tell",
-        "text": "Ruby brings her hamster. Her friend Finn is up next, and he has brought his aunt, who is an astronaut. Ruby asks if they could come back next week. They could.",
+        "text": "Ruby hasn’t said a word in class all year. Today she has brought her hamster, and two pages of notes. Her friend Finn is up next with his aunt, an astronaut, who drove five hours to be here. Ruby asks if they could come back next week. They could.",
         "A": "Finn goes ahead",
         "B": "Finn waits a week"
       },
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "Hide and Seek",
-        "text": "Rosie has been hiding behind the couch for forty minutes. The game ended thirty minutes ago, and there is pizza.",
+        "text": "Rosie has never won at hide and seek. Today she has been behind the couch for forty minutes, and she’s sure she’s winning. The game ended half an hour ago. There was pizza. Two slices are left.",
         "A": "Somebody tells Rosie",
         "B": "Rosie is still winning"
       },
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Science Fair",
-        "text": "Ivan’s volcano has a hydraulic pump, real smoke and a control panel. His dad is an engineer. Ivan carried it in from the car.",
+        "text": "Ivan’s volcano has a hydraulic pump, real smoke and a control panel. Ivan carried it in from the car. His dad is an engineer, and has already put up a hook for the ribbon. Every other kid made their own, badly, and is getting a ribbon. Ivan has worn a tie.",
         "A": "Ivan gets a ribbon",
         "B": "No ribbon for Ivan"
       },
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Tent",
-        "text": "Beth’s tent sleeps four. There are five cousins, and the fifth is Murray, who is three and sings in his sleep. Beth says four means four.",
+        "text": "It’s Beth’s birthday, and her new tent sleeps four. There are five cousins. The fifth is Murray, who is three and sings in his sleep. He has been in his sleeping bag since lunch. Beth says four means four.",
         "A": "Murray can sleep in the house",
         "B": "They make room for Murray"
       },

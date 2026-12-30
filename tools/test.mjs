@@ -10,10 +10,10 @@ const pack = read('a');
 const packs = () => fs.readdirSync(new URL('../packs/', import.meta.url)).map(f => read(f.slice(0, -5)));
 
 // Typed out here, not read from the pack, so a slip in the JSON shows up.
-const POINTS = ['ABBB', 'AABA', 'AABB', 'BABB', 'AAAB', 'AABB'];
+const POINTS = ['ABBB', 'AAAA', 'AABB', 'BBBB', 'AAAA', 'AABB'];
 const CLAUSES = [
   { A: 'except in the daytime', B: 'except when someone is trying to sleep' },
-  { A: 'except for leftovers', B: 'except when half the cake goes home with you' },
+  { A: 'except for leftovers', B: 'except when eight slices go home with you' },
   { A: 'except when you promised a child', B: 'except when a living animal is involved' },
   { A: 'except to protect a surprise', B: 'except when cameras are involved' },
   { A: 'except when nobody called it a secret', B: 'except when there’s a trophy' },
@@ -21,7 +21,7 @@ const CLAUSES = [
 ];
 // Rules the shared clause would read wrongly after, and the exception each one carries instead.
 const OWN = {
-  '2d': 'or half of what’s left', '6d': 'except when the borrower was the one driving',
+  '2d': 'or the eight before it', '5d': 'and you have to mention the trophy', '6d': 'except when the borrower was the one driving',
 };
 const flip = { A: 'B', B: 'A' };
 
@@ -48,7 +48,7 @@ test('all 24 rules through all three moves give the right ruling, clause and str
   }
   assert.equal(played, 72);
   assert.equal(c.decide(pack.pairs[0], 'a', 'e').text, 'You control what you paid for, except when someone is trying to sleep.');
-  assert.equal(c.decide(pack.pairs[1], 'd', 'e').text, 'You only have to ask when it’s the last one, or half of what’s left.');
+  assert.equal(c.decide(pack.pairs[1], 'd', 'e').text, 'You only have to ask when it’s the last one, or the eight before it.');
 });
 
 test('every F, E and O that adds up to six reaches exactly one row of the map', () => {
@@ -270,7 +270,7 @@ test('shared links survive a round trip, and damaged ones are refused', () => {
   const { articles, struck, judge, tally } = c.constitution(pack, back.letters, back.moves);
   assert.deepEqual(articles.map(a => a.text), [
     'You control what you paid for.',
-    'Shared things get split evenly.',
+    'What’s left goes to whoever’s had the least.',
     'If someone planned around your word, you owe it, except when a living animal is involved.',
     'Only secrets are off limits.',
     'If it’s in your hands, it’s on you, except when it was already falling apart.',

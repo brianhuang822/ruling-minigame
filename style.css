@@ -116,7 +116,8 @@ form .go { margin-top: 22px; }
 .exhibit .head { display: flex; justify-content: space-between; align-items: start; gap: 14px; }
 .recall { padding: 6px 0; margin: -6px 0; background: none; border: 0; font: inherit; color: var(--violet); text-align: left; cursor: pointer; }
 .recall cite { font-weight: 700; text-decoration-style: dotted; text-decoration-thickness: 2px; }
-.recall cite::after { content: '\00a0▾'; display: inline-block; } /* it opens */
+.recall span { white-space: nowrap; } /* so the arrow never lands on a line of its own */
+.recall span::after { content: '\00a0▾'; display: inline-block; } /* it opens */
 .exhibit .head { position: relative; }
 .earlier { display: none; position: absolute; z-index: 2; top: 100%; left: 0; right: 0; padding: 14px 16px; background: var(--paper); border: 1.5px solid var(--form); box-shadow: 0 10px 22px #0006; }
 .head:has(.recall[aria-expanded='true']) .earlier { display: block; }

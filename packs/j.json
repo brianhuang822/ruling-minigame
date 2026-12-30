@@ -13,8 +13,8 @@
       },
       "later": {
         "name": "The Driveway",
-        "text": "Two kids shovel Mr. Tran’s driveway without asking, then ring the bell and say it’s ten dollars. Mr. Tran likes shovelling.",
-        "A": "He pays the ten dollars",
+        "text": "Two kids, seven and nine, shovel Mr. Tran’s driveway without asking. It takes them two hours. Then they ring the bell and say it’s forty dollars. Mr. Tran loves shovelling, and was saving it for after his nap.",
+        "A": "He pays the forty dollars",
         "B": "He owes them nothing"
       },
       "rules": [
@@ -38,9 +38,9 @@
       },
       "later": {
         "name": "The Groundhog",
-        "text": "It’s Groundhog Day, and the groundhog won’t wake up. Eight hundred people and a TV crew are waiting. The mayor holds up a stuffed one and predicts an early spring. Nobody can tell, and the crowd cheers.",
+        "text": "It’s Groundhog Day, and the groundhog died last night, at a very good age. Eight hundred people have paid $20 each, and there’s a TV crew. The mayor holds up a stuffed one. A girl at the front asks why he isn’t blinking. “He’s shy,” says the mayor, and the crowd cheers.",
         "A": "The mayor did fine",
-        "B": "The crowd was owed a real groundhog"
+        "B": "The crowd was owed the truth"
       },
       "rules": [
         { "after": "A", "text": "The show must go on.", "pointsTo": "A", "lean": "book" },
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "The Candy Bowl",
-        "text": "It’s 8:55 on Halloween and the street is empty. The sign on the bowl says “please take one.” There are thirty left. Tariq, sixteen, pours them all into his bag.",
+        "text": "It’s 8:55 on Halloween, and the street is empty. Tariq, sixteen, has just walked his little sisters home, and has no candy of his own. The sign on a bowl says “please take one.” There are thirty left, and he pours them all into his bag. The woman inside was hoping for leftovers.",
         "A": "Tariq keeps them all",
         "B": "Tariq keeps one"
       },
@@ -71,7 +71,7 @@
         { "after": "A", "text": "Everybody had their chance.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Let kids be kids.", "pointsTo": "A", "lean": "heart", "because": "Sixteen still counts." },
         { "after": "B", "text": "Nobody needs thirty of anything.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "yes" },
-        { "after": "B", "text": "The little ones go first.", "pointsTo": "A", "lean": "heart", "because": "The little ones are all in bed.", "exception": "and when the sign says one, take one" }
+        { "after": "B", "text": "The little ones go first.", "pointsTo": "A", "lean": "heart", "because": "The little ones have all gone home.", "exception": "and when the sign says one, take one" }
       ],
       "exceptions": {
         "A": "except at 8:55 on Halloween",
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Tree",
-        "text": "It’s February, and the Christmas tree is still up. It has almost no needles left. The cat lives in it.",
+        "text": "It’s February, and the Christmas tree is still up. It has eleven needles left. The rest are in the carpet, the beds and the soup. But the cat, who is nineteen and has never liked anything, lives in it now, and everybody comes in to watch her purr.",
         "A": "The tree stays",
         "B": "The tree goes"
       },
@@ -100,7 +100,7 @@
       ],
       "exceptions": {
         "A": "except when the cat lives in it",
-        "B": "except when it has no needles"
+        "B": "except when there are needles in the soup"
       }
     },
     {
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Twins",
-        "text": "Mia and Theo are turning five, and there is one cake. Mia asked for a unicorn. Theo asked for a digger. The cake is a unicorn.",
+        "text": "Mia and Theo are turning five. Mia asked for a unicorn cake, and Theo asked for a digger. Their dad was up until two making one very good unicorn. Last year it was a unicorn too. The party starts in an hour.",
         "A": "One cake is fine",
         "B": "Theo gets a digger cake"
       },
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Horse",
-        "text": "Nigel and Faye go out as a horse every Halloween. This is year six, and Nigel has always been the back half. He is very good at it. He has never complained, but this year he asks what it’s like at the front.",
+        "text": "Nigel and Faye have won the costume contest five times, as a horse. Nigel is always the back half, and the judges always mention the legs. The year he was sick, his brother filled in, and they lost to a toaster. He has never complained. This year, he asks what it’s like at the front.",
         "A": "Nigel stays at the back",
         "B": "Nigel gets the front"
       },

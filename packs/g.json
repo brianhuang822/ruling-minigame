@@ -13,7 +13,7 @@
       },
       "later": {
         "name": "The Gingerbread House",
-        "text": "Hansel and Gretel are lost and starving. The house is made of gingerbread and the door is shut, so they eat a window. The owner is home.",
+        "text": "Hansel and Gretel are lost and starving. The house is made of gingerbread and the door is shut, so they eat the biggest window. It’s January, and the old woman inside would have given them soup if they’d knocked.",
         "A": "The children may eat",
         "B": "They owe her a window"
       },
@@ -38,9 +38,9 @@
       },
       "later": {
         "name": "Rumpelstiltskin",
-        "text": "The king wanted a room full of straw spun into gold by morning. The queen promised a little man her firstborn if he’d do it, and he did. Now there’s a baby, and he has come to collect.",
-        "A": "He gets the baby",
-        "B": "The baby stays"
+        "text": "The queen had to turn a room full of straw into gold by morning, or lose her head. She promised a little man her firstborn if he’d do it, and he did. Now there’s a baby, and the little man says he’d settle for Sundays. He has knitted a very small hat.",
+        "A": "He gets the baby on Sundays",
+        "B": "The baby stays home"
       },
       "rules": [
         { "after": "A", "text": "If they did their part, do yours.", "pointsTo": "A", "lean": "book" },
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "The Old Lamp",
-        "text": "While Aladdin is out, a stranger offers his wife a shiny new lamp for the dusty old one. She takes the deal. The old one had a genie in it. The stranger knew that, and she didn’t.",
+        "text": "While Aladdin is out, a stranger offers his wife a shiny new lamp for the dusty old one. She takes the deal. The old one had a genie in it. The stranger knew that, and she didn’t. The genie says he’s happier now. He gets weekends off.",
         "A": "The stranger keeps the lamp",
         "B": "The old lamp comes back"
       },
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Ant and the Grasshopper",
-        "text": "The ant stored food all summer and told the grasshopper to do the same. The grasshopper played him the fiddle instead. Now it’s snowing, and the grasshopper is at the door. There’s enough for two, if nobody has seconds.",
+        "text": "The ant stored food all summer and told the grasshopper to do the same. The grasshopper played him the fiddle instead. Now it’s snowing, and the grasshopper is at the door. There’s enough for one until April, or for two until March.",
         "A": "The ant may say no",
         "B": "The ant shares"
       },
@@ -113,19 +113,19 @@
       },
       "later": {
         "name": "The Magic Mirror",
-        "text": "Every morning the queen asks her mirror who is the fairest of them all. Every morning it has been her. Today it isn’t.",
+        "text": "Every morning the queen asks her mirror who is the fairest of them all. Every morning it has been her. Today it isn’t. At noon she’s having “Fairest of Them All” stamped on the coins. The last mirror that brought bad news is in the moat.",
         "A": "The mirror tells her",
         "B": "The mirror fibs"
       },
       "rules": [
         { "after": "A", "text": "If it’s true, say it.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "A friend would tell you.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
-        { "after": "B", "text": "Wait until you’re asked.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "The queen did ask.", "exception": "and don’t give the queen ideas" },
+        { "after": "B", "text": "Wait until you’re asked.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "The queen did ask.", "exception": "and even then, think about the moat" },
         { "after": "B", "text": "Don’t ruin someone’s parade.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no" }
       ],
       "exceptions": {
         "A": "except when you’re a mirror",
-        "B": "except when she owns a poison apple"
+        "B": "except when the last mirror is in the moat"
       }
     },
     {
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Elves and the Shoemaker",
-        "text": "Every night, elves come in and finish the shoemaker’s shoes. Nobody hired them, and they have never sent a bill. Business is booming.",
+        "text": "Every night until dawn, elves come in and finish the shoemaker’s shoes. He never asked them to, and they say it’s no trouble. Business is booming, but paying for all those hours would close the shop. The elves are barefoot.",
         "A": "He owes the elves",
         "B": "He owes the elves nothing"
       },
@@ -146,7 +146,7 @@
         { "after": "A", "text": "You owe what you agreed to, no more and no less.", "pointsTo": "B", "lean": "book", "because": "He never agreed to anything." },
         { "after": "A", "text": "Good work deserves good money.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Pay for the hours.", "pointsTo": "A", "lean": "book", "because": "The elves put in hours every night." },
-        { "after": "B", "text": "If it was easy for you, be easy about the money.", "pointsTo": "B", "lean": "heart", "because": "The elves have never sent a bill." }
+        { "after": "B", "text": "If it was easy for you, be easy about the money.", "pointsTo": "B", "lean": "heart", "because": "The elves say it’s no trouble." }
       ],
       "exceptions": {
         "A": "except when it’s every night",
@@ -166,7 +166,7 @@
       "case": "Rumpelstiltskin",
       "name": "Child, Youth and Family Services Act, section 240",
       "where": "Ontario",
-      "text": "Nobody may give or receive “a payment or reward of any kind” for an adoption, before or after the baby is born. Gold is a payment.",
+      "text": "Nobody may give or receive “a payment or reward of any kind” for an adoption, before or after the baby is born. Gold is a payment. Sundays aren’t an adoption.",
       "url": "https://www.ontario.ca/laws/statute/17c14#BK344"
     },
     {

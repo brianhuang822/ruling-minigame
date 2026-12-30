@@ -13,7 +13,7 @@
       },
       "later": {
         "name": "The Whiteboard",
-        "text": "“DO NOT ERASE,” says the whiteboard, over three arrows and the word “Tuesday.” It has been there since 2022. Whoever wrote it has left. Nobody knows what it means, and nobody wants to be the one who finds out. Lin is cleaning the office, and has got as far as the board.",
+        "text": "“DO NOT ERASE,” says the office’s only whiteboard, over three arrows and the word “Tuesday.” Whoever wrote it left in 2022, and nobody knows what it means. The last time someone ignored a note like this, the phones died for two days. Lin is cleaning, and everybody wants the board back.",
         "A": "Lin may erase it",
         "B": "The board stays"
       },
@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Fire Drill",
-        "text": "It’s minus four, and the whole office is on the sidewalk for a fire drill. Winston has the company card, because he buys the stamps. He buys forty hot chocolates with it, for $212. There’s no rule about this yet.",
+        "text": "It’s minus four, and the whole office is on the sidewalk for a fire drill. Winston has the company card, because he buys the stamps. He orders two hundred hot chocolates, with whipped cream, for $1,140. The holiday party was just cancelled to save money. There’s no rule about this yet.",
         "A": "The company pays",
         "B": "Winston pays it back"
       },
@@ -50,7 +50,7 @@
       ],
       "exceptions": {
         "A": "except when it’s minus four",
-        "B": "except when it costs $212"
+        "B": "except when it costs $1,140"
       }
     },
     {
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "The Printer",
-        "text": "Ola spends three weeks replacing the broken parts in the printer, and nobody notices. It still won’t print. Gord walks by, turns it off and on again, and it prints. The boss has one mug that says OFFICE HERO.",
+        "text": "Ola works on the broken printer for three weeks, and nobody notices. It still won’t print, and now it beeps. Gord walks by, turns it off and on again, and out come Friday’s paycheques. The boss has one mug that says OFFICE HERO.",
         "A": "Gord gets the mug",
         "B": "Ola gets the mug"
       },
@@ -88,18 +88,18 @@
       },
       "later": {
         "name": "The Nap",
-        "text": "Ingrid has lunch at noon. Every day at one, her calendar says she is meeting with P. Illow. She is asleep in her car for twenty minutes. Her work is always done on time.",
+        "text": "Ingrid has lunch at noon. Every day at one, her calendar says she is meeting with P. Illow. She is asleep in her car for twenty minutes, and stays twenty minutes late to make up for it. Amir, at the next desk, answers her phone. He hasn’t had a hot lunch since May.",
         "A": "The naps stop",
         "B": "The naps continue"
       },
       "rules": [
         { "after": "A", "text": "If you need a fake excuse, don’t do it.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "It’s only a problem if someone else has to cover for you.", "pointsTo": "B", "lean": "heart", "because": "Nobody is covering for Ingrid." },
-        { "after": "B", "text": "What you do with your time off is your business.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "no", "because": "Her work gets done on time. One o’clock is hers." },
+        { "after": "A", "text": "It’s only a problem if someone else has to cover for you.", "pointsTo": "A", "lean": "heart", "because": "Amir is covering for Ingrid." },
+        { "after": "B", "text": "What you do with your time off is your business.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "no", "because": "She makes up the time. One o’clock is hers." },
         { "after": "B", "text": "Everybody needs a break.", "pointsTo": "B", "lean": "heart", "belief": "comfort", "says": "yes" }
       ],
       "exceptions": {
-        "A": "except when it’s every day at one",
+        "A": "except when someone else is answering your phone",
         "B": "except when it’s a nap"
       }
     },
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Office Dog",
-        "text": "Hana has started bringing her dog, Muffin, to work. Everybody adores Muffin, even Karl. But Karl sits at the next desk, he has been sneezing since Muffin arrived, and there are no spare desks.",
+        "text": "Hana’s dog, Muffin, cries when he’s alone, so she brings him to work. Everybody adores Muffin, even Karl. But Karl sits at the next desk, he has been sneezing since Muffin arrived, and there are no spare desks.",
         "A": "Muffin stays",
         "B": "Muffin works from home"
       },
@@ -138,14 +138,14 @@
       },
       "later": {
         "name": "Inside Out",
-        "text": "It’s 4:45. Ruth’s sweater has been inside out since nine. At five she’s meeting the CEO. Telling her now means admitting that everybody saw it and said nothing.",
+        "text": "It’s 4:55. At five, Ruth is meeting the CEO, and she’s nervous. Her sweater has been inside out since nine. Everybody saw it, and nobody said a word. The last time someone pointed out a coffee stain, she went home for the day.",
         "A": "Somebody tells her",
         "B": "Nobody says a word"
       },
       "rules": [
         { "after": "A", "text": "Tell them in the first five minutes, or not at all.", "pointsTo": "B", "lean": "book", "because": "The sweater has been inside out since nine." },
         { "after": "A", "text": "You’d want to know.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
-        { "after": "B", "text": "Wait for a good moment.", "pointsTo": "A", "lean": "book", "because": "There’s still time before her meeting.", "exception": "and 4:45 isn’t one" },
+        { "after": "B", "text": "Wait for a good moment.", "pointsTo": "A", "lean": "book", "because": "There won’t be a better one.", "exception": "and 4:55 isn’t one" },
         { "after": "B", "text": "Some things are kinder to ignore.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no" }
       ],
       "exceptions": {

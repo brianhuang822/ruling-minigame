@@ -13,19 +13,19 @@
       },
       "later": {
         "name": "The Pool Towels",
-        "text": "At 7 am, Hank puts towels on four chairs at the condo pool and goes back to bed. At 10, with every other chair taken, Rosa from 4B moves a towel and lies down.",
+        "text": "At 7 am, Hank puts towels on two chairs at the condo pool, then goes back up for his grandparents, who are both 91. They get down at 10. By then every other chair is taken, and Rosa, just off a night shift, has moved a towel and fallen asleep.",
         "A": "Hank keeps the chairs",
         "B": "Rosa may stay"
       },
       "rules": [
         { "after": "A", "text": "If you mark it, it’s yours.", "pointsTo": "A", "lean": "book", "belief": "first", "says": "yes" },
-        { "after": "A", "text": "Only hard work earns you a spot.", "pointsTo": "B", "lean": "heart", "belief": "earn", "says": "yes", "because": "Putting out four towels isn’t hard work.", "exception": "and getting up at seven counts" },
+        { "after": "A", "text": "Only hard work earns you a spot.", "pointsTo": "B", "lean": "heart", "belief": "earn", "says": "yes", "because": "Putting out two towels isn’t hard work.", "exception": "and getting two 91-year-olds to a pool counts" },
         { "after": "B", "text": "Don’t hog what everybody uses.", "pointsTo": "B", "lean": "heart" },
         { "after": "B", "text": "Use it or lose it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "no" }
       ],
       "exceptions": {
-        "A": "except when there’s a towel on it",
-        "B": "except when you go back to bed"
+        "A": "except when you’re getting your grandparents",
+        "B": "except when you’re gone for three hours"
       }
     },
     {
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "The Open Wi-Fi",
-        "text": "Raj’s neighbour has Wi-Fi with no password. Raj has streamed nine seasons of a show on it. The neighbour keeps saying how slow it is.",
+        "text": "Raj’s neighbour has Wi-Fi with no password. Raj lost his job in May, and does all his video interviews on it. His own would be $80 a month. The neighbour can’t work out why her grandkids keep freezing on the screen.",
         "A": "Raj may stay on it",
         "B": "Raj gets his own"
       },
@@ -75,7 +75,7 @@
       ],
       "exceptions": {
         "A": "except when there’s no password",
-        "B": "except after the first season"
+        "B": "except when someone’s grandkids keep freezing"
       }
     },
     {
@@ -88,14 +88,14 @@
       },
       "later": {
         "name": "The Hoodie",
-        "text": "Kai, from across the hall, left his favourite hoodie at Bea’s two years ago and never mentioned it. She wears it in her engagement photos. Now he wants it back.",
+        "text": "Kai, from across the hall, left his favourite hoodie at Bea’s two years ago, and has looked for it ever since. Bea never knew whose it was. She got engaged in it. Now he has seen the photos, and wants it back.",
         "A": "Bea gives it back",
         "B": "It’s Bea’s hoodie now"
       },
       "rules": [
         { "after": "A", "text": "Don’t make people buy their own things twice.", "pointsTo": "A", "lean": "heart", "exception": "except the ones in someone’s engagement photos" },
         { "after": "A", "text": "Keep it long enough and you’ve bought it.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "yes" },
-        { "after": "B", "text": "If you could wait this long, you don’t need it.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "If you could wait this long, you don’t need it.", "pointsTo": "B", "lean": "book", "because": "Kai got through two years without it." },
         { "after": "B", "text": "Give it back and all is forgiven.", "pointsTo": "A", "lean": "heart", "belief": "own", "says": "no", "exception": "or get engaged in it and it’s yours" }
       ],
       "exceptions": {
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Four O’Clock Cookie",
-        "text": "At home, the kids get no sugar before dinner. At Grandma’s, two doors down, there is a cookie at four. Their parents have asked her twice to stop.",
+        "text": "Every day at four, Grandma, two doors down, gives the kids a cookie, just as she did with their dad. The rule at home is no sugar before dinner, and the parents have asked her twice to stop. Nobody has finished their broccoli since March.",
         "A": "No more cookies",
         "B": "The cookies continue"
       },
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Third Floor",
-        "text": "Lila moves into a third-floor walk-up. Her friends carry everything up in exchange for pizza. On the last flight of stairs, Dev drops the TV.",
+        "text": "Lila moves into a third-floor walk-up. Her friends carry everything up in exchange for pizza. “I’ve got it,” says Dev, and takes her new $1,200 TV up by himself. On the last flight of stairs, he drops it.",
         "A": "Dev pays for the TV",
         "B": "Lila is out a TV"
       },
@@ -155,29 +155,61 @@
     }
   ],
   "law": [
-    { "case": "The Snow Chair", "name": "Space savers", "where": "City of Boston",
+    {
+      "case": "The Snow Chair",
+      "name": "Space savers",
+      "where": "City of Boston",
       "text": "Allowed once the city declares a snow emergency, and for 48 hours after it ends. Banned outright in Bay Village and the South End.",
-      "url": "https://www.boston.gov/departments/311/what-do-your-car-when-it-snows" },
-    { "case": "The Pool Towels", "name": "The missing sun loungers", "where": "Hanover, Germany, 2026",
+      "url": "https://www.boston.gov/departments/311/what-do-your-car-when-it-snows"
+    },
+    {
+      "case": "The Pool Towels",
+      "name": "The missing sun loungers",
+      "where": "Hanover, Germany, 2026",
       "text": "A family of four hardly ever got a lounger, because other guests had claimed them with towels. The court decided they were owed €986.70 back.",
-      "url": "https://www.ctvnews.ca/world/article/tourist-wins-payout-after-missing-out-on-sun-loungers-during-family-vacation/" },
-    { "case": "The Thermostat", "name": "Maintenance standards, section 15", "where": "Ontario",
+      "url": "https://www.ctvnews.ca/world/article/tourist-wins-payout-after-missing-out-on-sun-loungers-during-family-vacation/"
+    },
+    {
+      "case": "The Thermostat",
+      "name": "Maintenance standards, section 15",
+      "where": "Ontario",
       "text": "Where a town has no bylaw of its own, a rented home has to be kept at 20 °C or more, unless the tenant controls the heat and can get it there. Ben can, whenever Lou goes out.",
-      "url": "https://www.ontario.ca/laws/regulation/060517" },
-    { "case": "The Apple Branch", "name": "Mills v Brooker", "where": "England, 1919",
+      "url": "https://www.ontario.ca/laws/regulation/060517"
+    },
+    {
+      "case": "The Apple Branch",
+      "name": "Mills v Brooker",
+      "where": "England, 1919",
       "text": "Fruit on a branch over the fence still belongs to the owner of the tree, picked or not. You may cut the branch back, but you can’t keep the apples.",
-      "url": "https://dunster.ca/wp-content/uploads/bsk-pdf-manager/2021/06/Trees-The-self-help-approach-The-Lawyers-Daily.pdf" },
-    { "case": "The Open Wi-Fi", "name": "The Wi-Fi arrest", "where": "Ontario, 2006",
+      "url": "https://dunster.ca/wp-content/uploads/bsk-pdf-manager/2021/06/Trees-The-self-help-approach-The-Lawyers-Daily.pdf"
+    },
+    {
+      "case": "The Open Wi-Fi",
+      "name": "The Wi-Fi arrest",
+      "where": "Ontario, 2006",
       "text": "Police arrested a man for getting onto someone else’s wireless network. The charge was theft of communications.",
-      "url": "https://www.michaelgeist.ca/2006/03/ontario-police-arrest-man-for-war-driving/" },
-    { "case": "The Second Breakfast", "name": "Ozzy the cat", "where": "London, England",
+      "url": "https://www.michaelgeist.ca/2006/03/ontario-police-arrest-man-for-war-driving/"
+    },
+    {
+      "case": "The Second Breakfast",
+      "name": "Ozzy the cat",
+      "where": "London, England",
       "text": "A four-year fight over who could feed Ozzy ran up more than £20,000 in legal fees. It settled before trial, with a legally binding promise to stop the tinned fish.",
-      "url": "https://www.citizen.co.za/news/news-world/london-neighbours-spend-more-than-r370k-in-legal-battle-over-cat/" },
-    { "case": "The Four O’Clock Cookie", "name": "Chapman v. Chapman", "where": "Ontario Court of Appeal, 2001",
+      "url": "https://www.citizen.co.za/news/news-world/london-neighbours-spend-more-than-r370k-in-legal-battle-over-cat/"
+    },
+    {
+      "case": "The Four O’Clock Cookie",
+      "name": "Chapman v. Chapman",
+      "where": "Ontario Court of Appeal, 2001",
       "text": "A grandmother asked the court for access to her grandchildren. It left the decision to the parents.",
-      "url": "https://canada.justice.gc.ca/eng/rp-pr/fl-lf/famil/2003_15/2.html" },
-    { "case": "The Fern", "name": "Chaudhry v Prabhakar", "where": "English Court of Appeal",
+      "url": "https://canada.justice.gc.ca/eng/rp-pr/fl-lf/famil/2003_15/2.html"
+    },
+    {
+      "case": "The Fern",
+      "name": "Chaudhry v Prabhakar",
+      "where": "English Court of Appeal",
       "text": "Someone helped a friend choose a used car, for free, and didn’t ask about its replaced hood. The car wasn’t roadworthy, and the favour had to be paid for.",
-      "url": "https://www.ashfords.co.uk/insights/articles/don-t-undervalue-your-advice" }
+      "url": "https://www.ashfords.co.uk/insights/articles/don-t-undervalue-your-advice"
+    }
   ]
 }

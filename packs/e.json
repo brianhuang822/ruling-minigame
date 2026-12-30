@@ -13,7 +13,7 @@
       },
       "later": {
         "name": "The Rooster",
-        "text": "Beth sells her house. The listing says “lively mornings.” At 4:50 am on day one, the buyer meets the rooster next door.",
+        "text": "Beth, who is 84, sells her house. The listing says “very quiet street,” and she means it. At 4:50 am on day one, the buyer meets the rooster next door. Beth stopped hearing him years ago.",
         "A": "Beth should have said so",
         "B": "The buyer lives with the rooster"
       },
@@ -25,7 +25,7 @@
       ],
       "exceptions": {
         "A": "except before 5 am",
-        "B": "except when the listing hinted at it"
+        "B": "except when the seller can’t hear it"
       }
     },
     {
@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Cat on the Lap",
-        "text": "It is Meera’s turn to do the dishes. The cat has just fallen asleep on her lap. Everyone else has already done their share.",
+        "text": "The cat has hidden under the bed since they adopted her in June. Tonight she comes out and falls asleep on Meera’s lap. It’s Meera’s turn to do the dishes. Her sister has already covered for her twice this week.",
         "A": "Meera is excused",
         "B": "Meera does the dishes"
       },
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "The Four-Year-Old",
-        "text": "“Daddy hides when you ring the bell,” Dale’s daughter, four and dressed as a dinosaur, tells the neighbour. The neighbour turns to Dale and asks if that’s true.",
+        "text": "“Daddy hides when you ring the bell,” Dale’s daughter, four and dressed as a dinosaur, tells the neighbour. The neighbour is 81, and has brought muffins. He turns to Dale and asks if that’s true.",
         "A": "Dale comes clean",
         "B": "Dale changes the subject"
       },
@@ -88,12 +88,12 @@
       },
       "later": {
         "name": "The Fries",
-        "text": "It’s date night at the pier, and Ed drove. He says he isn’t hungry and doesn’t want fries. Then he eats half of Nora’s. Nora is staring at him. So is a seagull.",
+        "text": "It’s date night at the pier. Ed lines up for forty minutes to get Nora fries, and says he isn’t hungry. Then he eats all but six of them. The line is now an hour, and it’s raining. Nora is staring at him. So is a seagull.",
         "A": "Ed keeps eating",
-        "B": "Ed buys more fries"
+        "B": "Ed gets back in line"
       },
       "rules": [
-        { "after": "A", "text": "If you helped, you get a cut.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes" },
+        { "after": "A", "text": "If you helped, you get a cut.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes", "because": "He did the lining up." },
         { "after": "A", "text": "If you love someone, they get some of your snacks.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes", "exception": "except when they said they weren’t hungry" },
         { "after": "B", "text": "If you want some, get your own.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "no" },
         { "after": "B", "text": "If it’ll end in tears, don’t eat it.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes", "because": "Look at Nora." }
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Prize Pumpkin",
-        "text": "Otto the dog digs up next door’s prize pumpkin, a week before the fair. Under it is the wedding ring the neighbour lost in 2009.",
+        "text": "Otto the dog digs up next door’s prize pumpkin, a week before the fair. The neighbour has come second three years in a row, and this was going to be the one. Under it is the wedding ring she has been looking for since 2009.",
         "A": "Otto’s owner pays for the pumpkin",
         "B": "They call it even"
       },
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Senior Tortoise",
-        "text": "The museum is free for anyone over 65. Lottie asks for one adult ticket, and one free one for her tortoise, who is 82.",
+        "text": "The museum is free for anyone over 65. Lottie asks for one adult ticket, and a free one for her tortoise, who turns 82 today. This month’s show is rare orchids. The tortoise has noticed.",
         "A": "The tortoise gets in free",
         "B": "No tortoise"
       },
@@ -155,26 +155,54 @@
     }
   ],
   "law": [
-    { "case": "The Tidy Ghost", "name": "Stambovsky v. Ackley", "where": "New York, 1991",
+    {
+      "case": "The Tidy Ghost",
+      "name": "Stambovsky v. Ackley",
+      "where": "New York, 1991",
       "text": "The seller had written up her ghosts for Reader’s Digest, but the buyer had to find out for himself. The court declared the house haunted “as a matter of law” and said he could try to cancel the deal.",
-      "url": "https://blogs.loc.gov/law/2024/10/how-a-house-becomes-legally-haunted-stambovsky-v-ackley-the-ghostbuster-ruling/" },
-    { "case": "The Tidy Ghost", "name": "The haunted building", "where": "Ontario, 2013",
+      "url": "https://blogs.loc.gov/law/2024/10/how-a-house-becomes-legally-haunted-stambovsky-v-ackley-the-ghostbuster-ruling/"
+    },
+    {
+      "case": "The Tidy Ghost",
+      "name": "The haunted building",
+      "where": "Ontario, 2013",
       "text": "The buyer of a commercial building sued because it was said to be haunted. The buyer couldn’t prove there was a ghost, and lost.",
-      "url": "https://www.siskinds.com/ghosts-ghouls-and-the-duty-to-disclose/" },
-    { "case": "The Rooster", "name": "Maurice the rooster", "where": "Rochefort, France, 2019",
+      "url": "https://www.siskinds.com/ghosts-ghouls-and-the-duty-to-disclose/"
+    },
+    {
+      "case": "The Rooster",
+      "name": "Maurice the rooster",
+      "where": "Rochefort, France, 2019",
       "text": "The neighbours sued over the crowing. Maurice won, and his owner was awarded about US$1,100.",
-      "url": "https://www.voanews.com/a/europe_french-rooster-wins-battle-crow/6175279.html" },
-    { "case": "The Goose", "name": "Migratory Birds Regulations", "where": "Canada",
+      "url": "https://www.voanews.com/a/europe_french-rooster-wins-battle-crow/6175279.html"
+    },
+    {
+      "case": "The Goose",
+      "name": "Migratory Birds Regulations",
+      "where": "Canada",
       "text": "Without a permit, it’s illegal to disturb or remove a migratory bird’s nest while there’s a live bird or viable egg in it. The owner can apply for one. The goose has time.",
-      "url": "https://www.canada.ca/en/environment-climate-change/services/avoiding-harm-migratory-birds/fact-sheet-nest-protection-under-mbr-2022.html" },
-    { "case": "The Four-Year-Old", "name": "Canada Evidence Act, section 16.1", "where": "Canada",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/avoiding-harm-migratory-birds/fact-sheet-nest-protection-under-mbr-2022.html"
+    },
+    {
+      "case": "The Four-Year-Old",
+      "name": "Canada Evidence Act, section 16.1",
+      "where": "Canada",
       "text": "Dale’s daughter could testify, if she can understand the questions, answer them, and promise to tell the truth.",
-      "url": "https://canada.justice.gc.ca/eng/rp-pr/fl-lf/famil/rr10_vic3/p2.html" },
-    { "case": "The Prize Pumpkin", "name": "Dog Owners’ Liability Act, section 2", "where": "Ontario",
+      "url": "https://canada.justice.gc.ca/eng/rp-pr/fl-lf/famil/rr10_vic3/p2.html"
+    },
+    {
+      "case": "The Prize Pumpkin",
+      "name": "Dog Owners’ Liability Act, section 2",
+      "where": "Ontario",
       "text": "An owner pays when their dog bites or attacks a person or a pet. A pumpkin is neither, so the neighbour would need a different law.",
-      "url": "https://www.ontario.ca/laws/statute/90d16" },
-    { "case": "The Senior Tortoise", "name": "Human Rights Code, section 15", "where": "Ontario",
+      "url": "https://www.ontario.ca/laws/statute/90d16"
+    },
+    {
+      "case": "The Senior Tortoise",
+      "name": "Human Rights Code, section 15",
+      "where": "Ontario",
       "text": "Better treatment for people 65 and over isn’t age discrimination. The Code is silent on tortoises.",
-      "url": "https://www.ohrc.on.ca/en/policy-discrimination-against-older-people-because-age/4-general-principles" }
+      "url": "https://www.ohrc.on.ca/en/policy-discrimination-against-older-people-because-age/4-general-principles"
+    }
   ]
 }

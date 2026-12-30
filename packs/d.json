@@ -13,7 +13,7 @@
       },
       "later": {
         "name": "Dad’s Chair",
-        "text": "Dad has sat in the same chair every Sunday for nineteen years. Eddie, the new boyfriend, is halfway through his soup in it. Nobody warned him.",
+        "text": "Dad has sat in the same chair every Sunday for nineteen years. Eddie, the new boyfriend, is halfway through his soup in it. Nobody warned him. Dad is standing behind him with a bowl, saying he’s fine.",
         "A": "Eddie moves",
         "B": "Eddie finishes his soup"
       },
@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Snake",
-        "text": "Jas messages the roommates: “Getting a snake unless anyone objects.” Two send hearts. Moe reads it and says nothing. A week later, Kevin arrives. He is two metres long, and now Moe objects.",
+        "text": "Jas messages the roommates: “Getting a snake unless anyone objects.” Two send hearts. Moe reads it and says nothing. A week later, Kevin arrives. He is two metres long, and the pet shop doesn’t do returns. Moe objects, from the top of the fridge.",
         "A": "Kevin stays",
         "B": "Kevin goes"
       },
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "Two Biscuits",
-        "text": "Meg’s old dog is called Biscuit. The new neighbours have just named their puppy Biscuit. At the park, one shout brings both.",
+        "text": "Meg’s dog Biscuit is fourteen. The new neighbours let their daughter, who is four, name the puppy, and she chose Biscuit. At the park, every shout brings both dogs, and old Biscuit is worn out.",
         "A": "The puppy stays Biscuit",
         "B": "The puppy gets a new name"
       },
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Five-Dollar Lamp",
-        "text": "At a garage sale, a retired teacher sells Hal a lamp for five dollars and pours him a lemonade. Hal has studied lamps for years. This one is worth four thousand. He keeps a very straight face.",
+        "text": "At a garage sale, a retired teacher sells Hal a lamp for five dollars and pours him a lemonade. It’s worth four thousand. Hal has studied lamps for thirty years, and this is the one he has always wanted. He keeps a very straight face.",
         "A": "Hal keeps the lamp",
         "B": "Hal goes back with the news"
       },
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Villain",
-        "text": "Vera’s hit novel has a villain with her cousin Ned’s laugh, haircut and exact car. Ned’s mother noticed first. Ned is not taking it well.",
+        "text": "Vera’s hit novel has a villain with her cousin Ned’s laugh, haircut and exact car. Ned’s mother noticed first. Now nobody at work will have lunch with him. The movie comes out in May, and they have already bought the car.",
         "A": "The villain stays",
         "B": "The villain gets a new car"
       },
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Million-Dollar Peas",
-        "text": "Uncle Ray bets Edie, five, a million dollars that she can’t finish her peas. The whole table laughs. Edie makes him shake on it. She finishes her peas.",
+        "text": "Uncle Ray owns nine car dealerships. He bets his niece Edie, five, a million dollars that she can’t finish her peas. The whole table laughs. Edie makes him shake on it. It takes her two hours, but she finishes her peas.",
         "A": "Ray owes a million dollars",
         "B": "Ray owes her nothing"
       },
@@ -155,29 +155,61 @@
     }
   ],
   "law": [
-    { "case": "Free Parking", "name": "The rules of Monopoly", "where": "Hasbro",
+    {
+      "case": "Free Parking",
+      "name": "The rules of Monopoly",
+      "where": "Hasbro",
       "text": "Whoever lands on Free Parking “does not receive any money, property or reward of any kind.” It isn’t law, but Ivy will take it.",
-      "url": "https://www.hasbro.com/common/instruct/00009.pdf" },
-    { "case": "The Group Gift", "name": "Felthouse v Bindley", "where": "England, 1862",
+      "url": "https://www.hasbro.com/common/instruct/00009.pdf"
+    },
+    {
+      "case": "The Group Gift",
+      "name": "Felthouse v Bindley",
+      "where": "England, 1862",
       "text": "An uncle wrote to his nephew, “If I hear no more about him, I consider the horse mine.” The nephew didn’t answer. The court said silence hadn’t sold the horse.",
-      "url": "https://www.australiancontractlaw.info/cases/database/felthouse-bindley" },
-    { "case": "The Snake", "name": "Residential Tenancies Act, section 14", "where": "Ontario",
+      "url": "https://www.australiancontractlaw.info/cases/database/felthouse-bindley"
+    },
+    {
+      "case": "The Snake",
+      "name": "Residential Tenancies Act, section 14",
+      "where": "Ontario",
       "text": "A “no pets” clause in a lease is void. That stops the landlord. It doesn’t help with Moe.",
-      "url": "https://www.ontario.ca/laws/statute/06r17" },
-    { "case": "The Five-Dollar Lamp", "name": "Estate of Nelson v. Rice", "where": "Arizona, 2000",
+      "url": "https://www.ontario.ca/laws/statute/06r17"
+    },
+    {
+      "case": "The Five-Dollar Lamp",
+      "name": "Estate of Nelson v. Rice",
+      "where": "Arizona, 2000",
       "text": "A man paid $60 for two paintings at an estate sale, then sold them for $1,072,000. The estate sued, and he kept the money.",
-      "url": "https://elder-law.com/purchase-at-tucson-estate-sale-generates-574730-profit/" },
-    { "case": "The Group Photo", "name": "Aubry v. Éditions Vice-Versa", "where": "Supreme Court of Canada, 1998",
+      "url": "https://elder-law.com/purchase-at-tucson-estate-sale-generates-574730-profit/"
+    },
+    {
+      "case": "The Group Photo",
+      "name": "Aubry v. Éditions Vice-Versa",
+      "where": "Supreme Court of Canada, 1998",
       "text": "A magazine ran a photo of a woman sitting on a Montreal step without asking her. She sued under Quebec’s right to privacy, and won.",
-      "url": "https://globalfreedomofexpression.columbia.edu/cases/aubry-v-editions-vice-versa-inc/" },
-    { "case": "The Villain", "name": "Bindrim v. Mitchell", "where": "California, 1979",
+      "url": "https://globalfreedomofexpression.columbia.edu/cases/aubry-v-editions-vice-versa-inc/"
+    },
+    {
+      "case": "The Villain",
+      "name": "Bindrim v. Mitchell",
+      "where": "California, 1979",
       "text": "A therapist recognized himself in a novel, and witnesses recognized him too. He sued for libel and won.",
-      "url": "https://www.csmonitor.com/1980/0424/042441.html" },
-    { "case": "The Tattoo", "name": "Blue v Ashley", "where": "England, 2017",
+      "url": "https://www.csmonitor.com/1980/0424/042441.html"
+    },
+    {
+      "case": "The Tattoo",
+      "name": "Blue v Ashley",
+      "where": "England, 2017",
       "text": "After a night in the pub, a man said he’d been promised £15 million. The judge found that everyone there had thought it was a joke, including him.",
-      "url": "https://www.judiciary.uk/wp-content/uploads/2017/07/blue-v-ashley-2010726.pdf" },
-    { "case": "The Million-Dollar Peas", "name": "The rock, paper, scissors debt", "where": "Quebec Court of Appeal, 2020",
+      "url": "https://www.judiciary.uk/wp-content/uploads/2017/07/blue-v-ashley-2010726.pdf"
+    },
+    {
+      "case": "The Million-Dollar Peas",
+      "name": "The rock, paper, scissors debt",
+      "where": "Quebec Court of Appeal, 2020",
       "text": "A man lost $517,000 at rock, paper, scissors and mortgaged his house to pay it. The court cancelled the debt: too much luck, and far too much money.",
-      "url": "https://globalnews.ca/news/6862635/quebec-rock-paper-scissors-debt-court/" }
+      "url": "https://globalnews.ca/news/6862635/quebec-rock-paper-scissors-debt-court/"
+    }
   ]
 }

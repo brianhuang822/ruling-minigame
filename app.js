@@ -168,7 +168,7 @@ function laterCase(pair, letter, move, sheet, settled) {
   };
   return `<article class="paper docket ${settled ? '' : 'fresh'}">${sheet}</article>
     <section class="exhibit ${settled ? '' : 'arriving'}" aria-label="Counsel’s exhibit">
-      <div class="head"><p>Counsel: In <button class="recall" aria-expanded="false" aria-controls="earlier"><cite>${esc(name)}</cite></button> you held:</p><p class="sticker">Exhibit <b>${'ABCDEF'[game.step - PAIRS]}</b></p>
+      <div class="head"><p>Counsel: In <button class="recall" aria-expanded="false" aria-controls="earlier"><cite>${esc(name).replace(/\S+$/, '<span>$&</span>')}</cite></button> you held:</p><p class="sticker">Exhibit <b>${'ABCDEF'[game.step - PAIRS]}</b></p>
         <div class="earlier" id="earlier"><p>${esc(pair.first.text)}</p><p class="from">You ruled: ${esc(ruled)}</p></div></div>
       <blockquote class="held">“${rule}”</blockquote>
       <p>${because && `${esc(because)} `}So you must rule <strong>${esc(must)}.</strong></p>

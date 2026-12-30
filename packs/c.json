@@ -13,7 +13,7 @@
       },
       "later": {
         "name": "The Pull-Out Couch",
-        "text": "Five friends agree to split a cottage evenly. Finn arrives last and gets the pull-out couch. He says nothing until the drive home.",
+        "text": "Five friends agree to split a cottage evenly, at $500 each. Finn has to work, gets there last, and is left with the pull-out couch in the kitchen. “It’s fine,” he says, all week. On the drive home, he says it wasn’t.",
         "A": "Finn pays a fifth",
         "B": "Finn pays less"
       },
@@ -24,7 +24,7 @@
         { "after": "B", "text": "Nobody should pay extra to have less fun.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
       ],
       "exceptions": {
-        "A": "except when someone shows up last",
+        "A": "except after a week of saying it’s fine",
         "B": "except on a pull-out couch"
       }
     },
@@ -38,9 +38,9 @@
       },
       "later": {
         "name": "The Proposal",
-        "text": "At his sister’s wedding, without warning his sister, Luke proposes to his girlfriend. She says yes. The whole room cheers, apart from the bride.",
+        "text": "At his sister’s wedding, Luke proposes to his girlfriend, who leaves in the morning for a year in Antarctica. He had asked the groom, who forgot to tell the bride. The answer is yes. The whole room cheers, apart from the bride.",
         "A": "Luke did nothing wrong",
-        "B": "Luke owes the bride an apology"
+        "B": "Luke was wrong to do it"
       },
       "rules": [
         { "after": "A", "text": "If it isn’t written down, it isn’t a rule.", "pointsTo": "A", "lean": "book", "belief": "written", "says": "yes" },
@@ -70,7 +70,7 @@
       "rules": [
         { "after": "A", "text": "Once it’s out, it’s out.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes" },
         { "after": "A", "text": "Good stories are for sharing.", "pointsTo": "A", "lean": "heart", "belief": "copy", "says": "yes" },
-        { "after": "B", "text": "Ask who’s seen it before you talk.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "yes" },
+        { "after": "B", "text": "Give people time to catch up, then say what you like.", "pointsTo": "A", "lean": "heart", "because": "Gil has had since 1995." },
         { "after": "B", "text": "After a week, it’s fair game.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes" }
       ],
       "exceptions": {
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Cat Portrait",
-        "text": "Rhea’s dad painted her a portrait of her cat. She sells it for $900. He hasn’t noticed.",
+        "text": "Rhea’s dad painted her a portrait of her cat. She sells it for $900. Now he keeps asking how it looks over the couch, and the buyer wants $2,000 to sell it back.",
         "A": "The sale stands",
         "B": "Rhea buys it back"
       },
@@ -113,18 +113,18 @@
       },
       "later": {
         "name": "The Zipper Merge",
-        "text": "A lane is closing, and everyone has moved over early. Bo, running late, drives past all of them in the empty lane and merges at the very end. Someone honks the whole way.",
+        "text": "A lane is closing. The sign says to use both lanes to the end, but everyone has moved over early. Bo does what the sign says, drives past all of them, and merges in front of a school bus. It has forty kids on it, and it’s late. Someone honks the whole way.",
         "A": "Bo did it right",
         "B": "Bo should have lined up"
       },
       "rules": [
         { "after": "A", "text": "You can cut in, but only if nobody minds.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "yes", "because": "Somebody minded, with a horn.", "exception": "and honking doesn’t count" },
-        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes", "because": "Using both lanes keeps traffic moving." },
+        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "yes", "because": "There are forty kids on that bus, and one Bo." },
         { "after": "B", "text": "A line is a line.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "B", "text": "Don’t make people feel silly for waiting.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
-        "A": "except when the other lane is empty",
+        "A": "except when the sign says to use both lanes",
         "B": "except when everyone else already lined up"
       }
     },
@@ -138,13 +138,13 @@
       },
       "later": {
         "name": "The Eleventh Nugget",
-        "text": "Quinn orders ten nuggets and counts them at the counter, as always. There are eleven.",
+        "text": "Quinn orders ten nuggets and counts them at the counter, as always. There are eleven. “All ten there?” asks the cashier.",
         "A": "Quinn keeps the nugget",
         "B": "Quinn hands it back"
       },
       "rules": [
-        { "after": "A", "text": "Finders keepers.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes" },
-        { "after": "A", "text": "A little luck is good for you.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no" },
+        { "after": "A", "text": "Once you’re out the door, it’s yours. Until then, it’s theirs.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "yes", "because": "Quinn is still at the counter." },
+        { "after": "A", "text": "You can keep it, but only if you don’t have to lie about it.", "pointsTo": "B", "lean": "heart", "because": "The cashier just asked.", "exception": "or if it’s a nugget" },
         { "after": "B", "text": "If it isn’t yours, give it back.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
         { "after": "B", "text": "Don’t let someone else pay for your good luck.", "pointsTo": "B", "lean": "heart", "because": "Somebody paid for that nugget, and it wasn’t Quinn." }
       ],
@@ -155,17 +155,33 @@
     }
   ],
   "law": [
-    { "case": "The Proposal", "name": "Marriage Act, section 33", "where": "Ontario",
+    {
+      "case": "The Proposal",
+      "name": "Marriage Act, section 33",
+      "where": "Ontario",
       "text": "If the wedding never happens, whose fault it was doesn’t count when someone wants an engagement gift back. Luke should keep the receipt.",
-      "url": "https://lerners.ca/insights/put-a-ring-on-it-and-take-it-back" },
-    { "case": "The Cat Portrait", "name": "Snow v. The Eaton Centre", "where": "Ontario, 1982",
+      "url": "https://lerners.ca/insights/put-a-ring-on-it-and-take-it-back"
+    },
+    {
+      "case": "The Cat Portrait",
+      "name": "Snow v. The Eaton Centre",
+      "where": "Ontario, 1982",
       "text": "A Toronto mall tied red ribbons around the necks of Michael Snow’s sculpted geese. He had made them for the mall, but a judge still ordered the ribbons off by Monday. Rhea may sell the portrait. She should think twice about a ribbon.",
-      "url": "https://www.cipil.law.cam.ac.uk/virtual-museum/snow-v-eaton-centre-ltd-1982-70-cpr-2d-105" },
-    { "case": "The Zipper Merge", "name": "How to zipper merge", "where": "City of Brantford, Ontario",
+      "url": "https://www.cipil.law.cam.ac.uk/virtual-museum/snow-v-eaton-centre-ltd-1982-70-cpr-2d-105"
+    },
+    {
+      "case": "The Zipper Merge",
+      "name": "How to zipper merge",
+      "where": "City of Brantford, Ontario",
       "text": "In heavy traffic, stay in your lane up to the merge point, then take turns. That’s what Bo did.",
-      "url": "https://www.brantford.ca/transportation/traffic/zipper-merge/" },
-    { "case": "The Extra Twenty", "name": "The $194,000 cheque", "where": "Ontario, 2015",
+      "url": "https://www.brantford.ca/transportation/traffic/zipper-merge/"
+    },
+    {
+      "case": "The Extra Twenty",
+      "name": "The $194,000 cheque",
+      "where": "Ontario, 2015",
       "text": "The government sent someone $194,000 by mistake. They had to give it back, with $85,000 in interest and $50,000 in costs.",
-      "url": "https://lians.ca/news/lianswers/monies-paid-under-mistake-of-fact-oops-does-not-mean-woohoo/" }
+      "url": "https://lians.ca/news/lianswers/monies-paid-under-mistake-of-fact-oops-does-not-mean-woohoo/"
+    }
   ]
 }

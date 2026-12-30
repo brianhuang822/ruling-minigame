@@ -13,7 +13,7 @@
       },
       "later": {
         "name": "Drums v. Sleep",
-        "text": "Marcus owns his condo and drums at 2 pm. The nurse downstairs works nights, sleeps until four, and left a very polite note.",
+        "text": "Marcus bought a condo so he could finally have drums. He plays for half an hour a day, at 2 pm. The nurse downstairs works nights, sleeps until four, and left a very polite note.",
         "A": "The drums continue",
         "B": "The drums stop"
       },
@@ -38,19 +38,19 @@
       },
       "later": {
         "name": "The Office Cake",
-        "text": "Leftover cake in the office kitchen, no note. Tom takes half of it home for his kids.",
+        "text": "Everyone had cake at lunch, except Tom, who was at the dentist. At four there are nine slices left in the office kitchen, and no note. Tom takes eight of them home for his kids.",
         "A": "Tom is fine",
         "B": "Tom owes the office a cake"
       },
       "rules": [
         { "after": "A", "text": "If nobody claims it, it’s up for grabs.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes" },
         { "after": "A", "text": "Nobody should be counting slices.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Shared things get split evenly.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "You only have to ask when it’s the last one.", "pointsTo": "A", "lean": "heart", "because": "Half a cake isn’t the last one.", "exception": "or half of what’s left" }
+        { "after": "B", "text": "What’s left goes to whoever’s had the least.", "pointsTo": "A", "lean": "book", "because": "Tom hadn’t had any." },
+        { "after": "B", "text": "You only have to ask when it’s the last one.", "pointsTo": "A", "lean": "heart", "because": "He left the last one.", "exception": "or the eight before it" }
       ],
       "exceptions": {
         "A": "except for leftovers",
-        "B": "except when half the cake goes home with you"
+        "B": "except when eight slices go home with you"
       }
     },
     {
@@ -94,7 +94,7 @@
       },
       "rules": [
         { "after": "A", "text": "Be kind when it can’t be fixed and honest when it can.", "pointsTo": "B", "lean": "heart", "because": "Eli could still have changed his pants." },
-        { "after": "A", "text": "It’s only a lie under oath.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no" },
+        { "after": "A", "text": "You’re allowed to fib about hair, and nothing else.", "pointsTo": "B", "lean": "book", "because": "This was about a party." },
         { "after": "B", "text": "A direct question gets an honest answer.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Speak up if silence will embarrass them later.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }
       ],
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Chili",
-        "text": "Lena enters the office chili contest every year. Rob asked what was in hers, and she told him everything. She never called it a secret. This year he entered the same chili, and beat her.",
+        "text": "Lena enters the office chili contest every year. Rob asked very nicely for her recipe, and she wrote it out for him. She never called it a secret, and he never said it was for the contest. This year he entered the same chili, and beat her.",
         "A": "Rob keeps the trophy",
         "B": "The trophy is Lena’s"
       },
@@ -121,7 +121,7 @@
         { "after": "A", "text": "Nobody owns an idea.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes" },
         { "after": "A", "text": "Being copied is a compliment.", "pointsTo": "A", "lean": "heart", "belief": "copy", "says": "yes" },
         { "after": "B", "text": "Only secrets are off limits.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes", "because": "Nobody called the chili a secret." },
-        { "after": "B", "text": "If you got it from someone, ask before using it.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "yes", "because": "He asked what was in it, not whether he could enter it." }
+        { "after": "B", "text": "Ask nicely and it’s yours. Don’t ask and it isn’t.", "pointsTo": "A", "lean": "heart", "belief": "ask", "says": "yes", "because": "Rob asked very nicely.", "exception": "and you have to mention the trophy" }
       ],
       "exceptions": {
         "A": "except when nobody called it a secret",
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Flat Tire",
-        "text": "Kim borrowed a friend’s car and drove it properly. A tire that was already bald blew on the highway.",
+        "text": "Kim borrowed a friend’s car for a weekend at the lake, and drove it properly. On the highway, a tire that was going bald blew, and took the bumper with it. The repair is $2,000. The friend delivers pizza in that car.",
         "A": "Kim pays",
         "B": "Kim owes nothing"
       },
@@ -155,26 +155,54 @@
     }
   ],
   "law": [
-    { "case": "Recline v. Knees", "name": "Flyers Rights v. FAA", "where": "U.S. Court of Appeals, 2017",
+    {
+      "case": "Recline v. Knees",
+      "name": "Flyers Rights v. FAA",
+      "where": "U.S. Court of Appeals, 2017",
       "text": "Passengers asked for a minimum seat size and were turned down. The judges called it “the Case of the Incredible Shrinking Airline Seat” and told the regulator to take another look.",
-      "url": "https://media.cadc.uscourts.gov/opinions/docs/2017/07/16-1101-1686279.pdf" },
-    { "case": "Recline v. Knees", "name": "In re Flyers Rights", "where": "U.S. Court of Appeals, 2023",
+      "url": "https://media.cadc.uscourts.gov/opinions/docs/2017/07/16-1101-1686279.pdf"
+    },
+    {
+      "case": "Recline v. Knees",
+      "name": "In re Flyers Rights",
+      "where": "U.S. Court of Appeals, 2023",
       "text": "The regulator took that look and said no again. This time the judges let it.",
-      "url": "https://media.cadc.uscourts.gov/opinions/docs/2023/03/22-1004-1988409.pdf" },
-    { "case": "Drums v. Sleep", "name": "Condominium Act, section 117", "where": "Ontario",
+      "url": "https://media.cadc.uscourts.gov/opinions/docs/2023/03/22-1004-1988409.pdf"
+    },
+    {
+      "case": "Drums v. Sleep",
+      "name": "Condominium Act, section 117",
+      "where": "Ontario",
       "text": "Nobody in a condo may make noise that’s a nuisance, annoyance or disruption to somebody else. It doesn’t say what time of day.",
-      "url": "https://www.condoauthorityontario.ca/issues-and-solutions/noise/step-2-legal-considerations/" },
-    { "case": "The Airport Promise", "name": "Gratuitous promises", "where": "University of Waterloo law notes",
+      "url": "https://www.condoauthorityontario.ca/issues-and-solutions/noise/step-2-legal-considerations/"
+    },
+    {
+      "case": "The Airport Promise",
+      "name": "Gratuitous promises",
+      "where": "University of Waterloo law notes",
       "text": "A promise made for nothing in return usually can’t be enforced. Ken can keep the tickets.",
-      "url": "https://ece.uwaterloo.ca/~dwharder/epel/Lecture_materials/Gratuitous_promise.pdf" },
-    { "case": "The Chili", "name": "Lac Minerals v. International Corona", "where": "Supreme Court of Canada, 1989",
+      "url": "https://ece.uwaterloo.ca/~dwharder/epel/Lecture_materials/Gratuitous_promise.pdf"
+    },
+    {
+      "case": "The Chili",
+      "name": "Lac Minerals v. International Corona",
+      "where": "Supreme Court of Canada, 1989",
       "text": "To win a case about a stolen secret, it has to be confidential, shared in confidence, and then misused. Lena never called it a secret.",
-      "url": "https://wiki.ubc.ca/Documentation:Torts/Breach_of_confidence" },
-    { "case": "The Umbrella", "name": "The borrowed handbag", "where": "B.C. Civil Resolution Tribunal, 2023",
+      "url": "https://wiki.ubc.ca/Documentation:Torts/Breach_of_confidence"
+    },
+    {
+      "case": "The Umbrella",
+      "name": "The borrowed handbag",
+      "where": "B.C. Civil Resolution Tribunal, 2023",
       "text": "A friend’s designer bag came back from Dubai damaged. The borrower had to pay $1,468, because a borrower answers for “even the slightest negligence.” Omar’s best defence is that he held it properly.",
-      "url": "https://www.ctvnews.ca/vancouver/article/dispute-over-damage-to-designer-purse-settled-by-bc-tribunal/" },
-    { "case": "The Flat Tire", "name": "Highway Traffic Act, section 84", "where": "Ontario",
+      "url": "https://www.ctvnews.ca/vancouver/article/dispute-over-damage-to-designer-purse-settled-by-bc-tribunal/"
+    },
+    {
+      "case": "The Flat Tire",
+      "name": "Highway Traffic Act, section 84",
+      "where": "Ontario",
       "text": "Nobody may drive an unsafe vehicle, or let someone else drive one. A bald tire could be trouble for Kim and for the friend.",
-      "url": "https://www.ontario.ca/laws/statute/90h08" }
+      "url": "https://www.ontario.ca/laws/statute/90h08"
+    }
   ]
 }
