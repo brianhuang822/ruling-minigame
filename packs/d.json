@@ -7,7 +7,7 @@
       "id": "1",
       "first": {
         "name": "Free Parking",
-        "text": "On Gus’s board, landing on Free Parking wins the whole pot. Ivy finds this out the moment Gus lands on it. It is not in the rule book.",
+        "text": "It’s Monopoly at Gus’s. In his house, landing on Free Parking wins the whole pot. Ivy finds this out the moment Gus lands on it. It is not in the rule book.",
         "A": "Gus takes the pot",
         "B": "The pot goes back"
       },
@@ -49,7 +49,7 @@
         { "after": "B", "text": "Always check with the quiet one.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
       ],
       "exceptions": {
-        "A": "except when it already has a name",
+        "A": "except when the snake already has a name",
         "B": "except when it’s a snake"
       }
     },
@@ -69,7 +69,7 @@
       },
       "rules": [
         { "after": "A", "text": "Whoever got there first gets it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
-        { "after": "A", "text": "There’s room for two.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
+        { "after": "A", "text": "There’s room for two.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Seniority counts.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "B", "text": "Don’t take the thing someone is known for.", "pointsTo": "B", "lean": "heart", "belief": "copy", "says": "no" }
       ],
@@ -94,9 +94,9 @@
       },
       "rules": [
         { "after": "A", "text": "It’s not your job to protect the other side.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no" },
-        { "after": "A", "text": "Luck is part of the fun.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no" },
+        { "after": "A", "text": "Luck is part of the fun.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no", "because": "Nobody plans to find that lamp." },
         { "after": "B", "text": "The win goes to whoever did the homework.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes" },
-        { "after": "B", "text": "If you’d hide how you did it, don’t do it.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }
+        { "after": "B", "text": "If you’d hide how you did it, don’t do it.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except at a garage sale",
@@ -121,7 +121,7 @@
         { "after": "A", "text": "Whoever made it decides.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
         { "after": "A", "text": "If everyone else loves it, let it be.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes" },
         { "after": "B", "text": "You need a yes from everyone in it.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "yes" },
-        { "after": "B", "text": "If it hurts one person, it isn’t funny.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
+        { "after": "B", "text": "If it embarrasses someone, it isn’t worth it.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
       ],
       "exceptions": {
         "A": "except in fiction",
@@ -171,7 +171,7 @@
       "text": "A magazine ran a photo of a woman sitting on a Montreal step without asking her. She sued under Quebec’s right to privacy, and won.",
       "url": "https://globalfreedomofexpression.columbia.edu/cases/aubry-v-editions-vice-versa-inc/" },
     { "case": "The Villain", "name": "Bindrim v. Mitchell", "where": "California, 1979",
-      "text": "A therapist recognized himself in a novel, and so did his witnesses. He sued for libel and won.",
+      "text": "A therapist recognized himself in a novel, and witnesses recognized him too. He sued for libel and won.",
       "url": "https://www.csmonitor.com/1980/0424/042441.html" },
     { "case": "The Tattoo", "name": "Blue v Ashley", "where": "England, 2017",
       "text": "After a night in the pub, a man said he’d been promised £15 million. The judge found that everyone there had thought it was a joke, including him.",

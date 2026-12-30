@@ -49,6 +49,11 @@ function save(links) {
 
 export const hearings = judge => read().filter(r => same(r.name, judge));
 
+// The last hearing of each docket, by the docket's letter.
+export const latest = judge => new Map(hearings(judge).map(r => [r.id, r]));
+
+export const onRecord = link => read().some(r => toLink(r) === toLink(link));
+
 // Looking at an old result again files it only if that docket isn't on the record at all.
 export function file(link, heard) {
   if (heard || !hearings(link.name).some(r => r.id === link.id)) save([...read().filter(r => toLink(r) !== toLink(link)), link]);

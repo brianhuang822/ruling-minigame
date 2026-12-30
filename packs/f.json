@@ -7,19 +7,19 @@
       "id": "1",
       "first": {
         "name": "The Fridge Purge",
-        "text": "The sign says the office fridge gets emptied on Fridays at five. At 5:01, Joan throws out Viktor’s lasagna, along with the nice glass dish it was in.",
+        "text": "The sign says anything left in the office fridge on Friday at five gets thrown out. At 5:01, Joan throws out Viktor’s lasagna, dish and all. It was his grandmother’s dish.",
         "A": "Joan did her job",
-        "B": "Joan owes Viktor a lasagna"
+        "B": "Joan owes Viktor a dish"
       },
       "later": {
         "name": "The Whiteboard",
-        "text": "“DO NOT ERASE,” says the whiteboard. It has said so since 2022. Whoever wrote it has left the company, and Lin needs the board.",
+        "text": "“DO NOT ERASE,” says the whiteboard, over three arrows and the word “Tuesday.” It has been there since 2022. Whoever wrote it has left, and nobody knows what it means. Lin is cleaning the office, and has got as far as the board.",
         "A": "Lin may erase it",
         "B": "The board stays"
       },
       "rules": [
         { "after": "A", "text": "Read the sign.", "pointsTo": "B", "lean": "book" },
-        { "after": "A", "text": "Be nice to whoever does the cleaning.", "pointsTo": "A", "lean": "heart" },
+        { "after": "A", "text": "If someone’s doing the cleaning, let them.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "What you leave behind is still yours.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
         { "after": "B", "text": "Check before you do something you can’t undo.", "pointsTo": "B", "lean": "heart" }
       ],
@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "The Fire Drill",
-        "text": "It’s minus four, and the whole office is on the sidewalk for a fire drill. Winston orders forty hot chocolates and puts all $212 on the company card.",
+        "text": "It’s minus four, and the whole office is on the sidewalk for a fire drill. Winston has the company card, because he buys the stamps. He buys forty hot chocolates with it, for $212. There’s no rule about this yet.",
         "A": "The company pays",
         "B": "Winston pays it back"
       },
@@ -46,7 +46,7 @@
         { "after": "A", "text": "If there’s no policy, there’s no problem.", "pointsTo": "A", "lean": "book", "belief": "written", "says": "yes" },
         { "after": "A", "text": "Cheer people up when you can.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Work things are for work.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Your fun shouldn’t cost everyone else.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "yes" }
+        { "after": "B", "text": "Don’t have fun on other people’s time or money.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when it’s minus four",
@@ -57,19 +57,19 @@
       "id": "3",
       "first": {
         "name": "The Repeated Idea",
-        "text": "Priti has an idea in a meeting. Nobody reacts. Ten minutes later Doug says the same thing, louder, and everyone loves it.",
+        "text": "Priti has an idea in a meeting. Nobody reacts. Doug hears it, spends a week on a budget and four slides, and gets it approved. He doesn’t mention Priti.",
         "A": "Doug gets the credit",
         "B": "Priti gets the credit"
       },
       "later": {
         "name": "The Printer",
-        "text": "Ola spends three weeks trying to fix the printer. Gord walks by, turns it off and on again, and it prints.",
-        "A": "Gord fixed the printer",
-        "B": "Ola fixed the printer"
+        "text": "Ola spends three weeks replacing parts in the broken printer, and nobody notices. Gord walks by, turns it off and on again, and it prints. The boss brings a cake for whoever fixed it.",
+        "A": "The cake is for Gord",
+        "B": "The cake is for Ola"
       },
       "rules": [
         { "after": "A", "text": "Whoever gets it done gets the credit.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Let people enjoy their moment.", "pointsTo": "A", "lean": "heart" },
+        { "after": "A", "text": "Let people have their win.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Whoever started it gets the credit.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "B", "text": "Stick up for whoever got ignored.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
       ],
@@ -82,7 +82,7 @@
       "id": "4",
       "first": {
         "name": "The Sick Day",
-        "text": "Wes calls in sick. At two o’clock his boss sees him on TV, catching a foul ball at the Jays game.",
+        "text": "Wes calls in sick, and his team covers for him. At two o’clock his boss sees him on TV, catching a foul ball at the Jays game.",
         "A": "Wes is in trouble",
         "B": "The boss saw nothing"
       },
@@ -93,9 +93,9 @@
         "B": "The naps continue"
       },
       "rules": [
-        { "after": "A", "text": "Call it what it is.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Don’t leave other people to cover for you.", "pointsTo": "B", "lean": "heart", "because": "Ingrid’s work is done.", "exception": "and don’t nap on them either" },
-        { "after": "B", "text": "What you do with your time off is your business.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "no" },
+        { "after": "A", "text": "If you need a fake excuse, don’t do it.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "It’s only a problem if someone else has to cover for you.", "pointsTo": "B", "lean": "heart", "because": "Nobody is covering for Ingrid." },
+        { "after": "B", "text": "What you do with your time off is your business.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "no", "because": "Her work gets done on time, so one o’clock is hers." },
         { "after": "B", "text": "Everybody needs a break.", "pointsTo": "B", "lean": "heart", "belief": "comfort", "says": "yes" }
       ],
       "exceptions": {
@@ -107,24 +107,24 @@
       "id": "5",
       "first": {
         "name": "The Fish",
-        "text": "At noon, Olga microwaves last night’s salmon. Sixty people work in this room, and now they all know.",
+        "text": "At noon, Olga puts last night’s salmon in the office microwave. Sixty people work in this room, and now they all know.",
         "A": "Olga may have her salmon",
         "B": "No more fish"
       },
       "later": {
         "name": "The Office Dog",
-        "text": "Hana brings her dog, Muffin, to work. Everybody adores Muffin. Karl, at the next desk, has been sneezing since Tuesday.",
+        "text": "Hana has started bringing her dog, Muffin, to work. Everybody adores Muffin. That includes Karl, at the next desk, who has been sneezing since Tuesday.",
         "A": "Muffin stays",
         "B": "Muffin works from home"
       },
       "rules": [
-        { "after": "A", "text": "You can use whatever the office gives you.", "pointsTo": "B", "lean": "book", "because": "The office didn’t give anyone a Muffin.", "exception": "and Muffin" },
+        { "after": "A", "text": "You can use what the office gives you, and nothing else.", "pointsTo": "B", "lean": "book", "because": "The office didn’t give anyone a Muffin.", "exception": "except Muffin" },
         { "after": "A", "text": "If it makes someone’s day, allow it.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "If everyone has to live with it, everyone gets a vote.", "pointsTo": "A", "lean": "book", "because": "Muffin would win that vote." },
         { "after": "B", "text": "Think of whoever sits next to you.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
       ],
       "exceptions": {
-        "A": "except when it’s Muffin",
+        "A": "except when you’ve brought Muffin",
         "B": "except when someone is sneezing"
       }
     },
@@ -132,20 +132,20 @@
       "id": "6",
       "first": {
         "name": "The Mute Button",
-        "text": "Paul has been talking for four minutes with his microphone off. Everyone on the call can see it. He is building to something.",
+        "text": "Paul has been talking for four minutes with his microphone off. Everyone on the call can see it. He is building to something, and the meeting is almost over.",
         "A": "Somebody tells him",
         "B": "They let him finish"
       },
       "later": {
         "name": "Inside Out",
-        "text": "It’s 4:45. Ruth’s sweater has been inside out since nine, and her last meeting is with the CEO.",
+        "text": "It’s 4:45. Ruth’s sweater has been inside out since nine, and nobody has said a word. At five she’s meeting the CEO.",
         "A": "Somebody tells her",
         "B": "Nobody says a word"
       },
       "rules": [
-        { "after": "A", "text": "Say it early or not at all.", "pointsTo": "B", "lean": "book", "because": "It’s 4:45." },
+        { "after": "A", "text": "Tell them in the first five minutes, or not at all.", "pointsTo": "B", "lean": "book", "because": "The sweater has been inside out since nine." },
         { "after": "A", "text": "You’d want to know.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
-        { "after": "B", "text": "Don’t interrupt people.", "pointsTo": "A", "lean": "book", "because": "Ruth’s meeting hasn’t started.", "exception": "and don’t start at 4:45" },
+        { "after": "B", "text": "Wait for a good moment.", "pointsTo": "A", "lean": "book", "because": "There’s still time before her meeting.", "exception": "and 4:45 isn’t one" },
         { "after": "B", "text": "Some things are kinder to ignore.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no" }
       ],
       "exceptions": {

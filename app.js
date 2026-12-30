@@ -1,6 +1,6 @@
 import { PAIRS, ROWS, COLUMNS, findPacks, docket, reasons, quote, decide, constitution, crossExamine, together, precedents, cleanName, toLink, fromLink } from './core.js';
 import { slug, sprite, meaning } from './judges.js';
-import { load, myName, setName, hearings, file, clearRecord, been } from './records.js';
+import { load, myName, setName, hearings, latest, onRecord, file, clearRecord, been } from './records.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -23,6 +23,7 @@ document.addEventListener('input', e => {
   if (e.target.name !== 'judge') return;
   setName(e.target.value);
   showName();
+  allPacks().then(showHeard);
 });
 
 /* ── where we are ── */
@@ -38,7 +39,7 @@ function show(id) {
 async function route() {
   const link = fromLink(location.hash), state = history.state ?? {};
   try {
-    if (link) return renderConstitution(await load(link.id), link, state.mine);
+    if (link) return renderConstitution(await load(link.id), link, state.mine || onRecord(link));
     if (state.game) {
       [pack, game] = [await load(state.game.id), state.game];
       return renderCase();
@@ -74,13 +75,20 @@ function renderHome(problem = '') {
     const picked = $('docket').value;
     if (packs.length) $('docket').innerHTML = packs.map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join('');
     // Someone coming back starts on the first docket they haven't heard, unless they've picked one already.
-    const heard = new Set(hearings(myName()).map(r => r.id)), fresh = packs.find(p => !heard.has(p.id))?.id;
+    const heard = latest(myName()), fresh = packs.find(p => !heard.has(p.id))?.id;
     $('docket').value = [picked !== 'a' && picked, fresh, 'a'].find(id => packs.some(p => p.id === id)) ?? '';
-    showAbout(packs);
+    showHeard(packs);
   });
 }
-const showAbout = packs => { $('about').textContent = packs.find(p => p.id === $('docket').value)?.about ?? ''; };
-$('docket').addEventListener('change', () => allPacks().then(showAbout));
+// Ticks the dockets this judge has heard, and says how the picked one went.
+function showHeard(packs) {
+  const heard = latest(myName()), picked = packs.find(p => p.id === $('docket').value), last = heard.get(picked?.id);
+  for (const option of $('docket').options) option.text = `${heard.has(option.value) ? '✓ ' : ''}${packs.find(p => p.id === option.value)?.title ?? option.text}`;
+  $('about').textContent = picked ? picked.about + (last ? `. You were ${constitution(picked, last.letters, last.moves).judge.name}.` : '') : '';
+  $('mine').hidden = !heard.size;
+  $('count').textContent = `${packs.filter(p => heard.has(p.id)).length} of ${packs.length} dockets heard`;
+}
+$('docket').addEventListener('change', () => allPacks().then(showHeard));
 $('start').addEventListener('submit', e => {
   e.preventDefault();
   start($('docket').value);
@@ -92,14 +100,27 @@ const soOrdered = name => (name ? `So ordered by Judge ${name}` : 'So ordered');
 const stamp = (top, ruling, kind = '') => `<p class="stamp ${kind}"><small>${esc(top)}</small>${esc(ruling)}</p>`;
 const MOVES = {
   f: { name: 'Follow it', effect: 'Your rule stands.', stamp: 'Rule followed' },
-  e: { name: 'Make an exception', effect: 'Your rule gains an exception.', stamp: 'Exception made' },
+  e: { name: 'Make an exception', stamp: 'Exception made' },
   o: { name: 'Overturn it', effect: 'Your rule is struck out.', stamp: 'Rule overturned' },
 };
+
+// The last case is pulled off the pile, so it's plain that a new one is up.
+function turnPage() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const old = $('bench').cloneNode(true), { top, left, width } = $('bench').getBoundingClientRect();
+  for (const e of [old, ...old.querySelectorAll('[id]')]) e.removeAttribute('id');
+  old.inert = true;
+  old.className = 'turned';
+  Object.assign(old.style, { top: `${top}px`, left: `${left}px`, width: `${width}px` });
+  old.addEventListener('animationend', e => { if (e.target === old) old.remove(); });
+  document.body.append(old);
+}
 
 function renderCase({ settled = false } = {}) {
   const i = game.order[game.step], pair = pack.pairs[i], morning = game.step < PAIRS;
   const side = morning ? pair.first : pair.later;
   const sheet = `<div class="line"><span>${esc(pack.title)}</span><span>${morning ? 'Morning' : 'Afternoon'}, case ${game.step % PAIRS + 1} of ${PAIRS}</span></div>
+    <div class="progress" aria-hidden="true">${Array.from({ length: 2 * PAIRS }, (_, n) => `<i class="${n < game.step ? 'done' : n === game.step ? 'now' : ''}"></i>`).join('')}</div>
     <h1 tabindex="-1">${esc(side.name)}</h1>
     <p class="facts">${esc(side.text)}</p>`;
   $('bench').innerHTML = morning ? firstCase(pair, game.letters[i], sheet) : laterCase(pair, game.letters[i], game.moves[i], sheet, settled);
@@ -111,7 +132,7 @@ function renderCase({ settled = false } = {}) {
 
 function firstCase(pair, letter, sheet) {
   if (!letter) {
-    return `<article class="paper docket">${sheet}
+    return `<article class="paper docket fresh">${sheet}
       <p class="ask">Your ruling</p>
       <div class="sides">${['A', 'B'].map(r => `<button class="box" data-ruling="${r}" aria-pressed="false"><b>${esc(pair.first[r])}</b></button>`).join('')}</div>
       <div id="reasons" aria-live="polite"></div>
@@ -141,10 +162,14 @@ function laterCase(pair, letter, move, sheet, settled) {
   const rule = !done ? esc(held)
     : done.struck ? `<del>${esc(held)}</del>`
     : done.clause ? `${esc(held.slice(0, -1))}<ins>, ${esc(done.clause)}</ins>.` : esc(held);
-  const choice = m => `<button class="box" data-move="${m}"><b>${MOVES[m].name}</b><span>${esc(pair.later[decide(pair, letter, m).ruling])}. ${MOVES[m].effect}</span></button>`;
-  return `<article class="paper docket">${sheet}</article>
+  const choice = m => {
+    const { ruling, clause } = decide(pair, letter, m);
+    return `<button class="box" data-move="${m}"><b>${MOVES[m].name}</b><span>${esc(pair.later[ruling])}. ${clause ? `Your rule gains “${esc(clause)}.”` : MOVES[m].effect}</span></button>`;
+  };
+  return `<article class="paper docket ${settled ? '' : 'fresh'}">${sheet}</article>
     <section class="exhibit ${settled ? '' : 'arriving'}" aria-label="Counsel’s exhibit">
-      <div class="head"><p>Counsel: In <cite>${esc(name)}</cite> you held:</p><p class="sticker">Exhibit <b>${'ABCDEF'[game.step - PAIRS]}</b></p></div>
+      <div class="head"><p>Counsel: In <button class="recall" aria-expanded="false" aria-controls="earlier"><cite>${esc(name)}</cite></button> you held:</p><p class="sticker">Exhibit <b>${'ABCDEF'[game.step - PAIRS]}</b></p>
+        <div class="earlier" id="earlier"><p>${esc(pair.first.text)}</p><p class="from">You ruled: ${esc(ruled)}</p></div></div>
       <blockquote class="held">“${rule}”</blockquote>
       <p>${because && `${esc(because)} `}So you must rule <strong>${esc(must)}.</strong></p>
       ${stamp(soOrdered(game.name), ruled)}
@@ -160,9 +185,17 @@ function next() {
   return `<div class="buttons"><button class="go" id="next" aria-describedby="outcome">${label}</button></div>`;
 }
 
+// Counsel's exhibit names the earlier case. Hovering over the name brings that case back up, and so does tapping it.
+function recall(open) {
+  $('bench').querySelector('.recall')?.setAttribute('aria-expanded', open);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') recall(false); });
+document.addEventListener('click', e => { if (!e.target.closest('.recall, .earlier')) recall(false); });
+
 $('bench').addEventListener('click', e => {
   const button = e.target.closest('button');
   if (!button) return;
+  if (button.matches('.recall')) return recall(button.getAttribute('aria-expanded') === 'false');
   const { ruling, letter, move } = button.dataset, i = game.order[game.step];
   if (ruling) return renderReasons(ruling);
   if (letter) game.letters[i] = letter;
@@ -174,6 +207,7 @@ $('bench').addEventListener('click', e => {
     return renderConstitution(pack, link, true);
   }
   history.replaceState({ game }, '');
+  if (!letter && !move) turnPage();
   renderCase({ settled: Boolean(letter || move) });
 });
 
@@ -196,7 +230,7 @@ function map({ row, column }, { f, e, o, hearts }, title) {
 
 // The next docket along that this judge hasn't heard, or simply the next one once they've heard them all.
 function upNext({ id, name }, packs) {
-  const at = packs.findIndex(p => p.id === id), rest = [...packs.slice(at + 1), ...packs.slice(0, at)], heard = new Set(hearings(name).map(r => r.id));
+  const at = packs.findIndex(p => p.id === id), rest = [...packs.slice(at + 1), ...packs.slice(0, at)], heard = latest(name);
   return rest.find(p => !heard.has(p.id)) ?? rest[0];
 }
 
@@ -236,14 +270,51 @@ function realLaw({ letters, moves }, from) {
   </section>` : '';
 }
 
-async function renderConstitution(from, link, mine) {
+const soFar = (heard, { length }) => (heard < length ? `You’ve heard ${heard} of ${length} dockets.` : `You’ve heard all ${length} dockets. Court is adjourned.`);
+
+const plate = (judge, who, tag = 'h2') => `<section class="plate"><div class="canvas c${judge.column}">${sprite(judge.name, true)}</div><p>${esc(who)}</p><${tag} tabindex="-1">${esc(judge.name)}</${tag}><p>${esc(judge.line)}</p></section>`;
+
+// What a friend sees when they open a shared link. They may never have heard of the game, so it says who, then what, then shows one case from start to finish.
+function sharedResult(from, link) {
+  const { judge, tally } = constitution(from, link.letters, link.moves), name = cleanName(link.name), who = name ? `Judge ${name}` : 'This judge', they = name ? who : 'this judge';
+  const DID = { f: `Then a second case put that rule to the test, and ${they} stuck to it.`, e: `Then a second case put that rule to the test, and ${they} added the last part.`, o: `Then a second case put that rule to the test, and ${they} threw it out.` };
+  const BRIEFLY = { f: 'Tested later, and kept.', e: 'Tested later, and the last part was added.', o: 'Tested later, and thrown out.' };
+  const ruling = (i, did) => {
+    const { name: called, ruled, held } = quote(from.pairs[i], link.letters[i]), move = link.moves[i], { clause } = decide(from.pairs[i], link.letters[i], move), rule = esc(clause ? held.slice(0, -1) : held);
+    return `<h3>${esc(called)}</h3><p>${esc(from.pairs[i].first.text)}</p>
+      <p class="sided">${esc(who)} ruled: <b>${esc(ruled)}.</b> The reason:</p>
+      <p class="held">“${move === 'o' ? `<del>${rule}</del>` : rule}${clause ? `<ins>, ${esc(clause)}.</ins>` : ''}”</p><p class="from">${esc(did[move])}</p>`;
+  };
+  const shown = ['e', 'f'].map(m => link.moves.indexOf(m)).find(i => i >= 0) ?? 0; // an amended rule shows the most
+  $('constitution').innerHTML = `${plate(judge, `${who} is`, 'h1')}
+    <form class="paper notice" id="challenge">
+      <p><b>In the Matter of Knees</b> is a game about petty disputes. You take a side in six of them and say why. Then six more come along, and you find out if you meant it.</p>
+      <p>How would you rule?</p>
+      <button class="go">Take the bench</button></form>
+    <section class="paper about"><h2>What that means</h2><div class="meaning">${meaning(judge.name)}</div>
+      <p><a href="archetypes.html">Meet all fifteen judges</a></p></section>
+    <section class="paper sample"><h2>How ${esc(they)} got there</h2>
+      ${ruling(shown, DID)}
+      <details><summary>See the other five cases. (They’re the first half of this docket, so play first if you want them fresh.)</summary>
+        ${[...Array(PAIRS).keys()].filter(i => i !== shown).map(i => ruling(i, BRIEFLY)).join('')}</details></section>
+    ${map(judge, tally, name ? `Where Judge ${name} landed` : 'Where this judge landed')}
+    <div class="after">
+      <div class="buttons"><button class="go" form="challenge">Take the bench</button></div>
+      <p><a href="./">Back to the lobby</a></p>
+    </div>`;
+  const field = $('start').querySelector('.field').cloneNode(true);
+  field.querySelector('input').value = myName();
+  $('challenge').querySelector('.go').before(field);
+  $('challenge').onsubmit = e => { e.preventDefault(); start(link.id); };
+}
+
+async function ownResult(from, link) {
   const { articles, struck, judge, tally } = constitution(from, link.letters, link.moves), name = cleanName(link.name);
-  const title = name ? `The constitution of Judge ${name}` : mine ? 'Your constitution' : 'Another judge’s constitution';
+  const title = name ? `The constitution of Judge ${name}` : 'Your constitution';
   const source = a => `<p class="from">${esc(a.first)}. ${a.struck ? 'Overturned' : a.clause ? 'Amended' : 'Followed'} in ${esc(a.later)}.</p>`;
-  const packs = mine ? await allPacks() : [];
-  if (mine) file(link);
-  const met = mine ? (await been(link.name)).size : 0;
-  const following = mine && upNext(link, packs);
+  const packs = await allPacks();
+  file(link);
+  const met = (await been(link.name)).size, following = upNext(link, packs), heard = latest(link.name).size;
 
   $('constitution').innerHTML = `
     <article class="paper constitution">
@@ -253,44 +324,41 @@ async function renderConstitution(from, link, mine) {
         : '<p class="none">No rule survived the afternoon.</p>'}
       ${struck.length ? `<h2>Struck out</h2><ol class="gone">${struck.map(a => `<li><p class="held"><del>${esc(a.text)}</del></p>${source(a)}</li>`).join('')}</ol>` : ''}
     </article>
-    <section class="plate"><div class="canvas c${judge.column}">${sprite(judge.name, true)}</div><p>${name ? `Judge ${esc(name)} is` : mine ? 'You are' : 'This judge is'}</p><h2>${esc(judge.name)}</h2><p>${esc(judge.line)}</p></section>
-    ${mine ? `<div class="sharing"><div class="buttons">${navigator.share ? '<button class="go" id="share">Share</button>' : ''}<button class="${navigator.share ? 'plain' : 'go'}" id="copy">Copy link</button></div>
-      <p role="status" id="said"></p></div>` : ''}
+    ${plate(judge, name ? `Judge ${name} is` : 'You are')}
+    <div class="sharing"><div class="buttons">${navigator.share ? '<button class="go" id="share">Share</button>' : ''}<button class="${navigator.share ? 'plain' : 'go'}" id="copy">Copy link</button></div>
+      <p role="status" id="said"></p></div>
     <section class="paper about"><h2>What that means</h2><div class="meaning">${meaning(judge.name)}</div>
-      <p>${mine ? `You’ve been ${met} of the fifteen judges. ` : ''}<a href="archetypes.html">${mine ? 'Meet them all' : 'Meet all fifteen judges'}</a></p></section>
-    ${map(judge, tally, name ? `Where Judge ${name} landed` : mine ? 'Where you landed' : 'Where this judge landed')}
+      <p>You’ve been ${met} of the fifteen judges. <a href="archetypes.html">Meet them all</a></p></section>
+    ${realLaw(link, from)}
+    ${map(judge, tally, name ? `Where Judge ${name} landed` : 'Where you landed')}
     ${packs.length > 1 ? `<section class="paper exam" id="exam" tabindex="-1">${examination(link, packs)}</section>` : ''}
     <div class="after">
-      ${mine
-        ? `<div class="buttons"><button class="go" id="next-docket">${packs.length > 1 ? `Next docket: ${esc(following.title)}` : 'Take the bench again'}</button></div>`
-        : '<form class="paper notice" id="challenge"><p>Would you rule the same way on these cases?</p><button class="go">Take the bench</button></form>'}
-      <a href="./">Back to the lobby</a>
-    </div>
-    ${mine ? realLaw(link, from) : ''}`;
+      ${packs.length > 1 ? `<p class="heard" id="so-far">${soFar(heard, packs)}</p>` : ''}
+      <div class="buttons"><button class="go" id="next-docket">${packs.length < 2 ? 'Take the bench again' : heard < packs.length ? `Next docket: ${esc(following.title)}` : `Hear ${esc(following.title)} again`}</button></div>
+      <p><a href="rulings.html">All your rulings</a> <a href="./">Back to the lobby</a></p>
+    </div>`;
 
-  if (mine) {
-    const url = BASE + toLink(link);
-    $('copy').onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(url);
-        $('said').textContent = 'Link copied';
-      } catch { $('said').textContent = 'Copying is blocked here. The link is in your address bar.'; }
-    };
-    if (navigator.share) $('share').onclick = () => navigator.share({ title: document.title, text: `I’m ${judge.name}. ${judge.line}`, url })
-      .catch(e => { if (e.name !== 'AbortError') $('copy').click(); });
-    $('next-docket').onclick = () => start(following?.id ?? link.id);
-    $('exam')?.addEventListener('click', e => {
-      if (e.target.id !== 'clear') return;
-      clearRecord(link);
-      $('exam').innerHTML = examination(link, packs);
-      $('exam').focus();
-    });
-  } else {
-    const field = $('start').querySelector('.field').cloneNode(true);
-    field.querySelector('input').value = myName();
-    $('challenge').querySelector('p').after(field);
-    $('challenge').onsubmit = e => { e.preventDefault(); start(link.id); };
-  }
+  const url = BASE + toLink(link);
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      $('said').textContent = 'Link copied';
+    } catch { $('said').textContent = 'Copying is blocked here. The link is in your address bar.'; }
+  };
+  if (navigator.share) $('share').onclick = () => navigator.share({ title: document.title, text: `I’m ${judge.name}. ${judge.line} It’s a game about petty disputes. How would you rule?`, url })
+    .catch(e => { if (e.name !== 'AbortError') $('copy').click(); });
+  $('next-docket').onclick = () => start(following?.id ?? link.id);
+  $('exam')?.addEventListener('click', e => {
+    if (e.target.id !== 'clear') return;
+    clearRecord(link);
+    $('exam').innerHTML = examination(link, packs);
+    $('so-far').textContent = soFar(1, packs);
+    $('exam').focus();
+  });
+}
+
+async function renderConstitution(from, link, mine) {
+  await (mine ? ownResult : sharedResult)(from, link);
   show('constitution');
   scrollTo(0, 0);
   $('constitution').querySelector('h1').focus({ preventScroll: true });

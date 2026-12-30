@@ -10,10 +10,10 @@ It is a static site with no build step. GitHub Pages serves the repo as is.
 
 - `core.js` has the game logic: hearing order, quotes, exceptions, archetypes, cross-examination and shared links.
 - `app.js` has the page itself, and `style.css` the look.
-- `records.js` loads the packs and keeps the player's name and past dockets in their browser.
+- `records.js` loads the packs and keeps the player's name and past dockets in their browser. `rulings.html` lists every answer they've given, read from there.
 - `packs/` has the cases. Each file is a docket: a theme and six pairs of cases.
 
-A shared link is `#v1.<pack>.<six rule letters a–d>.<six moves f, e or o>`, both in pair order, with `.<name>` at the end if the player gave one. The link holds the whole result, so there is no server. The name is also kept in the player's own browser for next time.
+A shared link is `#v1.<pack>.<six rule letters a–d>.<six moves f, e or o>`, both in pair order, with `.<name>` at the end if the player gave one. The link holds the whole result, so there is no server. Opened in anyone else's browser, it shows a page written for someone new to the game: the archetype, what the game is, and one morning case from start to finish. The other five are folded away, and the afternoon cases are never shown. The name is also kept in the player's own browser for next time.
 
 ## Archetypes
 
@@ -34,11 +34,11 @@ A player's own result compares that docket with the others they have heard under
 
 Most rules answer one of thirteen questions, listed as `BELIEFS` in `core.js`, such as “Do you pay for an accident?” If two dockets answer the same question, the page quotes a rule from each and stamps them consistent or a contradiction. Rules the player overturned don't count.
 
-In a simulation, a player with firm beliefs matched on 99% of questions between two dockets, and one tapping at random matched on 50%. Real players haven't been measured.
+In a simulation, a player with firm beliefs matched on about 98% of questions between two dockets, and one tapping at random matched on half. The simulation takes the tags as given, so it can't show whether a tag is fair: read them. Real players haven't been measured.
 
 ## Real law
 
-Each pack can list real cases and laws that resemble its own. They appear at the end of the player's own result, and not on shared links, where they would give the cases away. They were checked in December 2026.
+Each pack can list real cases and laws that resemble its own. They appear on the player's own result, after the archetype, and not on shared links, where they would give the cases away. They were checked in December 2026.
 
 ## Run and test
 
@@ -53,7 +53,8 @@ Each pack can list real cases and laws that resemble its own. They appear at the
    - `after` is the first ruling that offers the rule, two for A and two for B.
    - `pointsTo` is the ruling it leads to in the later case.
    - `lean` is `book` if the rule is about rules, deals or ownership, and `heart` if it is about how people feel. Each ruling offers one of each, so the player's reason decides the column and not the side they took.
-   - `because` is optional: a short sentence counsel adds when the later case falls outside the rule, such as “He hasn’t found out.” after “It’s only wrong if they find out.”
+   - `because` is optional: a short sentence counsel adds to connect the rule to the later case, such as “He hasn’t found out.” after “It’s only wrong if they find out.” It can only use facts the case text gives.
+   - The ruling has to follow from the rule as it's worded. “If nobody objects, go ahead” says nothing about what to do when somebody does object, so it can't force a ruling there. “You can cut in, but only if nobody minds” can. Avoid opening with “you can only”, which argues against the first ruling it’s offered under. Players notice.
    - `exceptions.A` is the clause added when the player makes an exception by ruling A, and `exceptions.B` when they rule B.
    - `exception` on a rule replaces the shared clause. Use it when the shared clause would read wrongly: “You only have to answer if they ask, except when nobody can prove it” would make Dale answer more, so that rule has “and not even then if nobody can prove it”.
    - `belief` and `says` are optional and go together: the question from `BELIEFS` that the rule answers, and `yes` or `no`. Read the rule next to every other rule on that question. Each pair should be a fair match or a fair contradiction, and if one isn't, leave the rule without a belief.

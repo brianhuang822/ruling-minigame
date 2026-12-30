@@ -21,7 +21,7 @@
         { "after": "A", "text": "Put the bad news in writing.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "yes" },
         { "after": "A", "text": "Nobody should find out the hard way.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
         { "after": "B", "text": "You signed it, you live with it.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Live and let live.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "no" }
+        { "after": "B", "text": "Live and let live.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except before 5 am",
@@ -68,10 +68,10 @@
         "B": "Dale changes the subject"
       },
       "rules": [
-        { "after": "A", "text": "If it came from you, you said it.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If it came from your house, you answer for it.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Admit it before it gets worse.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
         { "after": "B", "text": "You only have to answer if they ask.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "The neighbour asked.", "exception": "and not even then if nobody can prove it" },
-        { "after": "B", "text": "Everyone’s allowed to grumble at home.", "pointsTo": "B", "lean": "heart" }
+        { "after": "B", "text": "What happens at home stays at home.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when there’s a four-year-old in the room",
@@ -88,7 +88,7 @@
       },
       "later": {
         "name": "The Fries",
-        "text": "On date night at the pier, Ed, who drove, says he isn’t hungry and doesn’t want fries. Then he eats half of Nora’s. Nora is staring at him. So is a seagull.",
+        "text": "It’s date night at the pier, and Ed drove. He says he isn’t hungry and doesn’t want fries. Then he eats half of Nora’s. Nora is staring at him. So is a seagull.",
         "A": "Ed keeps eating",
         "B": "Ed buys more fries"
       },
@@ -96,7 +96,7 @@
         { "after": "A", "text": "If you helped, you get a cut.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes" },
         { "after": "A", "text": "If you love someone, they get some of your snacks.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes", "exception": "except when they said they weren’t hungry" },
         { "after": "B", "text": "If you want some, get your own.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "no" },
-        { "after": "B", "text": "If it’ll end in tears, let it go.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
+        { "after": "B", "text": "If it’ll end in tears, don’t eat it.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes", "because": "Look at Nora." }
       ],
       "exceptions": {
         "A": "except with fries",
@@ -143,7 +143,7 @@
         "B": "No tortoise"
       },
       "rules": [
-        { "after": "A", "text": "If the sign says so, it’s so.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If you fit the wording, you’re in.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Let people have their fun.", "pointsTo": "A", "lean": "heart", "belief": "comfort", "says": "yes" },
         { "after": "B", "text": "Age goes by years, not birthdays.", "pointsTo": "A", "lean": "book" },
         { "after": "B", "text": "Be kind to whoever’s working the counter.", "pointsTo": "B", "lean": "heart" }
@@ -159,22 +159,22 @@
       "text": "The seller had written up her ghosts for Reader’s Digest, but the buyer had to find out for himself. The court declared the house haunted “as a matter of law” and said he could try to cancel the deal.",
       "url": "https://blogs.loc.gov/law/2024/10/how-a-house-becomes-legally-haunted-stambovsky-v-ackley-the-ghostbuster-ruling/" },
     { "case": "The Tidy Ghost", "name": "The haunted building", "where": "Ontario, 2013",
-      "text": "The buyer of a commercial building sued over its ghost and lost. The judge noted that nobody could prove there was one.",
+      "text": "The buyer of a commercial building sued because it was said to be haunted. The buyer couldn’t prove there was a ghost, and lost.",
       "url": "https://www.siskinds.com/ghosts-ghouls-and-the-duty-to-disclose/" },
     { "case": "The Rooster", "name": "Maurice the rooster", "where": "Rochefort, France, 2019",
-      "text": "The neighbours sued over the crowing. Maurice won, and his owner was awarded about $1,100.",
+      "text": "The neighbours sued over the crowing. Maurice won, and his owner was awarded about US$1,100.",
       "url": "https://www.voanews.com/a/europe_french-rooster-wins-battle-crow/6175279.html" },
     { "case": "The Goose", "name": "Migratory Birds Regulations", "where": "Canada",
-      "text": "It’s illegal to disturb or remove a migratory bird’s nest while there’s a live bird or viable egg in it. The goose was right about the door.",
+      "text": "Without a permit, it’s illegal to disturb or remove a migratory bird’s nest while there’s a live bird or viable egg in it. The owner can apply for one. The goose has time.",
       "url": "https://www.canada.ca/en/environment-climate-change/services/avoiding-harm-migratory-birds/fact-sheet-nest-protection-under-mbr-2022.html" },
     { "case": "The Four-Year-Old", "name": "Canada Evidence Act, section 16.1", "where": "Canada",
       "text": "Dale’s daughter could testify, if she can understand the questions, answer them, and promise to tell the truth.",
       "url": "https://canada.justice.gc.ca/eng/rp-pr/fl-lf/famil/rr10_vic3/p2.html" },
     { "case": "The Prize Pumpkin", "name": "Dog Owners’ Liability Act, section 2", "where": "Ontario",
-      "text": "An owner pays when their dog bites or attacks a person or a pet. A pumpkin is neither.",
+      "text": "An owner pays when their dog bites or attacks a person or a pet. A pumpkin is neither, so the neighbour would need a different law.",
       "url": "https://www.ontario.ca/laws/statute/90d16" },
     { "case": "The Senior Tortoise", "name": "Human Rights Code, section 15", "where": "Ontario",
       "text": "Better treatment for people 65 and over isn’t age discrimination. The Code is silent on tortoises.",
-      "url": "https://www.ontario.ca/laws/statute/90h19" }
+      "url": "https://www.ohrc.on.ca/en/policy-discrimination-against-older-people-because-age/4-general-principles" }
   ]
 }

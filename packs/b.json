@@ -19,12 +19,12 @@
       },
       "rules": [
         { "after": "A", "text": "If you mark it, it’s yours.", "pointsTo": "A", "lean": "book", "belief": "first", "says": "yes" },
-        { "after": "A", "text": "Never take what someone worked hard for.", "pointsTo": "B", "lean": "heart", "belief": "earn", "says": "yes", "because": "Hank went back to bed.", "exception": "and getting up at seven counts" },
-        { "after": "B", "text": "Don’t hog what everybody uses.", "pointsTo": "B", "lean": "heart", "belief": "share", "says": "yes" },
+        { "after": "A", "text": "Only hard work earns you a spot.", "pointsTo": "B", "lean": "heart", "belief": "earn", "says": "yes", "because": "Putting out four towels isn’t hard work.", "exception": "and getting up at seven counts" },
+        { "after": "B", "text": "Don’t hog what everybody uses.", "pointsTo": "B", "lean": "heart" },
         { "after": "B", "text": "Use it or lose it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "no" }
       ],
       "exceptions": {
-        "A": "except before breakfast",
+        "A": "except when there’s a towel on it",
         "B": "except when you go back to bed"
       }
     },
@@ -46,7 +46,7 @@
         { "after": "A", "text": "Whoever gets the bill gets the say.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
         { "after": "A", "text": "If you can fix it for yourself, don’t change it for everyone.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes" },
         { "after": "B", "text": "Nobody should have to suffer in silence.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" },
-        { "after": "B", "text": "If you share it, you both get a say.", "pointsTo": "B", "lean": "book" }
+        { "after": "B", "text": "If you share it, you both get a say.", "pointsTo": "B", "lean": "book", "because": "Nina has had five turns." }
       ],
       "exceptions": {
         "A": "except in someone else’s car",
@@ -69,8 +69,8 @@
       },
       "rules": [
         { "after": "A", "text": "If it’s on your side, it’s yours.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes" },
-        { "after": "A", "text": "If they won’t miss it, it isn’t stealing.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "no", "because": "The neighbour has noticed.", "exception": "and neither is anything without a password" },
-        { "after": "B", "text": "Whoever looks after it owns it.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
+        { "after": "A", "text": "You can take it, but only if they won’t miss it.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "no", "because": "The neighbour has noticed.", "exception": "or if there’s no password" },
+        { "after": "B", "text": "Whoever looks after it owns it.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Ask first, even if you’re sure they’d say yes.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "yes" }
       ],
       "exceptions": {
@@ -93,7 +93,7 @@
         "B": "It’s Bea’s hoodie now"
       },
       "rules": [
-        { "after": "A", "text": "Nobody should have to replace their own things.", "pointsTo": "A", "lean": "heart", "exception": "except the ones in someone’s engagement photos" },
+        { "after": "A", "text": "Don’t make people buy their own things twice.", "pointsTo": "A", "lean": "heart", "exception": "except the ones in someone’s engagement photos" },
         { "after": "A", "text": "Keep it long enough and you’ve bought it.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "yes" },
         { "after": "B", "text": "If you could wait this long, you don’t need it.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Give it back and all is forgiven.", "pointsTo": "A", "lean": "heart", "belief": "own", "says": "no", "exception": "or get engaged in it and it’s yours" }
@@ -113,7 +113,7 @@
       },
       "later": {
         "name": "The Four O’Clock Cookie",
-        "text": "The rule at home is no sugar before dinner. At Grandma’s, two doors down, there is a cookie at four. The parents have asked her twice.",
+        "text": "At home, the kids get no sugar before dinner. At Grandma’s, two doors down, there is a cookie at four. Their parents have asked her twice to stop.",
         "A": "No more cookies",
         "B": "The cookies continue"
       },
@@ -121,10 +121,10 @@
         { "after": "A", "text": "Whoever you go home to makes the rules.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "If you’re asked to stop, stop.", "pointsTo": "A", "lean": "heart", "belief": "say", "says": "yes" },
         { "after": "B", "text": "Your house, your rules.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "no" },
-        { "after": "B", "text": "The one eating gets a vote.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
+        { "after": "B", "text": "Listen to whoever’s actually eating.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
-        "A": "except right before dinner",
+        "A": "except before dinner",
         "B": "except at Grandma’s"
       }
     },
@@ -146,7 +146,7 @@
         { "after": "A", "text": "You break it, you buy it.", "pointsTo": "A", "lean": "book", "belief": "fault", "says": "yes" },
         { "after": "A", "text": "If you say yes, do it right.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "yes" },
         { "after": "B", "text": "Favours don’t come with a warranty.", "pointsTo": "B", "lean": "heart", "belief": "fault", "says": "no" },
-        { "after": "B", "text": "If nobody gets paid, nobody pays.", "pointsTo": "A", "lean": "book", "belief": "fault", "says": "no", "because": "Dev was paid in pizza.", "exception": "and pizza doesn’t count" }
+        { "after": "B", "text": "If you got paid, you pay, and if you didn’t, you don’t.", "pointsTo": "A", "lean": "book", "because": "Dev was paid in pizza.", "exception": "and pizza doesn’t count" }
       ],
       "exceptions": {
         "A": "except when there’s pizza",
@@ -159,10 +159,10 @@
       "text": "Allowed once the city declares a snow emergency, and for 48 hours after it ends. Banned outright in Bay Village and the South End.",
       "url": "https://www.boston.gov/departments/311/what-do-your-car-when-it-snows" },
     { "case": "The Pool Towels", "name": "The missing sun loungers", "where": "Hanover, Germany, 2026",
-      "text": "A family of four hardly ever got a lounger, because other guests had claimed them with towels. Their tour operator had to pay back another €986.70.",
+      "text": "A family of four hardly ever got a lounger, because other guests had claimed them with towels. The court decided they were owed €986.70 back.",
       "url": "https://www.ctvnews.ca/world/article/tourist-wins-payout-after-missing-out-on-sun-loungers-during-family-vacation/" },
     { "case": "The Thermostat", "name": "Maintenance standards, section 15", "where": "Ontario",
-      "text": "Where a town has no bylaw of its own, a rented home has to be kept at 20 °C or more. If Lou were Ben’s landlord, 17 would be too cold.",
+      "text": "Where a town has no bylaw of its own, a rented home has to be kept at 20 °C or more, unless the tenant controls the heat and can get it there. Ben can, whenever Lou goes out.",
       "url": "https://www.ontario.ca/laws/regulation/060517" },
     { "case": "The Apple Branch", "name": "Mills v Brooker", "where": "England, 1919",
       "text": "Fruit on a branch over the fence still belongs to the owner of the tree, picked or not. You may cut the branch back, but you can’t keep the apples.",
@@ -171,13 +171,13 @@
       "text": "Police arrested a man for getting onto someone else’s wireless network. The charge was theft of communications.",
       "url": "https://www.michaelgeist.ca/2006/03/ontario-police-arrest-man-for-war-driving/" },
     { "case": "The Second Breakfast", "name": "Ozzy the cat", "where": "London, England",
-      "text": "Two households spent more than £20,000 on lawyers over who could feed Ozzy. It settled before trial, with a legally binding promise to stop the tinned fish.",
+      "text": "A four-year fight over who could feed Ozzy ran up more than £20,000 in legal fees. It settled before trial, with a legally binding promise to stop the tinned fish.",
       "url": "https://www.citizen.co.za/news/news-world/london-neighbours-spend-more-than-r370k-in-legal-battle-over-cat/" },
     { "case": "The Four O’Clock Cookie", "name": "Chapman v. Chapman", "where": "Ontario Court of Appeal, 2001",
       "text": "A grandmother asked the court for access to her grandchildren. It left the decision to the parents.",
       "url": "https://canada.justice.gc.ca/eng/rp-pr/fl-lf/famil/2003_15/2.html" },
     { "case": "The Fern", "name": "Chaudhry v Prabhakar", "where": "English Court of Appeal",
-      "text": "Someone helped a friend choose a used car, for free, and didn’t ask about its replaced bonnet. The car wasn’t roadworthy, and the favour had to be paid for.",
+      "text": "Someone helped a friend choose a used car, for free, and didn’t ask about its replaced hood. The car wasn’t roadworthy, and the favour had to be paid for.",
       "url": "https://www.ashfords.co.uk/insights/articles/don-t-undervalue-your-advice" }
   ]
 }

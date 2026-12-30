@@ -13,19 +13,19 @@
       },
       "later": {
         "name": "The Gingerbread House",
-        "text": "Hansel and Gretel are lost and starving. The house is made of gingerbread, and they eat a window. The owner is home.",
+        "text": "Hansel and Gretel are lost and starving. The house is made of gingerbread and the door is shut, so they eat a window. The owner is home.",
         "A": "The children may eat",
         "B": "They owe her a window"
       },
       "rules": [
-        { "after": "A", "text": "An open door is an invitation.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "no", "because": "This door was shut.", "exception": "and so is an edible one" },
+        { "after": "A", "text": "You can help yourself, but only if the door’s open.", "pointsTo": "B", "lean": "book", "because": "This door was shut.", "exception": "or made of gingerbread" },
         { "after": "A", "text": "If you’re hungry, eat.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "If you didn’t bring it, don’t eat it.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
-        { "after": "B", "text": "Somebody was looking forward to that.", "pointsTo": "B", "lean": "heart", "exception": "except when it was a window" }
+        { "after": "B", "text": "Don’t eat what someone made for themselves.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when it’s a house",
-        "B": "except when it’s holding up the roof"
+        "B": "except when it’s somebody’s window"
       }
     },
     {
@@ -38,7 +38,7 @@
       },
       "later": {
         "name": "Rumpelstiltskin",
-        "text": "The queen promised a little man her firstborn if he spun a room full of straw into gold. He spun it. Now there’s a baby, and he has come to collect.",
+        "text": "The king wanted a room full of straw spun into gold by morning. The queen promised a little man her firstborn if he’d do it, and he did. Now there’s a baby, and he has come to collect.",
         "A": "He gets the baby",
         "B": "The baby stays"
       },
@@ -71,10 +71,10 @@
         { "after": "A", "text": "A trade is a trade.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Let people take a chance.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "You can’t trade what isn’t yours.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Don’t take advantage of someone who trusts you.", "pointsTo": "B", "lean": "heart" }
+        { "after": "B", "text": "Don’t take advantage of someone who doesn’t know better.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
-        "A": "except when you get a shiny new one",
+        "A": "except for a shiny new lamp",
         "B": "except when there’s a genie in it"
       }
     },
@@ -89,17 +89,17 @@
       "later": {
         "name": "The Ant and the Grasshopper",
         "text": "The ant stored food all summer and told the grasshopper to do the same. The grasshopper played him the fiddle instead. Now it’s snowing, and the grasshopper is at the door.",
-        "A": "The ant says no",
+        "A": "The ant may say no",
         "B": "The ant shares"
       },
       "rules": [
         { "after": "A", "text": "If you didn’t help, you don’t get any.", "pointsTo": "A", "lean": "book", "belief": "earn", "says": "yes" },
         { "after": "A", "text": "Be good to whoever’s good to you.", "pointsTo": "B", "lean": "heart", "because": "He did play the fiddle all summer." },
-        { "after": "B", "text": "You can only say no if you warned them first.", "pointsTo": "A", "lean": "book", "because": "The ant did warn him.", "exception": "and not when it’s snowing" },
-        { "after": "B", "text": "Never eat in front of someone hungry.", "pointsTo": "B", "lean": "heart", "belief": "share", "says": "yes" }
+        { "after": "B", "text": "You can say no, but only if you warned them first.", "pointsTo": "A", "lean": "book", "because": "The ant did warn him.", "exception": "and not when it’s snowing" },
+        { "after": "B", "text": "Never let someone go hungry while you eat.", "pointsTo": "B", "lean": "heart", "belief": "share", "says": "yes" }
       ],
       "exceptions": {
-        "A": "except when it has to last until April",
+        "A": "except when the food has to last until April",
         "B": "except when it’s snowing"
       }
     },
@@ -118,9 +118,9 @@
         "B": "The mirror fibs"
       },
       "rules": [
-        { "after": "A", "text": "If it’s true, you can say it.", "pointsTo": "A", "lean": "book" },
+        { "after": "A", "text": "If it’s true, say it.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "A friend would tell you.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
-        { "after": "B", "text": "If nobody asked, don’t answer.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "The queen did ask.", "exception": "and don’t give the queen ideas" },
+        { "after": "B", "text": "Wait until you’re asked.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "The queen did ask.", "exception": "and don’t give the queen ideas" },
         { "after": "B", "text": "Don’t ruin someone’s parade.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no" }
       ],
       "exceptions": {
@@ -132,7 +132,7 @@
       "id": "6",
       "first": {
         "name": "The Pied Piper",
-        "text": "The town offers the piper a thousand coins to get rid of the rats. It takes him one song. The mayor says fifty sounds about right.",
+        "text": "The town offers the piper a thousand coins to get rid of the rats. It takes him one song, and the rats only go as far as the next town. The mayor says fifty sounds about right.",
         "A": "The piper gets a thousand",
         "B": "The piper gets fifty"
       },
@@ -143,10 +143,10 @@
         "B": "He owes the elves nothing"
       },
       "rules": [
-        { "after": "A", "text": "Pay what you agreed to pay.", "pointsTo": "B", "lean": "book", "because": "He never agreed to anything.", "exception": "and if you never agreed, pay anyway" },
+        { "after": "A", "text": "You owe what you agreed to, no more and no less.", "pointsTo": "B", "lean": "book", "because": "He never agreed to anything." },
         { "after": "A", "text": "Good work deserves good money.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Pay for the hours.", "pointsTo": "A", "lean": "book", "because": "The elves are there all night." },
-        { "after": "B", "text": "If it was easy for you, don’t make a fuss.", "pointsTo": "B", "lean": "heart" }
+        { "after": "B", "text": "Pay for the hours.", "pointsTo": "A", "lean": "book", "because": "The elves put in hours every night." },
+        { "after": "B", "text": "If it was easy for you, be easy about the money.", "pointsTo": "B", "lean": "heart", "because": "The elves have never sent a bill." }
       ],
       "exceptions": {
         "A": "except when it’s every night",
@@ -167,14 +167,14 @@
       "name": "Child, Youth and Family Services Act, section 240",
       "where": "Ontario",
       "text": "Nobody may give or receive “a payment or reward of any kind” for an adoption, before or after the baby is born. Gold is a payment.",
-      "url": "https://www.ontario.ca/laws/statute/17c14"
+      "url": "https://www.ontario.ca/laws/statute/17c14#BK344"
     },
     {
       "case": "The Old Lamp",
       "name": "Sale of Goods Act, section 22",
       "where": "Ontario",
       "text": "If you sell something that isn’t yours, the buyer usually doesn’t end up owning it. This was a swap, so the stranger would argue it wasn’t a sale.",
-      "url": "https://www.ontario.ca/laws/statute/90s01"
+      "url": "https://www.ontario.ca/laws/statute/90s01#BK22"
     },
     {
       "case": "The Elves and the Shoemaker",

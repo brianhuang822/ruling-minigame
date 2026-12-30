@@ -20,7 +20,7 @@
       "rules": [
         { "after": "A", "text": "Dibs is dibs.", "pointsTo": "A", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "A", "text": "Let whoever wants it most have it.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "You have to be there to claim it.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
+        { "after": "B", "text": "You have to be there to claim it.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Yelling shouldn’t get you things.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
@@ -32,7 +32,7 @@
       "id": "2",
       "first": {
         "name": "The Tooth",
-        "text": "Ollie lost a tooth at school. Then he lost the tooth. He leaves a note under his pillow explaining the situation.",
+        "text": "Ollie lost a tooth at school. Then he lost the tooth. He leaves a note under his pillow explaining the situation. It’s his third note this year.",
         "A": "Ollie gets the money",
         "B": "No tooth, no money"
       },
@@ -44,9 +44,9 @@
       },
       "rules": [
         { "after": "A", "text": "A good explanation counts.", "pointsTo": "A", "lean": "book" },
-        { "after": "A", "text": "Losing it was bad enough.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "no", "exception": "except when it was fractions" },
+        { "after": "A", "text": "Losing it is punishment enough.", "pointsTo": "A", "lean": "heart", "belief": "fault", "says": "no", "exception": "except when it’s fractions" },
         { "after": "B", "text": "You have to hand it in to get paid.", "pointsTo": "B", "lean": "book", "belief": "earn", "says": "yes" },
-        { "after": "B", "text": "That’s how you learn to look after things.", "pointsTo": "B", "lean": "heart", "belief": "fault", "says": "yes" }
+        { "after": "B", "text": "If you didn’t look after it, that’s on you.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
         "A": "except when you brought the X-ray",
@@ -70,7 +70,7 @@
       "rules": [
         { "after": "A", "text": "Everybody gets a turn.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "A little competition is fun.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Get your own idea.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "no", "because": "An astronaut is a different idea.", "exception": "and save it for next week" },
+        { "after": "B", "text": "It’s fine as long as it’s your own idea.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "no", "because": "An astronaut isn’t a copy of a hamster." },
         { "after": "B", "text": "Don’t show up a friend.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
@@ -82,7 +82,7 @@
       "id": "4",
       "first": {
         "name": "The Substitute",
-        "text": "The substitute teacher asks if there was any homework. The class says no. Owen puts up his hand.",
+        "text": "The substitute teacher asks if there was any homework. There was. The class says no. Owen puts up his hand.",
         "A": "Owen tells the truth",
         "B": "Owen puts his hand down"
       },
@@ -93,10 +93,10 @@
         "B": "Rosie is still winning"
       },
       "rules": [
-        { "after": "A", "text": "If someone asks, tell them.", "pointsTo": "B", "lean": "book", "because": "Rosie hasn’t asked.", "exception": "and tell them about the pizza either way" },
+        { "after": "A", "text": "Answer when you’re asked, and not before.", "pointsTo": "B", "lean": "book", "because": "Rosie hasn’t asked.", "belief": "truth", "says": "no" },
         { "after": "A", "text": "Don’t make a fool of someone who trusts you.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
         { "after": "B", "text": "Finding out is their job.", "pointsTo": "B", "lean": "book", "belief": "truth", "says": "no" },
-        { "after": "B", "text": "Stick with your friends.", "pointsTo": "A", "lean": "heart", "because": "Rosie is your friend." }
+        { "after": "B", "text": "Stick with your friends.", "pointsTo": "A", "lean": "heart", "because": "Rosie is a friend too." }
       ],
       "exceptions": {
         "A": "except when there’s pizza",
@@ -114,7 +114,7 @@
       "later": {
         "name": "The Science Fair",
         "text": "Ivan’s volcano has a hydraulic pump, real smoke and a control panel. His dad is an engineer. Ivan carried it in from the car.",
-        "A": "Ivan gets the ribbon",
+        "A": "Ivan gets a ribbon",
         "B": "No ribbon for Ivan"
       },
       "rules": [
@@ -132,14 +132,14 @@
       "id": "6",
       "first": {
         "name": "The Party Invitations",
-        "text": "Nell is turning seven and may invite ten kids. There are eleven others in her class.",
+        "text": "Nell is turning seven and wants the trampoline place, which takes ten guests. There are eleven others in her class.",
         "A": "Nell picks ten",
-        "B": "Nell invites all eleven"
+        "B": "Nell invites all eleven somewhere else"
       },
       "later": {
         "name": "The Tent",
-        "text": "Beth’s tent sleeps four. There are five cousins, and the fifth is Murray, who is three and sings in his sleep.",
-        "A": "Murray sleeps in the house",
+        "text": "Beth’s tent sleeps four. There are five cousins, and the fifth is Murray, who is three and sings in his sleep. Beth says four means four.",
+        "A": "Murray can sleep in the house",
         "B": "They make room for Murray"
       },
       "rules": [
@@ -149,8 +149,8 @@
         { "after": "B", "text": "Nobody should be the only one left out.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
-        "A": "except when he sings in his sleep",
-        "B": "except when he’s already in his sleeping bag"
+        "A": "except whoever sings in their sleep",
+        "B": "except when Murray’s already in his sleeping bag"
       }
     }
   ],
@@ -159,7 +159,7 @@
       "case": "Shotgun",
       "name": "Child car safety, Parachute",
       "where": "Canada",
-      "text": "Canada’s injury prevention charity says anyone under 13 is safest in the back. If neither of them is 13, nobody gets shotgun.",
+      "text": "Canada’s injury prevention charity says anyone under 13 is safest in the back. If they’re both under 13, nobody gets shotgun.",
       "url": "https://parachute.ca/en/injury-topic/car-seats/child-car-safety/"
     },
     {
@@ -173,7 +173,7 @@
       "case": "The Lemonade Stand",
       "name": "The Andrews sisters’ stand",
       "where": "Ottawa, 2016",
-      "text": "An officer shut down two sisters, five and seven, for selling lemonade on federal land without a permit. The next day the commission said sorry.",
+      "text": "An officer shut down two sisters, five and seven, for selling lemonade on federal land without a permit. The next day the National Capital Commission said sorry.",
       "url": "https://globalnews.ca/news/2801824/ottawa-girls-lemonade-stand-shut-down-for-not-having-permit"
     },
     {

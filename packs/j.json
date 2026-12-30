@@ -20,7 +20,7 @@
       "rules": [
         { "after": "A", "text": "If someone does the work, they get something.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Be nice to anyone who comes out in the cold.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "If you didn’t order it, you don’t owe for it.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "yes" },
+        { "after": "B", "text": "If you didn’t order it, you don’t owe for it.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Nobody should feel trapped on their own doorstep.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
@@ -32,13 +32,13 @@
       "id": "2",
       "first": {
         "name": "The Early Midnight",
-        "text": "On New Year’s Eve, the parents set every clock ahead three hours. The kids cheer at “midnight” and are asleep by 9:15.",
+        "text": "On New Year’s Eve, the parents set every clock ahead three hours. The kids cheer at “midnight” and are asleep by 9:15. The oldest is eleven, and has told her whole class she stayed up.",
         "A": "The parents did fine",
         "B": "The kids were owed a real midnight"
       },
       "later": {
         "name": "The Groundhog",
-        "text": "It’s Groundhog Day, and the groundhog won’t wake up. Eight hundred people and a TV crew are waiting. The mayor holds up a stuffed one and predicts an early spring.",
+        "text": "It’s Groundhog Day, and the groundhog won’t wake up. Eight hundred people and a TV crew are waiting. The mayor holds up a stuffed one and predicts an early spring. The crowd cheers.",
         "A": "The mayor did fine",
         "B": "The crowd was owed a real groundhog"
       },
@@ -71,7 +71,7 @@
         { "after": "A", "text": "Everybody had their chance.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Let kids be kids.", "pointsTo": "A", "lean": "heart", "because": "Sixteen still counts." },
         { "after": "B", "text": "Nobody needs thirty of anything.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "yes" },
-        { "after": "B", "text": "Leave some for the little ones.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes", "because": "The little ones are in bed.", "exception": "and when the sign says one, take one" }
+        { "after": "B", "text": "The little ones go first.", "pointsTo": "A", "lean": "heart", "because": "The little ones are all in bed.", "exception": "and when the sign says one, take one" }
       ],
       "exceptions": {
         "A": "except at 8:55 on Halloween",
@@ -93,7 +93,7 @@
         "B": "The tree goes"
       },
       "rules": [
-        { "after": "A", "text": "If you keep it up to date, it can stay up.", "pointsTo": "B", "lean": "book", "because": "Nobody has put a heart on the tree.", "exception": "and so can anything with a cat in it" },
+        { "after": "A", "text": "It can stay up, but only if you keep it up to date.", "pointsTo": "B", "lean": "book", "because": "Nobody has put a heart on the tree." },
         { "after": "A", "text": "If it makes people smile, leave it alone.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "Every season ends.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Other people have to look at it too.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
@@ -107,7 +107,7 @@
       "id": "5",
       "first": {
         "name": "The Christmas Baby",
-        "text": "Noelle was born on December 25. Every year she gets one present, “for both.”",
+        "text": "Noelle was born on December 25. Every year she gets one present, “for both.” It is always a very big one.",
         "A": "One present is fine",
         "B": "Noelle gets two"
       },
@@ -115,16 +115,16 @@
         "name": "The Twins",
         "text": "Mia and Theo are turning five, and there is one cake. Mia asked for a unicorn. Theo asked for a digger. The cake is a unicorn.",
         "A": "One cake is fine",
-        "B": "Theo gets a digger"
+        "B": "Theo gets a digger cake"
       },
       "rules": [
         { "after": "A", "text": "One day, one party.", "pointsTo": "A", "lean": "book" },
         { "after": "A", "text": "Don’t keep count.", "pointsTo": "A", "lean": "heart", "belief": "share", "says": "yes" },
-        { "after": "B", "text": "Two celebrations, two presents.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "Two celebrations, two of everything.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Everyone should get their own day.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
       ],
       "exceptions": {
-        "A": "except when it’s a unicorn",
+        "A": "except when there’s a unicorn",
         "B": "except when one of you wanted a digger"
       }
     },
@@ -138,7 +138,7 @@
       },
       "later": {
         "name": "The Horse",
-        "text": "Nigel and Faye go out as a horse every Halloween. This is year six, and Nigel has always been the back half. He is very good at it.",
+        "text": "Nigel and Faye go out as a horse every Halloween. This is year six, and Nigel has always been the back half. He has never complained. He is very good at it.",
         "A": "Nigel stays at the back",
         "B": "Nigel gets the front"
       },
@@ -149,7 +149,7 @@
         { "after": "B", "text": "Look out for the one who never complains.", "pointsTo": "B", "lean": "heart", "belief": "crowd", "says": "no" }
       ],
       "exceptions": {
-        "A": "except when he’s very good at it",
+        "A": "except when they’re very good at it",
         "B": "except after six years of it"
       }
     }
@@ -160,7 +160,7 @@
       "name": "Consumer Protection Act, section 13",
       "where": "Ontario",
       "text": "When a business does something you never asked for, you don’t owe it anything. Whether two kids with a shovel are a business is another question.",
-      "url": "https://www.ontario.ca/laws/statute/02c30"
+      "url": "https://www.ontario.ca/laws/statute/02c30#BK14"
     },
     {
       "case": "The Groundhog",
@@ -173,7 +173,7 @@
       "case": "The Candy Bowl",
       "name": "The trick-or-treat bylaw",
       "where": "Bathurst, New Brunswick, 2017",
-      "text": "The city banned trick-or-treating for anyone over 16, with a curfew of 8 pm. Tariq is young enough and 55 minutes late.",
+      "text": "The city eased its ban on teenage trick-or-treaters: the limit went from 14 to 16, and the curfew from 7 to 8 pm. Tariq is young enough and 55 minutes late.",
       "url": "https://globalnews.ca/news/3756827/new-brunswick-city-bans-trick-or-treating-for-kids-over-16-sets-halloween-curfew"
     },
     {

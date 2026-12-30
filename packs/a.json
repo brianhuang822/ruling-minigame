@@ -7,7 +7,7 @@
       "id": "1",
       "first": {
         "name": "Recline v. Knees",
-        "text": "Six-hour flight. Dana reclines fully. The man behind can’t open his laptop and wants her upright.",
+        "text": "Six-hour flight. Dana reclines fully. The man behind can’t open his laptop, and asks nicely if she’d sit up.",
         "A": "Dana may recline",
         "B": "Dana sits up"
       },
@@ -45,33 +45,33 @@
       "rules": [
         { "after": "A", "text": "If nobody claims it, it’s up for grabs.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes" },
         { "after": "A", "text": "Nobody should be counting slices.", "pointsTo": "A", "lean": "heart" },
-        { "after": "B", "text": "Shared things get split evenly.", "pointsTo": "B", "lean": "book", "belief": "share", "says": "yes" },
-        { "after": "B", "text": "Never take the last one without asking.", "pointsTo": "A", "lean": "heart", "belief": "own", "says": "no", "because": "Half a cake isn’t the last one.", "exception": "or half of it either" }
+        { "after": "B", "text": "Shared things get split evenly.", "pointsTo": "B", "lean": "book" },
+        { "after": "B", "text": "You only have to ask when it’s the last one.", "pointsTo": "A", "lean": "heart", "because": "Half a cake isn’t the last one.", "exception": "or half of what’s left" }
       ],
       "exceptions": {
         "A": "except for leftovers",
-        "B": "except when you take half"
+        "B": "except when half the cake goes home with you"
       }
     },
     {
       "id": "3",
       "first": {
         "name": "The Airport Promise",
-        "text": "In March, Ken said “sure, I’ll drive you.” The flight is Friday. On Tuesday he is given concert tickets for Friday.",
+        "text": "Two months ago, Ken told Jill, “Sure, I’ll drive you to the airport.” Her flight is Friday night. On Tuesday, someone gives him concert tickets for Friday night. She hasn’t booked a cab. It would be $90.",
         "A": "Ken drives",
         "B": "Ken is off the hook"
       },
       "later": {
         "name": "The Someday Kitten",
-        "text": "Mia once told her nephew, seven, “one day I’ll get you a kitten.” He has picked one out. Its name is Gravy.",
+        "text": "Two years ago, Mia told her nephew, “One day I’ll get you a kitten.” He’s seven now, and his parents say it’s up to her. He has bought a bowl and picked one out. Its name is Gravy.",
         "A": "Mia owes him Gravy",
-        "B": "No kitten"
+        "B": "Mia can say no"
       },
       "rules": [
         { "after": "A", "text": "A yes is a yes, however casual.", "pointsTo": "A", "lean": "book", "belief": "word", "says": "yes" },
         { "after": "A", "text": "If someone planned around your word, you owe it.", "pointsTo": "A", "lean": "heart", "belief": "word", "says": "yes" },
         { "after": "B", "text": "Casual offers expire.", "pointsTo": "B", "lean": "book", "belief": "word", "says": "no" },
-        { "after": "B", "text": "You can back out with fair notice.", "pointsTo": "B", "lean": "heart", "belief": "word", "says": "no" }
+        { "after": "B", "text": "You can change your mind while there’s still time.", "pointsTo": "B", "lean": "heart", "belief": "word", "says": "no", "because": "Nobody has bought the kitten yet." }
       ],
       "exceptions": {
         "A": "except when you promised a child",
@@ -88,12 +88,12 @@
       },
       "later": {
         "name": "The Surprise Party",
-        "text": "Eli asks, “Are you throwing me a party?” His wife says no. He walks into it in sweatpants, in front of sixty people with their phones out.",
+        "text": "Eli asks, “Are you throwing me a party?” His wife says no, and tells him to wear something nice anyway. He walks into it in sweatpants, in front of sixty people with their phones out.",
         "A": "She did right",
         "B": "She should have told him"
       },
       "rules": [
-        { "after": "A", "text": "Kindness beats accuracy when nothing can be changed.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no", "because": "Eli could still have changed his pants.", "exception": "or when there’s a surprise to protect" },
+        { "after": "A", "text": "Be kind when it can’t be fixed and honest when it can.", "pointsTo": "B", "lean": "heart", "because": "Eli could still have changed his pants." },
         { "after": "A", "text": "It’s only a lie under oath.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no" },
         { "after": "B", "text": "A direct question gets an honest answer.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Speak up if silence will embarrass them later.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }
@@ -113,18 +113,18 @@
       },
       "later": {
         "name": "The Chili",
-        "text": "Rob asked what was in Lena’s chili. She told him everything and never called it a secret. He entered it in the office contest and won.",
+        "text": "Lena enters the office chili contest every year. Rob asked what was in hers, and she told him everything. She never called it a secret. This year he entered the same chili, and beat her.",
         "A": "Rob keeps the trophy",
         "B": "The trophy is Lena’s"
       },
       "rules": [
         { "after": "A", "text": "Nobody owns an idea.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes" },
         { "after": "A", "text": "Being copied is a compliment.", "pointsTo": "A", "lean": "heart", "belief": "copy", "says": "yes" },
-        { "after": "B", "text": "What’s said in confidence is off limits.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "no", "because": "Nobody called the chili a secret.", "exception": "and so is anything that wins a trophy" },
-        { "after": "B", "text": "If you got it from someone, ask before using it.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "yes" }
+        { "after": "B", "text": "Only secrets are off limits.", "pointsTo": "A", "lean": "book", "belief": "copy", "says": "yes", "because": "Nobody called the chili a secret." },
+        { "after": "B", "text": "If you got it from someone, ask before using it.", "pointsTo": "B", "lean": "heart", "belief": "ask", "says": "yes", "because": "He asked what was in it, not whether he could enter it." }
       ],
       "exceptions": {
-        "A": "except when they told you freely",
+        "A": "except when nobody called it a secret",
         "B": "except when there’s a trophy"
       }
     },
@@ -138,9 +138,9 @@
       },
       "later": {
         "name": "The Flat Tire",
-        "text": "Kim borrowed a friend’s car. A tire that was already bald blew on the highway.",
+        "text": "Kim borrowed a friend’s car and drove it properly. A tire that was already bald blew on the highway.",
         "A": "Kim pays",
-        "B": "The friend pays"
+        "B": "Kim owes nothing"
       },
       "rules": [
         { "after": "A", "text": "If it’s in your hands, it’s on you.", "pointsTo": "A", "lean": "book", "belief": "fault", "says": "yes" },
@@ -158,9 +158,12 @@
     { "case": "Recline v. Knees", "name": "Flyers Rights v. FAA", "where": "U.S. Court of Appeals, 2017",
       "text": "Passengers asked for a minimum seat size and were turned down. The judges called it “the Case of the Incredible Shrinking Airline Seat” and told the regulator to take another look.",
       "url": "https://media.cadc.uscourts.gov/opinions/docs/2017/07/16-1101-1686279.pdf" },
+    { "case": "Recline v. Knees", "name": "In re Flyers Rights", "where": "U.S. Court of Appeals, 2023",
+      "text": "The regulator took that look and said no again. This time the judges let it.",
+      "url": "https://media.cadc.uscourts.gov/opinions/docs/2023/03/22-1004-1988409.pdf" },
     { "case": "Drums v. Sleep", "name": "Condominium Act, section 117", "where": "Ontario",
-      "text": "Nobody in a condo may make unreasonable noise that is “a nuisance, annoyance or disruption” to someone else. It doesn’t say what time of day.",
-      "url": "https://www.ontario.ca/laws/statute/98c19" },
+      "text": "Nobody in a condo may make noise that’s a nuisance, annoyance or disruption to somebody else. It doesn’t say what time of day.",
+      "url": "https://www.condoauthorityontario.ca/issues-and-solutions/noise/step-2-legal-considerations/" },
     { "case": "The Airport Promise", "name": "Gratuitous promises", "where": "University of Waterloo law notes",
       "text": "A promise made for nothing in return usually can’t be enforced. Ken can keep the tickets.",
       "url": "https://ece.uwaterloo.ca/~dwharder/epel/Lecture_materials/Gratuitous_promise.pdf" },

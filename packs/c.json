@@ -7,13 +7,13 @@
       "id": "1",
       "first": {
         "name": "The Side Salad",
-        "text": "Six friends split a steakhouse bill evenly. Maya, who had a side salad and tap water, speaks up when the bill comes.",
+        "text": "Six friends agree to split a steakhouse bill evenly. Maya has a side salad and tap water, and only speaks up when the bill comes.",
         "A": "Maya pays a sixth",
         "B": "Maya pays for a salad"
       },
       "later": {
         "name": "The Pull-Out Couch",
-        "text": "Five friends split a cottage evenly. Finn arrives last and gets the pull-out couch. He says nothing until the drive home.",
+        "text": "Five friends agree to split a cottage evenly. Finn arrives last and gets the pull-out couch. He says nothing until the drive home.",
         "A": "Finn pays a fifth",
         "B": "Finn pays less"
       },
@@ -45,7 +45,7 @@
       "rules": [
         { "after": "A", "text": "If it isn’t written down, it isn’t a rule.", "pointsTo": "A", "lean": "book", "belief": "written", "says": "yes" },
         { "after": "A", "text": "Only the bride and groom get to be offended.", "pointsTo": "B", "lean": "heart", "because": "This time, the bride is.", "exception": "and not even they do when the answer is yes" },
-        { "after": "B", "text": "Some rules don’t need writing down.", "pointsTo": "B", "lean": "book", "belief": "written", "says": "no", "exception": "and ‘no proposals’ isn’t one of them" },
+        { "after": "B", "text": "Some rules don’t need writing down.", "pointsTo": "B", "lean": "book", "belief": "written", "says": "no", "exception": "and ‘no proposals’ is one that does", "because": "Everybody knows this one." },
         { "after": "B", "text": "Don’t upstage people on their own day.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" }
       ],
       "exceptions": {
@@ -82,7 +82,7 @@
       "id": "4",
       "first": {
         "name": "The Candle",
-        "text": "Cora hates the candle Wes gave her, so she gives it to Jin. Jin and Wes live together.",
+        "text": "Cora hates the candle Wes gave her, so she gives it to Jin. Jin lives with Wes, who recognizes it.",
         "A": "Cora did nothing wrong",
         "B": "Cora owes Wes an apology"
       },
@@ -94,7 +94,7 @@
       },
       "rules": [
         { "after": "A", "text": "A gift is yours to do what you like with.", "pointsTo": "A", "lean": "book", "belief": "say", "says": "no" },
-        { "after": "A", "text": "Better used than kept in a drawer.", "pointsTo": "A", "lean": "heart" },
+        { "after": "A", "text": "Better used than kept in a drawer.", "pointsTo": "A", "lean": "heart", "because": "Somebody wanted it enough to pay $900." },
         { "after": "B", "text": "If you like the person, keep the gift.", "pointsTo": "B", "lean": "heart", "belief": "say", "says": "yes" },
         { "after": "B", "text": "It’s only wrong if they find out.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "no", "because": "He hasn’t found out." }
       ],
@@ -118,8 +118,8 @@
         "B": "Bo should have lined up"
       },
       "rules": [
-        { "after": "A", "text": "If nobody objects, go ahead.", "pointsTo": "B", "lean": "book", "belief": "ask", "says": "no", "because": "Someone objected, with a horn.", "exception": "and honking doesn’t count" },
-        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes" },
+        { "after": "A", "text": "You can cut in, but only if nobody minds.", "pointsTo": "B", "lean": "book", "belief": "say", "says": "yes", "because": "Somebody minded, with a horn.", "exception": "and honking doesn’t count" },
+        { "after": "A", "text": "Do whatever gets the most people there on time.", "pointsTo": "A", "lean": "heart", "belief": "crowd", "says": "yes", "because": "Using both lanes keeps traffic moving." },
         { "after": "B", "text": "A line is a line.", "pointsTo": "B", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "B", "text": "Don’t make people feel silly for waiting.", "pointsTo": "B", "lean": "heart" }
       ],
@@ -146,7 +146,7 @@
         { "after": "A", "text": "Finders keepers.", "pointsTo": "A", "lean": "book", "belief": "own", "says": "yes" },
         { "after": "A", "text": "A little luck is good for you.", "pointsTo": "A", "lean": "heart", "belief": "earn", "says": "no" },
         { "after": "B", "text": "If it isn’t yours, give it back.", "pointsTo": "B", "lean": "book", "belief": "own", "says": "no" },
-        { "after": "B", "text": "If you notice, you have to say so.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "yes" }
+        { "after": "B", "text": "Don’t let someone else pay for your good luck.", "pointsTo": "B", "lean": "heart", "because": "Somebody paid for that nugget, and it wasn’t Quinn." }
       ],
       "exceptions": {
         "A": "except when it’s a nugget",
@@ -157,15 +157,15 @@
   "law": [
     { "case": "The Proposal", "name": "Marriage Act, section 33", "where": "Ontario",
       "text": "If the wedding never happens, whose fault it was doesn’t count when someone wants an engagement gift back. Luke should keep the receipt.",
-      "url": "https://www.ontario.ca/laws/statute/90m03" },
+      "url": "https://lerners.ca/insights/put-a-ring-on-it-and-take-it-back" },
     { "case": "The Cat Portrait", "name": "Snow v. The Eaton Centre", "where": "Ontario, 1982",
-      "text": "A Toronto mall tied red ribbons around the necks of Michael Snow’s sculpted geese. He had made them for the mall, but a judge still ordered the ribbons off by Monday.",
+      "text": "A Toronto mall tied red ribbons around the necks of Michael Snow’s sculpted geese. He had made them for the mall, but a judge still ordered the ribbons off by Monday. Rhea may sell the portrait. She should think twice about a ribbon.",
       "url": "https://www.cipil.law.cam.ac.uk/virtual-museum/snow-v-eaton-centre-ltd-1982-70-cpr-2d-105" },
     { "case": "The Zipper Merge", "name": "How to zipper merge", "where": "City of Brantford, Ontario",
       "text": "In heavy traffic, stay in your lane up to the merge point, then take turns. That’s what Bo did.",
       "url": "https://www.brantford.ca/transportation/traffic/zipper-merge/" },
     { "case": "The Extra Twenty", "name": "The $194,000 cheque", "where": "Ontario, 2015",
-      "text": "The government mailed someone $194,000 by mistake. They had to give it back, with $85,000 in interest and $50,000 in costs.",
+      "text": "The government sent someone $194,000 by mistake. They had to give it back, with $85,000 in interest and $50,000 in costs.",
       "url": "https://lians.ca/news/lianswers/monies-paid-under-mistake-of-fact-oops-does-not-mean-woohoo/" }
   ]
 }

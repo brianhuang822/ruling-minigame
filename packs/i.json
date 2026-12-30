@@ -21,7 +21,7 @@
         { "after": "A", "text": "If nobody said you couldn’t, you could.", "pointsTo": "A", "lean": "book", "belief": "ask", "says": "no" },
         { "after": "A", "text": "You’re allowed some fun on your own.", "pointsTo": "A", "lean": "heart" },
         { "after": "B", "text": "If you started it together, finish it together.", "pointsTo": "B", "lean": "book" },
-        { "after": "B", "text": "Do what you like, but don’t hide it.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes", "because": "It’s right there on the table." }
+        { "after": "B", "text": "Do what you like, but don’t hide it.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes", "because": "It’s right there on the table.", "exception": "and don’t do the last piece alone" }
       ],
       "exceptions": {
         "A": "except when there’s only one piece left",
@@ -45,11 +45,11 @@
       "rules": [
         { "after": "A", "text": "It isn’t your fault if you were asleep.", "pointsTo": "B", "lean": "book", "belief": "fault", "says": "no", "because": "Mo was asleep the whole time." },
         { "after": "A", "text": "Let the small things go.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "If you did it, say sorry.", "pointsTo": "B", "lean": "book", "belief": "fault", "says": "yes", "because": "Mo didn’t do it.", "exception": "and if you did it in a dream, say it twice" },
-        { "after": "B", "text": "If someone’s upset, start with sorry.", "pointsTo": "A", "lean": "heart", "belief": "say", "says": "yes" }
+        { "after": "B", "text": "If you did it, say sorry. If you didn’t, don’t.", "pointsTo": "B", "lean": "book", "because": "Mo didn’t do anything.", "exception": "except when you did it in someone’s dream" },
+        { "after": "B", "text": "If someone’s upset, start with sorry.", "pointsTo": "A", "lean": "heart" }
       ],
       "exceptions": {
-        "A": "except when it was very vivid",
+        "A": "except when the dream was very vivid",
         "B": "except when it was a dream"
       }
     },
@@ -63,7 +63,7 @@
       },
       "later": {
         "name": "The Suzanne",
-        "text": "Hal’s boat is called the Suzanne. Hal’s girlfriend is called Linda. Hal says it’s bad luck to rename a boat.",
+        "text": "Hal named his boat the Suzanne, after his ex-wife. His girlfriend, Linda, brings it up every time they dock. Hal says it’s bad luck to rename a boat.",
         "A": "The boat stays the Suzanne",
         "B": "The boat gets a new name"
       },
@@ -100,14 +100,14 @@
       ],
       "exceptions": {
         "A": "except when there are eleven screws left over",
-        "B": "except when she’s almost done"
+        "B": "except when the crib is nearly built"
       }
     },
     {
       "id": "5",
       "first": {
         "name": "The Meatloaf",
-        "text": "Nine years ago, Tess told Al she loved his meatloaf. She didn’t. Tonight he has made a double.",
+        "text": "Nine years ago, Tess told Al she loved his meatloaf. She didn’t. Tonight he has made a double batch.",
         "A": "Tess tells him",
         "B": "Tess has seconds"
       },
@@ -120,7 +120,7 @@
       "rules": [
         { "after": "A", "text": "The longer you wait, the worse it gets.", "pointsTo": "A", "lean": "book", "belief": "truth", "says": "yes" },
         { "after": "A", "text": "They’d rather know.", "pointsTo": "A", "lean": "heart", "belief": "truth", "says": "yes" },
-        { "after": "B", "text": "There’s a time limit on complaining.", "pointsTo": "B", "lean": "book", "belief": "truth", "says": "no" },
+        { "after": "B", "text": "There’s a time limit on complaining.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "If they made it with love, say thank you.", "pointsTo": "B", "lean": "heart", "belief": "truth", "says": "no" }
       ],
       "exceptions": {
@@ -143,9 +143,9 @@
         "B": "Nate stays with Gwen"
       },
       "rules": [
-        { "after": "A", "text": "You can always give more than you promised.", "pointsTo": "A", "lean": "book", "because": "Nate has more to give." },
-        { "after": "A", "text": "It’s never wrong to be generous.", "pointsTo": "B", "lean": "heart" },
-        { "after": "B", "text": "A deal is for both of you.", "pointsTo": "B", "lean": "book", "belief": "word", "says": "yes" },
+        { "after": "A", "text": "You’re allowed to do better than the deal.", "pointsTo": "A", "lean": "book", "because": "Nate could do a lot better." },
+        { "after": "A", "text": "When in doubt, be generous.", "pointsTo": "B", "lean": "heart" },
+        { "after": "B", "text": "A deal is for both of you.", "pointsTo": "B", "lean": "book" },
         { "after": "B", "text": "Don’t make the other person look bad.", "pointsTo": "B", "lean": "heart" }
       ],
       "exceptions": {
