@@ -13,13 +13,13 @@
       },
       "later": {
         "name": "The Streak",
-        "text": "Grandpa has done a Spanish lesson 899 days in a row. Miss one, and it’s back to zero. On day 900 he’s getting a new hip, so his granddaughter does it. The app says 900. He tells all the nurses. His friend Percy bet him a steak he’d never make it.",
-        "A": "Grandpa is at 900",
+        "text": "Grandpa has done a Spanish lesson 899 days in a row. Miss one, and it’s back to zero. At 900, his friend Percy owes him a steak. Grandpa sleeps through day 900, getting a new hip, so his granddaughter does the lesson. The app says 900. He tells the nurses.",
+        "A": "Grandpa keeps his streak",
         "B": "Grandpa starts over"
       },
       "rules": [
         { "after": "A", "text": "The numbers are the numbers.", "pointsTo": "A", "lean": "book", "because": "The app says 900." },
-        { "after": "A", "text": "Don’t be the one who spoils it.", "pointsTo": "A", "lean": "heart", "because": "Grandpa has told all the nurses." },
+        { "after": "A", "text": "Don’t be the one who spoils it.", "pointsTo": "A", "lean": "heart", "because": "Grandpa has told the nurses." },
         { "after": "B", "text": "It only counts if you did it yourself.", "pointsTo": "B", "lean": "book", "belief": "earn", "says": "yes", "because": "His granddaughter did day 900." },
         { "after": "B", "text": "Honest work should count for something.", "pointsTo": "A", "lean": "heart", "because": "Grandpa did 899 of them himself." }
       ],
@@ -29,21 +29,21 @@
       "id": "2",
       "first": {
         "name": "The Helpful Robot",
-        "text": "The robot on a shoe store’s website tells Imran he can return his boots any time. In spring, he does. The store says the limit is thirty days, and the robot is new.",
+        "text": "The robot on a shoe store’s website tells Imran he can return his boots any time. In spring, he does, salt stains and all. The store says the limit is thirty days, and the robot is new.",
         "A": "The store takes them back",
         "B": "Imran keeps the boots"
       },
       "later": {
         "name": "The Dinosaurs",
-        "text": "Felix, who is six, tells the kitchen speaker he needs 200 dinosaurs. “Okay,” says the speaker. A woman named Joyce makes them all by hand, which takes her a month. They arrive with a bill for $900. Felix has named every one.",
+        "text": "Felix, who is six, tells the kitchen speaker he needs 200 dinosaurs. “Okay,” it says, and tells nobody else. A woman named Joyce makes them all by hand, which takes her a month. They arrive with a bill for $900. Felix has named every one.",
         "A": "Felix’s parents pay",
         "B": "The dinosaurs go back"
       },
       "rules": [
-        { "after": "A", "text": "If it talks for you, you’re stuck with what it says.", "pointsTo": "A", "lean": "book", "because": "It’s their speaker, and it said okay." },
-        { "after": "A", "text": "Don’t make people pay for believing you.", "pointsTo": "A", "lean": "heart", "belief": "word", "says": "yes", "because": "Joyce believed it for a month." },
+        { "after": "A", "text": "Your robot, your problem.", "pointsTo": "A", "lean": "book", "because": "It’s their speaker, and it said okay." },
+        { "after": "A", "text": "If someone believed you, make it right.", "pointsTo": "A", "lean": "heart", "belief": "word", "says": "yes", "because": "Joyce believed Felix for a month." },
         { "after": "B", "text": "If it sounds too good to be true, check.", "pointsTo": "B", "lean": "book", "because": "Somebody wanted 200 dinosaurs." },
-        { "after": "B", "text": "Go easy on whoever’s new.", "pointsTo": "B", "lean": "heart", "because": "Felix has only been here for six years." }
+        { "after": "B", "text": "Don’t hold a beginner to every word.", "pointsTo": "B", "lean": "heart", "because": "Felix has only been here for six years." }
       ],
       "exceptions": { "A": "except when the dinosaurs have names", "B": "except when you’re six" }
     },
@@ -57,15 +57,15 @@
       },
       "later": {
         "name": "The Cake",
-        "text": "Marta orders a birthday cake by talking to her phone, and sends it without looking. The bakery writes exactly what it gets: HAPPY BIRTHDAY DAN NO SORRY STAN. It cost $90. Stan has laughed so hard that he needs to sit down.",
-        "A": "Marta pays for the cake",
+        "text": "Marta orders a birthday cake by talking to her phone, and sends it without looking. The bakery doesn’t call to check. It writes exactly what it gets: HAPPY BIRTHDAY GARY NO SORRY LARRY. It cost $90. Larry has laughed so hard that he needs to sit down.",
+        "A": "Marta gets no refund",
         "B": "The bakery pays her back"
       },
       "rules": [
         { "after": "A", "text": "Read it before you send it.", "pointsTo": "A", "lean": "book", "because": "Marta didn’t look.", "exception": "and read it before you ice it" },
         { "after": "A", "text": "If someone’s gone to a lot of trouble, come through.", "pointsTo": "A", "lean": "heart", "because": "That’s a lot of icing." },
-        { "after": "B", "text": "Go by what they meant.", "pointsTo": "B", "lean": "book", "because": "Nobody is called Dan No Sorry Stan." },
-        { "after": "B", "text": "If you can laugh about it, let it go.", "pointsTo": "A", "lean": "heart", "because": "Stan is still laughing." }
+        { "after": "B", "text": "Go by what they meant.", "pointsTo": "B", "lean": "book", "because": "Nobody is called Gary No Sorry Larry." },
+        { "after": "B", "text": "If it’s funny enough, let it go.", "pointsTo": "A", "lean": "heart", "because": "Larry needs to sit down." }
       ],
       "exceptions": { "A": "except when it’s already in icing", "B": "except when it cost $90" }
     },
@@ -89,13 +89,13 @@
         { "after": "B", "text": "Rate the food, and only the food.", "pointsTo": "B", "lean": "book", "because": "Pearl rated her nephew." },
         { "after": "B", "text": "Don’t mess with somebody’s living.", "pointsTo": "A", "lean": "heart", "because": "It’s his only review." }
       ],
-      "exceptions": { "A": "except when the cook is your nephew", "B": "except when it tastes like a wet mitten" }
+      "exceptions": { "A": "except when the cook is your nephew", "B": "except when the soup tastes like a wet mitten" }
     },
     {
       "id": "5",
       "first": {
         "name": "The Last Outlet",
-        "text": "There’s one outlet at the airport gate. Ron got there first, and his phone is at 91%. Deb’s is at 3%, and her boarding pass is on it. She has sighed twice.",
+        "text": "Only one socket works at the airport gate. Ron got there first, and his phone is at 91%. Deb’s is at 3%, and her boarding pass is on it. She has sighed twice.",
         "A": "Ron unplugs",
         "B": "Ron stays plugged in"
       },
@@ -111,7 +111,7 @@
         { "after": "B", "text": "First come, first served.", "pointsTo": "A", "lean": "book", "belief": "first", "says": "yes" },
         { "after": "B", "text": "Don’t guilt people into things.", "pointsTo": "A", "lean": "heart", "because": "They’ve brought up the 200 workers six times." }
       ],
-      "exceptions": { "A": "except when it’s the cat’s name", "B": "except when there are pickles in it" }
+      "exceptions": { "A": "except when it’s the cat’s name", "B": "except when there are pickles for life" }
     },
     {
       "id": "6",
@@ -169,7 +169,7 @@
       "case": "The Username",
       "name": "Microsoft v. MikeRoweSoft",
       "where": "Canada, 2004",
-      "text": "A 17-year-old named Mike Rowe had a website called MikeRoweSoft. Microsoft offered him $10 for the name. He asked for $10,000. They settled on some training, a trip and an Xbox.",
+      "text": "A 17-year-old named Mike Rowe had a website called MikeRoweSoft. Microsoft offered him $10 for the name. He asked for $10,000. It never got to court. They settled on some training, a trip and an Xbox.",
       "url": "https://en.wikipedia.org/wiki/Microsoft_v._MikeRoweSoft"
     },
     {
